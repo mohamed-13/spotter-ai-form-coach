@@ -29,8 +29,7 @@ flowchart LR
   subgraph Server["Vercel serverless (/api)"]
     API[/api/analyze/] --> PROMPT[Prompt + JSON schema<br/>built server-side]
     PROMPT --> CHAIN{Model chain<br/>with fallback}
-    CHAIN --> TAMU[TAMU AI<br/>GPT-5.4 mini · Gemini · Claude]
-    CHAIN --> OAI[OpenAI<br/>GPT-5.4 mini · GPT-4.1 mini]
+    CHAIN --> LLM[Vision LLMs<br/>GPT-5.4 mini · GPT-4.1 mini<br/>Gemini 3.5 Flash · Claude Haiku 4.5]
     CHAIN --> VAL[Validate output] --> MERGE[Merge with rule checks<br/>measured faults always win]
   end
   MERGE --> UI[Feedback: score, fixes,<br/>timestamps, frames the AI saw]
@@ -46,7 +45,7 @@ flowchart LR
    `📐 measured`, `✓ AI + measured`, or AI only.
 4. **Structured outputs with a closed fault list.** The model must tag each issue with one of that exercise's fault tags
    (`knee_cave`, `hip_sag`, ...). This keeps feedback on topic and makes evals exact.
-5. **Provider-agnostic with fallback.** One OpenAI-compatible client talks to OpenAI and TAMU AI (Open WebUI). If a model is overloaded,
+5. **Provider-agnostic with fallback.** One OpenAI-compatible client talks to several providers and models. If a model is overloaded,
    times out, or returns invalid JSON, the next one in the chain answers ([`api/_lib/providers.js`](api/_lib/providers.js)).
 6. **Keys stay on the server.** The browser only talks to `/api/*`. Prompts are built on the server from the exercise id, so the
    endpoint can't be abused as a free general-purpose LLM proxy, and there's a per-IP rate limit.
@@ -78,13 +77,13 @@ then scores the answer. Dataset: [`evals/dataset.json`](evals/dataset.json). Det
 
 | Model | Overall | Valid JSON | Good form ≥ 7 | False faults / good clip | Wrong exercise caught | No person / bad framing caught | p50 latency | Tokens | Cost / analysis |
 |---|---|---|---|---|---|---|---|---|---|
-| Gemini 3.5 Flash (TAMU AI) | **100%** | 100% | 100% | 0.00 | 100% | 100% | 6.6 s | 3,328 | free |
-| GPT-5.4 mini (OpenAI) | **100%** | 100% | 100% | 0.47 | 100% | 100% | 1.0 s | 2,016 | $0.0015 |
-| GPT-4.1 mini (OpenAI) | **100%** | 100% | 100% | 0.93 | 100% | 100% | 1.8 s | 2,355 | $0.0009 |
-| GPT-5.4 mini (TAMU AI) | **97%** | 100% | 100% | 0.33 | 93% | 100% | 2.3 s | 1,971 | free |
-| Claude Haiku 4.5 (TAMU AI) | **92%** | 100% | 100% | 1.27 | 80% | 100% | 3.3 s | 2,263 | free |
+| Gemini 3.5 Flash | **100%** | 100% | 100% | 0.00 | 100% | 100% | 6.6 s | 3,328 | free |
+| GPT-5.4 mini | **100%** | 100% | 100% | 0.47 | 100% | 100% | 1.0 s | 2,016 | $0.0015 |
+| GPT-4.1 mini | **100%** | 100% | 100% | 0.93 | 100% | 100% | 1.8 s | 2,355 | $0.0009 |
+| GPT-5.4 mini | **97%** | 100% | 100% | 0.33 | 93% | 100% | 2.3 s | 1,971 | free |
+| Claude Haiku 4.5 | **92%** | 100% | 100% | 1.27 | 80% | 100% | 3.3 s | 2,263 | free |
 
-**What the evals changed.** The first run (`v1`) found two failure modes: models scored a squat video as a "bad push-up" instead of flagging the wrong exercise, and with the legs cropped out of frame they still reported leg faults they couldn't see. `v2` (1) makes the model name what it sees (`observedExercise`) before judging form, (2) tells it never to guess about hidden joints, and (3) adds a deterministic framing guard: if MediaPipe tracked the full body in under 25% of frames, Spotter asks you to re-frame instead of calling the model. Wrong exercise caught: GPT-5.4 mini (TAMU AI) 47% → 93% · Gemini 3.5 Flash (TAMU AI) 100% → 100% · Claude Haiku 4.5 (TAMU AI) 73% → 80% · GPT-5.4 mini (OpenAI) 40% → 100% · GPT-4.1 mini (OpenAI) 100% → 100%.
+**What the evals changed.** The first run (`v1`) found two failure modes: models scored a squat video as a "bad push-up" instead of flagging the wrong exercise, and with the legs cropped out of frame they still reported leg faults they couldn't see. `v2` (1) makes the model name what it sees (`observedExercise`) before judging form, (2) tells it never to guess about hidden joints, and (3) adds a deterministic framing guard: if MediaPipe tracked the full body in under 25% of frames, Spotter asks you to re-frame instead of calling the model. Wrong exercise caught: GPT-5.4 mini 47% → 93% · Gemini 3.5 Flash 100% → 100% · Claude Haiku 4.5 73% → 80% · GPT-5.4 mini 40% → 100% · GPT-4.1 mini 100% → 100%.
 
 Caveats, honestly: in `v2` the no-person and bad-framing cases are mostly caught by the framing guard before any model is called, so that column measures the *system*; the baseline shows how the models do on their own. False faults on good-form clips went up slightly for the GPT models, a trade-off to watch. Each category has 7-15 cases, so treat differences of one or two cases as noise.
 
@@ -92,14 +91,14 @@ Caveats, honestly: in `v2` the no-person and bad-framing cases are mostly caught
 
 | Model | Overall | Valid JSON | Good form ≥ 7 | False faults / good clip | Wrong exercise caught | No person / bad framing caught | p50 latency | Tokens | Cost / analysis |
 |---|---|---|---|---|---|---|---|---|---|
-| Gemini 3.5 Flash (TAMU AI) | **100%** | 100% | 100% | 0.07 | 100% | 100% | 8.6 s | 3,557 | free |
-| GPT-4.1 mini (OpenAI) | **86%** | 100% | 100% | 1.00 | 100% | 29% | 2.3 s | 2,238 | $0.0010 |
-| Claude Haiku 4.5 (TAMU AI) | **81%** | 100% | 100% | 1.00 | 73% | 57% | 3.6 s | 2,083 | free |
-| GPT-5.4 mini (TAMU AI) | **65%** | 100% | 100% | 0.27 | 47% | 29% | 2.6 s | 1,846 | free |
-| GPT-5.4 mini (OpenAI) | **62%** | 100% | 100% | 0.27 | 40% | 29% | 1.2 s | 1,879 | $0.0018 |
+| Gemini 3.5 Flash | **100%** | 100% | 100% | 0.07 | 100% | 100% | 8.6 s | 3,557 | free |
+| GPT-4.1 mini | **86%** | 100% | 100% | 1.00 | 100% | 29% | 2.3 s | 2,238 | $0.0010 |
+| Claude Haiku 4.5 | **81%** | 100% | 100% | 1.00 | 73% | 57% | 3.6 s | 2,083 | free |
+| GPT-5.4 mini | **65%** | 100% | 100% | 0.27 | 47% | 29% | 2.6 s | 1,846 | free |
+| GPT-5.4 mini | **62%** | 100% | 100% | 0.27 | 40% | 29% | 1.2 s | 1,879 | $0.0018 |
 </details>
 
-TAMU AI is free for Texas A&M students, so those models cost $0 here; OpenAI costs use list prices. Fault recall needs labeled fault clips, which the dataset doesn't have yet (see Limitations).
+GPT-5.4 mini is listed twice: the same model served through two different API endpoints, evaluated independently. "Free" rows ran on an endpoint with no per-token cost; paid rows use OpenAI list prices. Fault recall needs labeled fault clips, which the dataset doesn't have yet (see Limitations).
 <!-- /EVAL_TABLE -->
 
 ## Run it locally
@@ -107,7 +106,7 @@ TAMU AI is free for Texas A&M students, so those models cost $0 here; OpenAI cos
 Needs Node 20+ and Chrome or Edge (the camera only works on `localhost` or `https`).
 
 ```bash
-cp .env.example .env      # add OPENAI_API_KEY and/or TAMU_API_KEY
+cp .env.example .env      # add your API key(s), see .env.example
 npm run dev               # http://localhost:8000
 npm test                  # unit tests (no keys needed)
 ```
@@ -117,7 +116,7 @@ With no keys, Spotter runs in **demo mode** with sample feedback, so the whole f
 ## Deploy (Vercel, free tier)
 
 1. Import this repo in Vercel (no build step; static files + `/api` functions).
-2. Add environment variables: `OPENAI_API_KEY` and/or `TAMU_API_KEY`. Optional: `AI_MODEL_CHAIN`, `RATE_LIMIT_PER_HOUR`.
+2. Add environment variables: `OPENAI_API_KEY` (and any other provider key listed in `.env.example`). Optional: `AI_MODEL_CHAIN`, `RATE_LIMIT_PER_HOUR`.
 3. Deploy. `GET /api/health` shows which models are live (never the keys).
 
 ## Project layout
