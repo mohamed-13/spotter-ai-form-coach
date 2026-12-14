@@ -3,7 +3,6 @@
 // demo mode with canned feedback so it still works end to end.
 
 import { selectKeyFrames } from "./keyframes.js";
-import * as store from "./store.js";
 
 const MODEL_KEY = "spotter:model";
 export const SAMPLE_MODEL = "sample";
@@ -70,7 +69,6 @@ export async function analyzeClip(ex, measurements, frames) {
     measurements,
     frames: keyFrames.map(({ img, label, why }) => ({ img, t: label, why })),
   });
-  store.logCall({ route: "analyze", exerciseId: ex.id, ...meta });
   return { ...result, mode: "ai", meta, keyFrames };
 }
 
@@ -165,7 +163,6 @@ export async function summarizeHistory(ex, history) {
       model: currentModel(),
       history: history.map((h) => ({ date: h.date, score: h.score, issues: (h.issues || []).map((i) => ({ problem: i.problem, tag: i.tag })) })),
     });
-    store.logCall({ route: "summary", exerciseId: ex.id, ...meta });
     return result;
   } catch {
     return localSummary(history);
@@ -178,11 +175,10 @@ export async function summarizeHistory(ex, history) {
 export async function askCoach(messages, history) {
   if (!keyReady()) {
     return {
-      answer: "The AI coach needs a live AI model. Pick a model on the stats page, or run Spotter with an API key configured.",
+      answer: "The AI coach needs a live AI model. Pick an AI model when you analyze a set, or run Spotter with an API key configured.",
       sources: [],
     };
   }
   const { result, meta } = await post("api/coach", { model: currentModel(), messages: messages.slice(-8), history });
-  store.logCall({ route: "coach", ...meta });
   return result;
 }

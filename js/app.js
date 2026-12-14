@@ -1,5 +1,5 @@
 // Spotter: screens, routing, and the session flow.
-// Routes: #login #home #pick #session #summary/{id} #history #history/{id} #coach #stats
+// Routes: #login #home #pick #session #summary/{id} #history #history/{id} #coach
 
 import * as store from "./store.js";
 import { EXERCISES, CATEGORIES, getExercise } from "./exercises.js";
@@ -54,7 +54,6 @@ function header(user) {
       <a href="#home">Home</a>
       <a href="#history">History</a>
       <a href="#coach">Coach</a>
-      <a href="#stats">AI stats</a>
       <span class="user-chip">${esc(user.name)}</span>
       <button class="link" data-action="logout">Log out</button>
     </nav>
@@ -145,7 +144,6 @@ function route() {
     case "summary": return viewSummary(user, param);
     case "history": return param ? viewSessionDetail(user, param) : viewHistory(user);
     case "coach": return viewCoach(user);
-    case "stats": return viewStats(user);
     default: return viewHome(user);
   }
 }
@@ -1074,66 +1072,6 @@ function viewCoach(user) {
     ask($("#q").value);
   });
   $("#q")?.focus();
-}
-
-// ---- AI stats (observability) -------------------------------------------------
-
-const pctl = (arr, p) => {
-  if (!arr.length) return null;
-  const s = arr.slice().sort((a, b) => a - b);
-  return s[Math.min(s.length - 1, Math.floor((p / 100) * s.length))];
-};
-
-async function viewStats(user) {
-  const calls = store.getCalls();
-  const byModel = {};
-  for (const c of calls) (byModel[c.label || c.model] ||= []).push(c);
-  const rows = Object.entries(byModel).map(([label, cs]) => {
-    const lat = cs.map((c) => c.latencyMs).filter((v) => v != null);
-    const cost = cs.reduce((t, c) => t + (c.costUsd || 0), 0);
-    const tok = cs.map((c) => (c.inputTokens || 0) + (c.outputTokens || 0));
-    return `<tr><td>${esc(label)}</td><td>${cs.length}</td><td>${lat.length ? (lat.reduce((a, b) => a + b, 0) / lat.length / 1000).toFixed(1) : "–"} s</td>
-      <td>${lat.length ? (pctl(lat, 95) / 1000).toFixed(1) : "–"} s</td><td>${Math.round(tok.reduce((a, b) => a + b, 0) / tok.length).toLocaleString()}</td>
-      <td>${cost ? `$${cost.toFixed(4)}` : "free"}</td><td>${Math.round((cs.filter((c) => c.fallback).length / cs.length) * 100)}%</td></tr>`;
-  });
-  let evalHtml = `<p class="muted">No eval results yet. Run <a href="tools/eval.html">the eval harness</a>.</p>`;
-  try {
-    const res = await fetch("evals/results/latest.json", { cache: "no-store" });
-    if (res.ok) evalHtml = evalTable(await res.json());
-  } catch { /* no results file */ }
-  if (location.hash !== "#stats") return;
-  const opts = [...ai.models().map((m) => ({ id: m.id, label: m.label })), { id: ai.SAMPLE_MODEL, label: ai.modelLabel(ai.SAMPLE_MODEL) }];
-  render(user, `
-    <section>
-      <span class="eyebrow">Observability</span>
-      <h1>AI stats</h1>
-      <div class="panel">
-        <label class="field">Model used for feedback and coach
-          <select id="model">${opts.map((o) => `<option value="${esc(o.id)}" ${o.id === ai.currentModel() ? "selected" : ""}>${esc(o.label)}</option>`).join("")}</select>
-        </label>
-        <p class="muted small" style="margin:0">If a model fails or is overloaded, the server falls back to the next one automatically.</p>
-      </div>
-      <h2>Your AI calls (this browser)</h2>
-      ${rows.length ? `<div class="table-wrap"><table class="data"><thead><tr><th>Model</th><th>Calls</th><th>Avg latency</th><th>p95 latency</th><th>Avg tokens</th><th>Total cost</th><th>Fallback</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>
-        <p class="muted small">${calls.length} calls logged. Only metadata is stored (model, latency, tokens, cost); never images or text. <button class="link" id="clear-calls">Clear</button></p>`
-        : `<div class="empty panel"><p>No AI calls yet. Analyze a set or ask the coach.</p></div>`}
-      <h2>Model evals</h2>
-      ${evalHtml}
-    </section>`);
-  on("#model", "change", (e) => ai.setModel(e.target.value));
-  on("#clear-calls", "click", () => (store.clearCalls(), viewStats(user)));
-}
-
-/** Renders evals/results/latest.json (written by tools/eval.html). */
-function evalTable(r) {
-  const fmt = (v, d = 0, suf = "") => (v == null ? "–" : `${(+v).toFixed(d)}${suf}`);
-  return `<p class="muted small">Run ${esc(fmtDate(r.date))} on ${r.cases} cases (${esc(r.dataset)}). See <a href="evals/README.md">how the evals work</a>.</p>
-    <div class="table-wrap"><table class="data"><thead><tr>
-      <th>Model</th><th>Valid JSON</th><th>Good-form score ≥ 7</th><th>False faults / clip</th><th>Fault recall</th><th>Wrong exercise caught</th><th>No person caught</th><th>p50 latency</th><th>Cost / analysis</th>
-    </tr></thead><tbody>${r.models.map((m) => `<tr>
-      <td>${esc(m.label)}</td><td>${fmt(m.validPct, 0, "%")}</td><td>${fmt(m.goodFormPassPct, 0, "%")}</td><td>${fmt(m.falseFaultsPerGoodClip, 2)}</td>
-      <td>${fmt(m.faultRecallPct, 0, "%")}</td><td>${fmt(m.mismatchCaughtPct, 0, "%")}</td><td>${fmt(m.emptyCaughtPct, 0, "%")}</td>
-      <td>${fmt(m.p50LatencyMs / 1000, 1, " s")}</td><td>${m.avgCostUsd ? `$${m.avgCostUsd.toFixed(4)}` : "free"}</td></tr>`).join("")}</tbody></table></div>`;
 }
 
 // ---- boot ---------------------------------------------------------------

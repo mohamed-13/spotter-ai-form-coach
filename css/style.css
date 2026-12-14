@@ -340,4 +340,3 @@ table.data { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
 table.data th, table.data td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
 table.data th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
 table.data tr:last-child td { border-bottom: none; }
-#clear-calls { color: var(--maroon); text-decoration: underline; }

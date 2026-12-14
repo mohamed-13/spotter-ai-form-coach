@@ -11,11 +11,9 @@ about your own progress.
 > a secure backend, a provider-agnostic AI layer, a hybrid rules + LLM pipeline, live voice coaching, an eval harness,
 > observability, and a RAG coach.
 
-| Feedback with measured angles | Progress and coach notes |
-|---|---|
-| ![Feedback screen](docs/screenshots/feedback.jpg) | ![History with score charts](docs/screenshots/history.jpg) |
-| **Coach chat (RAG) grounded in your history** | **AI stats and model evals** |
-| ![Coach chat](docs/screenshots/coach.jpg) | ![AI stats page](docs/screenshots/stats.jpg) |
+| Feedback with measured angles | Progress and coach notes | Coach chat grounded in your history |
+|---|---|---|
+| ![Feedback screen](docs/screenshots/feedback.jpg) | ![History with score charts](docs/screenshots/history.jpg) | ![Coach chat](docs/screenshots/coach.jpg) |
 
 ## How it works
 
@@ -64,7 +62,7 @@ flowchart LR
 | 🖼 **What the AI saw** | The exact key frames sent, and why each was picked |
 | 💬 **Coach chat (RAG)** | Ask "what should I focus on?" or "make me a plan". Grounded in an exercise knowledge base (embeddings + keyword retrieval) and your own history, with sources |
 | 📈 **Progress** | Score-over-time charts per exercise, recurring vs fixed mistakes, "focus next time" notes |
-| 📊 **AI stats** | Per-model calls, avg/p95 latency, tokens, cost, fallback rate; model picker; eval results |
+| 🎛 **Model picker** | Choose the model per analysis; every answer shows model, latency, tokens and cost |
 | 🧪 **Eval harness** | [`tools/eval.html`](tools/eval.html) runs a labeled dataset through every model and scores them |
 | 🔒 **Privacy** | Video never leaves the device; only text feedback is saved (localStorage) |
 
@@ -126,7 +124,7 @@ With no keys, Spotter runs in **demo mode** with sample feedback, so the whole f
 
 ```
 index.html, css/            single-page app (maroon/white theme)
-js/app.js                   screens, routing, session flow, coach chat, stats, charts
+js/app.js                   screens, routing, session flow, coach chat, charts
 js/pose.js                  MediaPipe pose tracking, angles, rep counting, snapshots
 js/keyframes.js             key-frame selection
 js/voice.js                 live voice coach (Web Speech API)
@@ -163,6 +161,6 @@ scripts/dev-server.mjs      zero-dependency local server that mimics Vercel
 Original repo: [FrankZhao77/google-workshop](https://github.com/FrankZhao77/google-workshop). The full commit history is kept here.
 
 **v2 rebuild:** [@mohamed-13](https://github.com/mohamed-13): backend and key handling, multi-provider AI layer, key-frame pipeline,
-hybrid rules + LLM merge, structured outputs, live voice coach, eval harness, AI stats, RAG coach, progress charts, tests and CI.
+hybrid rules + LLM merge, structured outputs, live voice coach, eval harness, RAG coach, progress charts, tests and CI.
 
 Reference videos were generated with Google Flow. Not medical advice: stop if anything hurts.
