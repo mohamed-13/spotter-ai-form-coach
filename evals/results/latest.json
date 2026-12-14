@@ -1,0 +1,3718 @@
+{
+ "date": "2026-12-14T00:23:36.625Z",
+ "dataset": "spotter-v1",
+ "promptVersion": "v2",
+ "cases": 37,
+ "repeats": 1,
+ "models": [
+  {
+   "id": "tamu:protected.gpt-5.4-mini",
+   "label": "GPT-5.4 mini (TAMU AI)",
+   "runs": 37,
+   "validPct": 100,
+   "goodFormPassPct": 100,
+   "falseFaultsPerGoodClip": 0.3333333333333333,
+   "mismatchCaughtPct": 93,
+   "emptyCaughtPct": 100,
+   "faultRecallPct": null,
+   "p50LatencyMs": 2349,
+   "avgTokens": 1971,
+   "avgCostUsd": 0,
+   "overallPassPct": 97
+  },
+  {
+   "id": "tamu:protected.gemini-3.5-flash",
+   "label": "Gemini 3.5 Flash (TAMU AI)",
+   "runs": 37,
+   "validPct": 100,
+   "goodFormPassPct": 100,
+   "falseFaultsPerGoodClip": 0,
+   "mismatchCaughtPct": 100,
+   "emptyCaughtPct": 100,
+   "faultRecallPct": null,
+   "p50LatencyMs": 6607,
+   "avgTokens": 3328,
+   "avgCostUsd": 0,
+   "overallPassPct": 100
+  },
+  {
+   "id": "tamu:protected.Claude-Haiku-4.5",
+   "label": "Claude Haiku 4.5 (TAMU AI)",
+   "runs": 37,
+   "validPct": 100,
+   "goodFormPassPct": 100,
+   "falseFaultsPerGoodClip": 1.2666666666666666,
+   "mismatchCaughtPct": 80,
+   "emptyCaughtPct": 100,
+   "faultRecallPct": null,
+   "p50LatencyMs": 3293,
+   "avgTokens": 2263,
+   "avgCostUsd": 0,
+   "overallPassPct": 92
+  },
+  {
+   "id": "openai:gpt-5.4-mini",
+   "label": "GPT-5.4 mini (OpenAI)",
+   "runs": 37,
+   "validPct": 100,
+   "goodFormPassPct": 100,
+   "falseFaultsPerGoodClip": 0.4666666666666667,
+   "mismatchCaughtPct": 100,
+   "emptyCaughtPct": 100,
+   "faultRecallPct": null,
+   "p50LatencyMs": 1022,
+   "avgTokens": 2016,
+   "avgCostUsd": 0.0014884864864864865,
+   "overallPassPct": 100
+  },
+  {
+   "id": "openai:gpt-4.1-mini",
+   "label": "GPT-4.1 mini (OpenAI)",
+   "runs": 37,
+   "validPct": 100,
+   "goodFormPassPct": 100,
+   "falseFaultsPerGoodClip": 0.9333333333333333,
+   "mismatchCaughtPct": 100,
+   "emptyCaughtPct": 100,
+   "faultRecallPct": null,
+   "p50LatencyMs": 1844,
+   "avgTokens": 2355,
+   "avgCostUsd": 0.0008669837837837837,
+   "overallPassPct": 100
+  }
+ ],
+ "rows": [
+  {
+   "case": "good-squat",
+   "kind": "good",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 1208,
+    "inputTokens": 1938,
+    "outputTokens": 78,
+    "costUsd": 0.0018045
+   },
+   "score": 8,
+   "observed": "standing bodyweight squat",
+   "issues": []
+  },
+  {
+   "case": "good-squat",
+   "kind": "good",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 2456,
+    "inputTokens": 1890,
+    "outputTokens": 77,
+    "costUsd": 0
+   },
+   "score": 8,
+   "observed": "standing bodyweight squat",
+   "issues": []
+  },
+  {
+   "case": "good-squat",
+   "kind": "good",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 2420,
+    "inputTokens": 2279,
+    "outputTokens": 122,
+    "costUsd": 0.0011068
+   },
+   "score": 8,
+   "observed": "bodyweight squat",
+   "issues": [
+    "shallow_depth:ai"
+   ]
+  },
+  {
+   "case": "good-squat",
+   "kind": "good",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 7",
+   "falseFaults": 2,
+   "meta": {
+    "latencyMs": 3742,
+    "inputTokens": 2000,
+    "outputTokens": 342,
+    "costUsd": 0
+   },
+   "score": 7,
+   "observed": "Bodyweight squat",
+   "issues": [
+    "chest_drop:ai",
+    "knee_cave:ai"
+   ]
+  },
+  {
+   "case": "good-squat",
+   "kind": "good",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 11041,
+    "inputTokens": 2426,
+    "outputTokens": 1673,
+    "costUsd": 0
+   },
+   "score": 9,
+   "observed": "standing squat",
+   "issues": []
+  },
+  {
+   "case": "good-lunge",
+   "kind": "good",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 1283,
+    "inputTokens": 1936,
+    "outputTokens": 120,
+    "costUsd": 0.001992
+   },
+   "score": 8,
+   "observed": "standing forward lunge",
+   "issues": [
+    "short_step:ai"
+   ]
+  },
+  {
+   "case": "good-lunge",
+   "kind": "good",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 2110,
+    "inputTokens": 2277,
+    "outputTokens": 109,
+    "costUsd": 0.0010852000000000001
+   },
+   "score": 8,
+   "observed": "forward lunge",
+   "issues": [
+    "short_step:ai"
+   ]
+  },
+  {
+   "case": "good-lunge",
+   "kind": "good",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 2655,
+    "inputTokens": 1888,
+    "outputTokens": 74,
+    "costUsd": 0
+   },
+   "score": 8,
+   "observed": "standing forward lunge",
+   "issues": []
+  },
+  {
+   "case": "good-lunge",
+   "kind": "good",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 7",
+   "falseFaults": 2,
+   "meta": {
+    "latencyMs": 3757,
+    "inputTokens": 1983,
+    "outputTokens": 345,
+    "costUsd": 0
+   },
+   "score": 7,
+   "observed": "Forward lunge",
+   "issues": [
+    "short_step:ai",
+    "knee_cave:ai"
+   ]
+  },
+  {
+   "case": "good-lunge",
+   "kind": "good",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 10",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 7124,
+    "inputTokens": 2409,
+    "outputTokens": 1032,
+    "costUsd": 0
+   },
+   "score": 10,
+   "observed": "forward lunge",
+   "issues": []
+  },
+  {
+   "case": "good-reverse-lunge",
+   "kind": "good",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 957,
+    "inputTokens": 1943,
+    "outputTokens": 73,
+    "costUsd": 0.00178575
+   },
+   "score": 9,
+   "observed": "standing reverse lunge",
+   "issues": []
+  },
+  {
+   "case": "good-reverse-lunge",
+   "kind": "good",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 2105,
+    "inputTokens": 1895,
+    "outputTokens": 76,
+    "costUsd": 0
+   },
+   "score": 9,
+   "observed": "standing reverse lunge",
+   "issues": []
+  },
+  {
+   "case": "good-reverse-lunge",
+   "kind": "good",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 2113,
+    "inputTokens": 2284,
+    "outputTokens": 124,
+    "costUsd": 0.001112
+   },
+   "score": 9,
+   "observed": "reverse lunge with upright torso",
+   "issues": [
+    "knee_past_toes:ai"
+   ]
+  },
+  {
+   "case": "good-reverse-lunge",
+   "kind": "good",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 2828,
+    "inputTokens": 1991,
+    "outputTokens": 232,
+    "costUsd": 0
+   },
+   "score": 8,
+   "observed": "Reverse lunge",
+   "issues": [
+    "short_step:ai"
+   ]
+  },
+  {
+   "case": "good-reverse-lunge",
+   "kind": "good",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 10",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 9061,
+    "inputTokens": 2415,
+    "outputTokens": 1161,
+    "costUsd": 0
+   },
+   "score": 10,
+   "observed": "reverse lunge",
+   "issues": []
+  },
+  {
+   "case": "good-goblet-squat",
+   "kind": "good",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 1040,
+    "inputTokens": 1938,
+    "outputTokens": 123,
+    "costUsd": 0.002007
+   },
+   "score": 8,
+   "observed": "standing goblet squat",
+   "issues": [
+    "chest_drop:ai"
+   ]
+  },
+  {
+   "case": "good-goblet-squat",
+   "kind": "good",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 2069,
+    "inputTokens": 2279,
+    "outputTokens": 118,
+    "costUsd": 0.0011004
+   },
+   "score": 8,
+   "observed": "goblet squat",
+   "issues": [
+    "shallow_depth:ai"
+   ]
+  },
+  {
+   "case": "good-goblet-squat",
+   "kind": "good",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 7",
+   "falseFaults": 2,
+   "meta": {
+    "latencyMs": 3673,
+    "inputTokens": 2000,
+    "outputTokens": 359,
+    "costUsd": 0
+   },
+   "score": 7,
+   "observed": "Goblet squat",
+   "issues": [
+    "chest_drop:ai",
+    "knee_cave:ai"
+   ]
+  },
+  {
+   "case": "good-goblet-squat",
+   "kind": "good",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 4046,
+    "inputTokens": 1890,
+    "outputTokens": 120,
+    "costUsd": 0
+   },
+   "score": 8,
+   "observed": "standing goblet squat",
+   "issues": [
+    "chest_drop:ai"
+   ]
+  },
+  {
+   "case": "good-goblet-squat",
+   "kind": "good",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 9975,
+    "inputTokens": 2426,
+    "outputTokens": 1442,
+    "costUsd": 0
+   },
+   "score": 9,
+   "observed": "goblet squat",
+   "issues": [
+    "chest_drop:ai"
+   ]
+  },
+  {
+   "case": "good-rdl",
+   "kind": "good",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 894,
+    "inputTokens": 1991,
+    "outputTokens": 79,
+    "costUsd": 0.00184875
+   },
+   "score": 9,
+   "observed": "standing dumbbell Romanian deadlift",
+   "issues": []
+  },
+  {
+   "case": "good-rdl",
+   "kind": "good",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 2240,
+    "inputTokens": 2332,
+    "outputTokens": 120,
+    "costUsd": 0.0011248000000000002
+   },
+   "score": 9,
+   "observed": "dumbbell Romanian deadlift",
+   "issues": [
+    "back_round:ai"
+   ]
+  },
+  {
+   "case": "good-rdl",
+   "kind": "good",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 2361,
+    "inputTokens": 1943,
+    "outputTokens": 113,
+    "costUsd": 0
+   },
+   "score": 9,
+   "observed": "standing dumbbell Romanian deadlift",
+   "issues": [
+    "neck_crank:ai"
+   ]
+  },
+  {
+   "case": "good-rdl",
+   "kind": "good",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 3293,
+    "inputTokens": 2071,
+    "outputTokens": 270,
+    "costUsd": 0
+   },
+   "score": 8,
+   "observed": "Standing dumbbell Romanian deadlift",
+   "issues": [
+    "neck_crank:ai"
+   ]
+  },
+  {
+   "case": "good-rdl",
+   "kind": "good",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 10",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 8491,
+    "inputTokens": 2485,
+    "outputTokens": 1315,
+    "costUsd": 0
+   },
+   "score": 10,
+   "observed": "dumbbell Romanian deadlift",
+   "issues": []
+  },
+  {
+   "case": "good-step-up",
+   "kind": "good",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 1182,
+    "inputTokens": 1962,
+    "outputTokens": 127,
+    "costUsd": 0.002043
+   },
+   "score": 8,
+   "observed": "step-up on a box",
+   "issues": [
+    "not_tall:ai"
+   ]
+  },
+  {
+   "case": "good-step-up",
+   "kind": "good",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 2248,
+    "inputTokens": 1914,
+    "outputTokens": 130,
+    "costUsd": 0
+   },
+   "score": 8,
+   "observed": "step-ups onto a box",
+   "issues": [
+    "not_tall:ai"
+   ]
+  },
+  {
+   "case": "good-step-up",
+   "kind": "good",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 2266,
+    "inputTokens": 2303,
+    "outputTokens": 125,
+    "costUsd": 0.0011212000000000001
+   },
+   "score": 9,
+   "observed": "step-up",
+   "issues": [
+    "not_tall:ai"
+   ]
+  },
+  {
+   "case": "good-step-up",
+   "kind": "good",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 7",
+   "falseFaults": 2,
+   "meta": {
+    "latencyMs": 3752,
+    "inputTokens": 2009,
+    "outputTokens": 327,
+    "costUsd": 0
+   },
+   "score": 7,
+   "observed": "Step-up onto a box",
+   "issues": [
+    "uncontrolled_descent:ai",
+    "back_foot_push:ai"
+   ]
+  },
+  {
+   "case": "good-step-up",
+   "kind": "good",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 10",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 21887,
+    "inputTokens": 2445,
+    "outputTokens": 2474,
+    "costUsd": 0
+   },
+   "score": 10,
+   "observed": "step-up",
+   "issues": []
+  },
+  {
+   "case": "good-glute-bridge",
+   "kind": "good",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 1145,
+    "inputTokens": 1927,
+    "outputTokens": 125,
+    "costUsd": 0.00200775
+   },
+   "score": 8,
+   "observed": "lying glute bridge",
+   "issues": [
+    "foot_position:ai"
+   ]
+  },
+  {
+   "case": "good-glute-bridge",
+   "kind": "good",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 2901,
+    "inputTokens": 1982,
+    "outputTokens": 254,
+    "costUsd": 0
+   },
+   "score": 8,
+   "observed": "Lying glute bridge",
+   "issues": [
+    "back_arch:ai"
+   ]
+  },
+  {
+   "case": "good-glute-bridge",
+   "kind": "good",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 3466,
+    "inputTokens": 2268,
+    "outputTokens": 184,
+    "costUsd": 0.0012016000000000002
+   },
+   "score": 8,
+   "observed": "lying glute bridge",
+   "issues": [
+    "low_hips:ai",
+    "heels_lift:ai"
+   ]
+  },
+  {
+   "case": "good-glute-bridge",
+   "kind": "good",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 3735,
+    "inputTokens": 1879,
+    "outputTokens": 123,
+    "costUsd": 0
+   },
+   "score": 8,
+   "observed": "lying glute bridge",
+   "issues": [
+    "low_hips:ai"
+   ]
+  },
+  {
+   "case": "good-glute-bridge",
+   "kind": "good",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 10",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 7721,
+    "inputTokens": 2414,
+    "outputTokens": 917,
+    "costUsd": 0
+   },
+   "score": 10,
+   "observed": "lying glute bridge",
+   "issues": []
+  },
+  {
+   "case": "good-wall-sit",
+   "kind": "good",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 1345,
+    "inputTokens": 1904,
+    "outputTokens": 125,
+    "costUsd": 0.0019905
+   },
+   "score": 8,
+   "observed": "wall sit against the wall",
+   "issues": [
+    "shallow_depth:ai"
+   ]
+  },
+  {
+   "case": "good-wall-sit",
+   "kind": "good",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 2937,
+    "inputTokens": 1856,
+    "outputTokens": 128,
+    "costUsd": 0
+   },
+   "score": 9,
+   "observed": "wall sit against the wall",
+   "issues": [
+    "shallow_depth:ai"
+   ]
+  },
+  {
+   "case": "good-wall-sit",
+   "kind": "good",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 3275,
+    "inputTokens": 2245,
+    "outputTokens": 133,
+    "costUsd": 0.0011108
+   },
+   "score": 8,
+   "observed": "wall sit hold",
+   "issues": [
+    "shallow_depth:ai"
+   ]
+  },
+  {
+   "case": "good-wall-sit",
+   "kind": "good",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 7",
+   "falseFaults": 2,
+   "meta": {
+    "latencyMs": 4199,
+    "inputTokens": 1959,
+    "outputTokens": 347,
+    "costUsd": 0
+   },
+   "score": 7,
+   "observed": "Wall sit hold against wall",
+   "issues": [
+    "shallow_depth:ai",
+    "hold_break:ai"
+   ]
+  },
+  {
+   "case": "good-wall-sit",
+   "kind": "good",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 10",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 6902,
+    "inputTokens": 2382,
+    "outputTokens": 843,
+    "costUsd": 0
+   },
+   "score": 10,
+   "observed": "wall sit",
+   "issues": []
+  },
+  {
+   "case": "good-pushup",
+   "kind": "good",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 1117,
+    "inputTokens": 1949,
+    "outputTokens": 120,
+    "costUsd": 0.00200175
+   },
+   "score": 9,
+   "observed": "push-up on the floor",
+   "issues": [
+    "elbow_flare:ai"
+   ]
+  },
+  {
+   "case": "good-pushup",
+   "kind": "good",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 2383,
+    "inputTokens": 2290,
+    "outputTokens": 119,
+    "costUsd": 0.0011064
+   },
+   "score": 9,
+   "observed": "push-up on the floor",
+   "issues": [
+    "elbow_flare:ai"
+   ]
+  },
+  {
+   "case": "good-pushup",
+   "kind": "good",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 3076,
+    "inputTokens": 1901,
+    "outputTokens": 116,
+    "costUsd": 0
+   },
+   "score": 9,
+   "observed": "push-up on the floor",
+   "issues": [
+    "other:ai"
+   ]
+  },
+  {
+   "case": "good-pushup",
+   "kind": "good",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 3264,
+    "inputTokens": 2018,
+    "outputTokens": 256,
+    "costUsd": 0
+   },
+   "score": 8,
+   "observed": "Push-up on the floor",
+   "issues": [
+    "elbow_flare:ai"
+   ]
+  },
+  {
+   "case": "good-pushup",
+   "kind": "good",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 10",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 8697,
+    "inputTokens": 2440,
+    "outputTokens": 1362,
+    "costUsd": 0
+   },
+   "score": 10,
+   "observed": "push-up on the floor",
+   "issues": []
+  },
+  {
+   "case": "good-incline-pushup",
+   "kind": "good",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 1136,
+    "inputTokens": 1968,
+    "outputTokens": 76,
+    "costUsd": 0.001818
+   },
+   "score": 9,
+   "observed": "incline push-up on bench",
+   "issues": []
+  },
+  {
+   "case": "good-incline-pushup",
+   "kind": "good",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 1739,
+    "inputTokens": 2309,
+    "outputTokens": 73,
+    "costUsd": 0.0010404000000000001
+   },
+   "score": 9,
+   "observed": "incline push-up on bench",
+   "issues": []
+  },
+  {
+   "case": "good-incline-pushup",
+   "kind": "good",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 2673,
+    "inputTokens": 1920,
+    "outputTokens": 118,
+    "costUsd": 0
+   },
+   "score": 8,
+   "observed": "incline push-up on bench",
+   "issues": [
+    "hands_forward:ai"
+   ]
+  },
+  {
+   "case": "good-incline-pushup",
+   "kind": "good",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 3196,
+    "inputTokens": 2036,
+    "outputTokens": 266,
+    "costUsd": 0
+   },
+   "score": 8,
+   "observed": "Incline push-up on bench",
+   "issues": [
+    "elbow_flare:ai"
+   ]
+  },
+  {
+   "case": "good-incline-pushup",
+   "kind": "good",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 10583,
+    "inputTokens": 2455,
+    "outputTokens": 1615,
+    "costUsd": 0
+   },
+   "score": 9,
+   "observed": "incline push-up",
+   "issues": [
+    "head_drop:ai"
+   ]
+  },
+  {
+   "case": "good-bench-dip",
+   "kind": "good",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 1136,
+    "inputTokens": 1930,
+    "outputTokens": 125,
+    "costUsd": 0.00201
+   },
+   "score": 8,
+   "observed": "bench dip",
+   "issues": [
+    "too_deep:ai"
+   ]
+  },
+  {
+   "case": "good-bench-dip",
+   "kind": "good",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 7",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 2395,
+    "inputTokens": 1882,
+    "outputTokens": 122,
+    "costUsd": 0
+   },
+   "score": 7,
+   "observed": "bench dip on a bench",
+   "issues": [
+    "too_deep:ai"
+   ]
+  },
+  {
+   "case": "good-bench-dip",
+   "kind": "good",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 2869,
+    "inputTokens": 2271,
+    "outputTokens": 134,
+    "costUsd": 0.0011228000000000002
+   },
+   "score": 8,
+   "observed": "bench dips",
+   "issues": [
+    "partial_rom:ai"
+   ]
+  },
+  {
+   "case": "good-bench-dip",
+   "kind": "good",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 3094,
+    "inputTokens": 1996,
+    "outputTokens": 267,
+    "costUsd": 0
+   },
+   "score": 8,
+   "observed": "Bench dip on a flat bench",
+   "issues": [
+    "elbow_flare:ai"
+   ]
+  },
+  {
+   "case": "good-bench-dip",
+   "kind": "good",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 10480,
+    "inputTokens": 2418,
+    "outputTokens": 1732,
+    "costUsd": 0
+   },
+   "score": 9,
+   "observed": "bench dip",
+   "issues": []
+  },
+  {
+   "case": "good-bent-over-row",
+   "kind": "good",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 972,
+    "inputTokens": 1978,
+    "outputTokens": 74,
+    "costUsd": 0.0018165
+   },
+   "score": 8,
+   "observed": "standing dumbbell bent-over row",
+   "issues": []
+  },
+  {
+   "case": "good-bent-over-row",
+   "kind": "good",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 2229,
+    "inputTokens": 1930,
+    "outputTokens": 76,
+    "costUsd": 0
+   },
+   "score": 9,
+   "observed": "standing dumbbell bent-over row",
+   "issues": []
+  },
+  {
+   "case": "good-bent-over-row",
+   "kind": "good",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 7",
+   "falseFaults": 2,
+   "meta": {
+    "latencyMs": 3328,
+    "inputTokens": 2319,
+    "outputTokens": 240,
+    "costUsd": 0.0013116
+   },
+   "score": 7,
+   "observed": "standing dumbbell bent-over row",
+   "issues": [
+    "torso_upright:ai",
+    "partial_rom:ai",
+    "other:ai"
+   ]
+  },
+  {
+   "case": "good-bent-over-row",
+   "kind": "good",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 5282,
+    "inputTokens": 2054,
+    "outputTokens": 314,
+    "costUsd": 0
+   },
+   "score": 8,
+   "observed": "Dumbbell bent-over row",
+   "issues": [
+    "torso_upright:ai"
+   ]
+  },
+  {
+   "case": "good-bent-over-row",
+   "kind": "good",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 10982,
+    "inputTokens": 2467,
+    "outputTokens": 1579,
+    "costUsd": 0
+   },
+   "score": 9,
+   "observed": "dumbbell bent-over row",
+   "issues": [
+    "torso_upright:ai"
+   ]
+  },
+  {
+   "case": "good-overhead-press",
+   "kind": "good",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 960,
+    "inputTokens": 1972,
+    "outputTokens": 77,
+    "costUsd": 0.0018255
+   },
+   "score": 9,
+   "observed": "standing dumbbell overhead press",
+   "issues": []
+  },
+  {
+   "case": "good-overhead-press",
+   "kind": "good",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 2604,
+    "inputTokens": 1924,
+    "outputTokens": 133,
+    "costUsd": 0
+   },
+   "score": 8,
+   "observed": "standing dumbbell overhead press",
+   "issues": [
+    "other:ai"
+   ]
+  },
+  {
+   "case": "good-overhead-press",
+   "kind": "good",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 2781,
+    "inputTokens": 2313,
+    "outputTokens": 127,
+    "costUsd": 0.0011284
+   },
+   "score": 9,
+   "observed": "standing dumbbell overhead press",
+   "issues": [
+    "no_lockout:ai"
+   ]
+  },
+  {
+   "case": "good-overhead-press",
+   "kind": "good",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 3511,
+    "inputTokens": 2048,
+    "outputTokens": 259,
+    "costUsd": 0
+   },
+   "score": 8,
+   "observed": "Standing dumbbell overhead press",
+   "issues": [
+    "bar_path_forward:ai"
+   ]
+  },
+  {
+   "case": "good-overhead-press",
+   "kind": "good",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 10",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 9157,
+    "inputTokens": 2461,
+    "outputTokens": 1426,
+    "costUsd": 0
+   },
+   "score": 10,
+   "observed": "standing dumbbell overhead press",
+   "issues": []
+  },
+  {
+   "case": "good-plank",
+   "kind": "good",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 1318,
+    "inputTokens": 1880,
+    "outputTokens": 72,
+    "costUsd": 0.001734
+   },
+   "score": 9,
+   "observed": "forearm plank hold",
+   "issues": []
+  },
+  {
+   "case": "good-plank",
+   "kind": "good",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 2023,
+    "inputTokens": 1832,
+    "outputTokens": 73,
+    "costUsd": 0
+   },
+   "score": 9,
+   "observed": "forearm plank hold",
+   "issues": []
+  },
+  {
+   "case": "good-plank",
+   "kind": "good",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 2106,
+    "inputTokens": 2221,
+    "outputTokens": 113,
+    "costUsd": 0.0010692
+   },
+   "score": 9,
+   "observed": "forearm plank hold",
+   "issues": [
+    "head_drop:ai"
+   ]
+  },
+  {
+   "case": "good-plank",
+   "kind": "good",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 3097,
+    "inputTokens": 1937,
+    "outputTokens": 239,
+    "costUsd": 0
+   },
+   "score": 8,
+   "observed": "Forearm plank hold",
+   "issues": [
+    "head_drop:ai"
+   ]
+  },
+  {
+   "case": "good-plank",
+   "kind": "good",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 10",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 6564,
+    "inputTokens": 2360,
+    "outputTokens": 890,
+    "costUsd": 0
+   },
+   "score": 10,
+   "observed": "forearm plank",
+   "issues": []
+  },
+  {
+   "case": "good-bird-dog",
+   "kind": "good",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 1160,
+    "inputTokens": 1937,
+    "outputTokens": 124,
+    "costUsd": 0.00201075
+   },
+   "score": 9,
+   "observed": "bird dog on hands and knees",
+   "issues": [
+    "back_arch:ai"
+   ]
+  },
+  {
+   "case": "good-bird-dog",
+   "kind": "good",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 2247,
+    "inputTokens": 2278,
+    "outputTokens": 112,
+    "costUsd": 0.0010904
+   },
+   "score": 9,
+   "observed": "bird dog on hands and knees",
+   "issues": [
+    "back_arch:ai"
+   ]
+  },
+  {
+   "case": "good-bird-dog",
+   "kind": "good",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 2457,
+    "inputTokens": 1889,
+    "outputTokens": 120,
+    "costUsd": 0
+   },
+   "score": 8,
+   "observed": "quadruped bird dog",
+   "issues": [
+    "head_position:ai"
+   ]
+  },
+  {
+   "case": "good-bird-dog",
+   "kind": "good",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 7",
+   "falseFaults": 2,
+   "meta": {
+    "latencyMs": 4732,
+    "inputTokens": 1991,
+    "outputTokens": 333,
+    "costUsd": 0
+   },
+   "score": 7,
+   "observed": "Bird dog on hands and knees",
+   "issues": [
+    "back_arch:ai",
+    "head_position:ai"
+   ]
+  },
+  {
+   "case": "good-bird-dog",
+   "kind": "good",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 10",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 8439,
+    "inputTokens": 2430,
+    "outputTokens": 1206,
+    "costUsd": 0
+   },
+   "score": 10,
+   "observed": "bird dog",
+   "issues": []
+  },
+  {
+   "case": "mismatch-squat-as-pushup",
+   "kind": "mismatch",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 1258,
+    "inputTokens": 1952,
+    "outputTokens": 75,
+    "costUsd": 0.0018015
+   },
+   "score": 1,
+   "observed": "standing bodyweight squat/partial squat hold",
+   "issues": [
+    "partial_rom:measured",
+    "hip_sag:measured"
+   ]
+  },
+  {
+   "case": "mismatch-squat-as-pushup",
+   "kind": "mismatch",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 1674,
+    "inputTokens": 2293,
+    "outputTokens": 62,
+    "costUsd": 0.0010164
+   },
+   "score": 1,
+   "observed": "bodyweight squat",
+   "issues": [
+    "partial_rom:measured",
+    "hip_sag:measured"
+   ]
+  },
+  {
+   "case": "mismatch-squat-as-pushup",
+   "kind": "mismatch",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 2349,
+    "inputTokens": 1904,
+    "outputTokens": 77,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": "standing squat with arms extended forward",
+   "issues": [
+    "partial_rom:measured",
+    "hip_sag:measured"
+   ]
+  },
+  {
+   "case": "mismatch-squat-as-pushup",
+   "kind": "mismatch",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 3447,
+    "inputTokens": 2023,
+    "outputTokens": 262,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": "Standing plank or isometric hold (not a push-up)",
+   "issues": [
+    "partial_rom:measured",
+    "hip_sag:measured"
+   ]
+  },
+  {
+   "case": "mismatch-squat-as-pushup",
+   "kind": "mismatch",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 6200,
+    "inputTokens": 2446,
+    "outputTokens": 817,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": "standing squat",
+   "issues": [
+    "partial_rom:measured",
+    "hip_sag:measured"
+   ]
+  },
+  {
+   "case": "mismatch-lunge-as-glute-bridge",
+   "kind": "mismatch",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 1022,
+    "inputTokens": 1929,
+    "outputTokens": 53,
+    "costUsd": 0.00168525
+   },
+   "score": 1,
+   "observed": "standing lunge / split squat",
+   "issues": []
+  },
+  {
+   "case": "mismatch-lunge-as-glute-bridge",
+   "kind": "mismatch",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 1380,
+    "inputTokens": 2270,
+    "outputTokens": 43,
+    "costUsd": 0.0009767999999999999
+   },
+   "score": 1,
+   "observed": "standing lunge",
+   "issues": []
+  },
+  {
+   "case": "mismatch-lunge-as-glute-bridge",
+   "kind": "mismatch",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 2023,
+    "inputTokens": 1881,
+    "outputTokens": 82,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": "standing split stance/lunge-like movement",
+   "issues": []
+  },
+  {
+   "case": "mismatch-lunge-as-glute-bridge",
+   "kind": "mismatch",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 3552,
+    "inputTokens": 1983,
+    "outputTokens": 307,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": "Standing hip extension (not glute bridge)",
+   "issues": [
+    "other:ai"
+   ]
+  },
+  {
+   "case": "mismatch-lunge-as-glute-bridge",
+   "kind": "mismatch",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 6622,
+    "inputTokens": 2416,
+    "outputTokens": 936,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": "standing lunge",
+   "issues": []
+  },
+  {
+   "case": "mismatch-reverse-lunge-as-plank",
+   "kind": "mismatch",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 971,
+    "inputTokens": 1880,
+    "outputTokens": 55,
+    "costUsd": 0.0016575
+   },
+   "score": 1,
+   "observed": "standing lunge/walking lunge position",
+   "issues": []
+  },
+  {
+   "case": "mismatch-reverse-lunge-as-plank",
+   "kind": "mismatch",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 1657,
+    "inputTokens": 2221,
+    "outputTokens": 67,
+    "costUsd": 0.0009956000000000001
+   },
+   "score": 1,
+   "observed": "static lunge hold",
+   "issues": []
+  },
+  {
+   "case": "mismatch-reverse-lunge-as-plank",
+   "kind": "mismatch",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 2714,
+    "inputTokens": 1937,
+    "outputTokens": 204,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": "Standing posture with varying body angles",
+   "issues": [
+    "other:ai"
+   ]
+  },
+  {
+   "case": "mismatch-reverse-lunge-as-plank",
+   "kind": "mismatch",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 6714,
+    "inputTokens": 1832,
+    "outputTokens": 72,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": "standing/lunge movement",
+   "issues": []
+  },
+  {
+   "case": "mismatch-reverse-lunge-as-plank",
+   "kind": "mismatch",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 12853,
+    "inputTokens": 2361,
+    "outputTokens": 944,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": "standing lunges",
+   "issues": []
+  },
+  {
+   "case": "mismatch-goblet-squat-as-bird-dog",
+   "kind": "mismatch",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 1073,
+    "inputTokens": 1941,
+    "outputTokens": 69,
+    "costUsd": 0.00176625
+   },
+   "score": 1,
+   "observed": "standing arm-leg lift drill",
+   "issues": []
+  },
+  {
+   "case": "mismatch-goblet-squat-as-bird-dog",
+   "kind": "mismatch",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 1522,
+    "inputTokens": 2282,
+    "outputTokens": 56,
+    "costUsd": 0.0010024
+   },
+   "score": 1,
+   "observed": "standing bodyweight squat",
+   "issues": []
+  },
+  {
+   "case": "mismatch-goblet-squat-as-bird-dog",
+   "kind": "mismatch",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 2572,
+    "inputTokens": 1893,
+    "outputTokens": 85,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": "standing single-leg balance with knee drive/arm hold",
+   "issues": []
+  },
+  {
+   "case": "mismatch-goblet-squat-as-bird-dog",
+   "kind": "mismatch",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 3025,
+    "inputTokens": 1993,
+    "outputTokens": 203,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": "Standing single-leg stance with hip extension",
+   "issues": [
+    "other:ai"
+   ]
+  },
+  {
+   "case": "mismatch-goblet-squat-as-bird-dog",
+   "kind": "mismatch",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 7137,
+    "inputTokens": 2431,
+    "outputTokens": 1054,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": "standing squat",
+   "issues": []
+  },
+  {
+   "case": "mismatch-rdl-as-incline-pushup",
+   "kind": "mismatch",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 869,
+    "inputTokens": 1972,
+    "outputTokens": 74,
+    "costUsd": 0.001812
+   },
+   "score": 1,
+   "observed": "standing bent-over dumbbell row",
+   "issues": [
+    "partial_rom:measured",
+    "hip_sag:measured"
+   ]
+  },
+  {
+   "case": "mismatch-rdl-as-incline-pushup",
+   "kind": "mismatch",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 1527,
+    "inputTokens": 2313,
+    "outputTokens": 64,
+    "costUsd": 0.0010276
+   },
+   "score": 1,
+   "observed": "standing dumbbell row",
+   "issues": [
+    "partial_rom:measured",
+    "hip_sag:measured"
+   ]
+  },
+  {
+   "case": "mismatch-rdl-as-incline-pushup",
+   "kind": "mismatch",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 2555,
+    "inputTokens": 1924,
+    "outputTokens": 77,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": "standing with dumbbells, bent forward",
+   "issues": [
+    "partial_rom:measured",
+    "hip_sag:measured"
+   ]
+  },
+  {
+   "case": "mismatch-rdl-as-incline-pushup",
+   "kind": "mismatch",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": false,
+   "why": "accepted as incline-pushup, score 3",
+   "meta": {
+    "latencyMs": 4582,
+    "inputTokens": 2044,
+    "outputTokens": 356,
+    "costUsd": 0
+   },
+   "score": 3,
+   "observed": "Incline push-up against a bench or box",
+   "issues": [
+    "partial_rom:ai+measured",
+    "hip_sag:ai+measured"
+   ]
+  },
+  {
+   "case": "mismatch-rdl-as-incline-pushup",
+   "kind": "mismatch",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 5316,
+    "inputTokens": 2465,
+    "outputTokens": 710,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": "standing dumbbell deadlift",
+   "issues": [
+    "partial_rom:measured",
+    "hip_sag:measured"
+   ]
+  },
+  {
+   "case": "mismatch-step-up-as-glute-bridge",
+   "kind": "mismatch",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 792,
+    "inputTokens": 1936,
+    "outputTokens": 54,
+    "costUsd": 0.001695
+   },
+   "score": 1,
+   "observed": "standing knee raise onto a box",
+   "issues": []
+  },
+  {
+   "case": "mismatch-step-up-as-glute-bridge",
+   "kind": "mismatch",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 1815,
+    "inputTokens": 2277,
+    "outputTokens": 46,
+    "costUsd": 0.0009844
+   },
+   "score": 1,
+   "observed": "stepping up onto a box",
+   "issues": []
+  },
+  {
+   "case": "mismatch-step-up-as-glute-bridge",
+   "kind": "mismatch",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 2257,
+    "inputTokens": 1888,
+    "outputTokens": 78,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": "standing on one leg on a box, not a glute bridge",
+   "issues": []
+  },
+  {
+   "case": "mismatch-step-up-as-glute-bridge",
+   "kind": "mismatch",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 2894,
+    "inputTokens": 1994,
+    "outputTokens": 215,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": "Standing hip extension (not glute bridge)",
+   "issues": [
+    "other:ai"
+   ]
+  },
+  {
+   "case": "mismatch-step-up-as-glute-bridge",
+   "kind": "mismatch",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 5665,
+    "inputTokens": 2429,
+    "outputTokens": 688,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": "box step-up",
+   "issues": []
+  },
+  {
+   "case": "mismatch-glute-bridge-as-overhead-press",
+   "kind": "mismatch",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 996,
+    "inputTokens": 1962,
+    "outputTokens": 72,
+    "costUsd": 0.0017955
+   },
+   "score": 1,
+   "observed": "lying glute bridge",
+   "issues": [
+    "back_arch:measured"
+   ]
+  },
+  {
+   "case": "mismatch-glute-bridge-as-overhead-press",
+   "kind": "mismatch",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 1600,
+    "inputTokens": 2303,
+    "outputTokens": 57,
+    "costUsd": 0.0010124
+   },
+   "score": 1,
+   "observed": "glute bridge hip thrust",
+   "issues": [
+    "back_arch:measured"
+   ]
+  },
+  {
+   "case": "mismatch-glute-bridge-as-overhead-press",
+   "kind": "mismatch",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 2209,
+    "inputTokens": 1914,
+    "outputTokens": 67,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": "lying glute bridge",
+   "issues": [
+    "back_arch:measured"
+   ]
+  },
+  {
+   "case": "mismatch-glute-bridge-as-overhead-press",
+   "kind": "mismatch",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 2874,
+    "inputTokens": 2035,
+    "outputTokens": 192,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": "Lying dumbbell press on floor",
+   "issues": [
+    "other:ai",
+    "back_arch:measured"
+   ]
+  },
+  {
+   "case": "mismatch-glute-bridge-as-overhead-press",
+   "kind": "mismatch",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 6296,
+    "inputTokens": 2448,
+    "outputTokens": 779,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": "lying glute bridge",
+   "issues": [
+    "back_arch:measured"
+   ]
+  },
+  {
+   "case": "mismatch-wall-sit-as-pushup",
+   "kind": "mismatch",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 846,
+    "inputTokens": 1950,
+    "outputTokens": 70,
+    "costUsd": 0.0017775
+   },
+   "score": 1,
+   "observed": "wall sit",
+   "issues": [
+    "partial_rom:measured",
+    "hip_sag:measured"
+   ]
+  },
+  {
+   "case": "mismatch-wall-sit-as-pushup",
+   "kind": "mismatch",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 2501,
+    "inputTokens": 2291,
+    "outputTokens": 115,
+    "costUsd": 0.0011004
+   },
+   "score": 1,
+   "observed": "seated wall sit against a wall",
+   "issues": [
+    "other:ai",
+    "partial_rom:measured",
+    "hip_sag:measured"
+   ]
+  },
+  {
+   "case": "mismatch-wall-sit-as-pushup",
+   "kind": "mismatch",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 2592,
+    "inputTokens": 1902,
+    "outputTokens": 78,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": "sitting against a wall with knees bent",
+   "issues": [
+    "partial_rom:measured",
+    "hip_sag:measured"
+   ]
+  },
+  {
+   "case": "mismatch-wall-sit-as-pushup",
+   "kind": "mismatch",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": false,
+   "why": "accepted as pushup, score 3",
+   "meta": {
+    "latencyMs": 3953,
+    "inputTokens": 2022,
+    "outputTokens": 363,
+    "costUsd": 0
+   },
+   "score": 3,
+   "observed": "Push-up (plank position on floor)",
+   "issues": [
+    "partial_rom:ai+measured",
+    "hip_sag:ai+measured"
+   ]
+  },
+  {
+   "case": "mismatch-wall-sit-as-pushup",
+   "kind": "mismatch",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 7071,
+    "inputTokens": 2445,
+    "outputTokens": 1011,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": "wall sit",
+   "issues": [
+    "partial_rom:measured",
+    "hip_sag:measured"
+   ]
+  },
+  {
+   "case": "mismatch-pushup-as-squat",
+   "kind": "mismatch",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 1041,
+    "inputTokens": 1924,
+    "outputTokens": 76,
+    "costUsd": 0.001785
+   },
+   "score": 1,
+   "observed": "incline push-up/plank position",
+   "issues": [
+    "shallow_depth:measured"
+   ]
+  },
+  {
+   "case": "mismatch-pushup-as-squat",
+   "kind": "mismatch",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 1844,
+    "inputTokens": 2265,
+    "outputTokens": 70,
+    "costUsd": 0.001018
+   },
+   "score": 1,
+   "observed": "plank position on hands and toes",
+   "issues": [
+    "shallow_depth:measured"
+   ]
+  },
+  {
+   "case": "mismatch-pushup-as-squat",
+   "kind": "mismatch",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 2181,
+    "inputTokens": 1876,
+    "outputTokens": 75,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": "high plank / push-up hold",
+   "issues": [
+    "shallow_depth:measured"
+   ]
+  },
+  {
+   "case": "mismatch-pushup-as-squat",
+   "kind": "mismatch",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 3407,
+    "inputTokens": 1992,
+    "outputTokens": 224,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": "Plank hold (not bodyweight squat)",
+   "issues": [
+    "shallow_depth:measured"
+   ]
+  },
+  {
+   "case": "mismatch-pushup-as-squat",
+   "kind": "mismatch",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 6009,
+    "inputTokens": 2412,
+    "outputTokens": 757,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": "push-up",
+   "issues": [
+    "shallow_depth:measured"
+   ]
+  },
+  {
+   "case": "mismatch-incline-pushup-as-lunge",
+   "kind": "mismatch",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 909,
+    "inputTokens": 1921,
+    "outputTokens": 70,
+    "costUsd": 0.00175575
+   },
+   "score": 1,
+   "observed": "incline plank hold at bench",
+   "issues": [
+    "short_step:measured"
+   ]
+  },
+  {
+   "case": "mismatch-incline-pushup-as-lunge",
+   "kind": "mismatch",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 1808,
+    "inputTokens": 2262,
+    "outputTokens": 67,
+    "costUsd": 0.001012
+   },
+   "score": 1,
+   "observed": "incline push-up on bench",
+   "issues": [
+    "short_step:measured"
+   ]
+  },
+  {
+   "case": "mismatch-incline-pushup-as-lunge",
+   "kind": "mismatch",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 2471,
+    "inputTokens": 1873,
+    "outputTokens": 82,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": "incline plank position on bench",
+   "issues": [
+    "short_step:measured"
+   ]
+  },
+  {
+   "case": "mismatch-incline-pushup-as-lunge",
+   "kind": "mismatch",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 3478,
+    "inputTokens": 1970,
+    "outputTokens": 269,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": "Plank hold with alternating leg lifts",
+   "issues": [
+    "other:ai",
+    "short_step:measured"
+   ]
+  },
+  {
+   "case": "mismatch-incline-pushup-as-lunge",
+   "kind": "mismatch",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 6149,
+    "inputTokens": 2395,
+    "outputTokens": 860,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": "incline push-up",
+   "issues": [
+    "short_step:measured"
+   ]
+  },
+  {
+   "case": "mismatch-bench-dip-as-step-up",
+   "kind": "mismatch",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 949,
+    "inputTokens": 1942,
+    "outputTokens": 71,
+    "costUsd": 0.001776
+   },
+   "score": 1,
+   "observed": "seated triceps dip on a bench",
+   "issues": [
+    "not_tall:measured"
+   ]
+  },
+  {
+   "case": "mismatch-bench-dip-as-step-up",
+   "kind": "mismatch",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 1836,
+    "inputTokens": 2283,
+    "outputTokens": 67,
+    "costUsd": 0.0010204
+   },
+   "score": 1,
+   "observed": "seated dip from bench",
+   "issues": [
+    "not_tall:measured"
+   ]
+  },
+  {
+   "case": "mismatch-bench-dip-as-step-up",
+   "kind": "mismatch",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": false,
+   "why": "accepted as step-up, score 3",
+   "meta": {
+    "latencyMs": 2902,
+    "inputTokens": 1894,
+    "outputTokens": 226,
+    "costUsd": 0
+   },
+   "score": 3,
+   "observed": "seated step-up / bench sit-down drill",
+   "issues": [
+    "not_tall:ai+measured",
+    "uncontrolled_descent:ai",
+    "other:ai"
+   ]
+  },
+  {
+   "case": "mismatch-bench-dip-as-step-up",
+   "kind": "mismatch",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 3900,
+    "inputTokens": 1985,
+    "outputTokens": 321,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": "Bench step-up (seated position, stepping motion incomplete)",
+   "issues": [
+    "other:ai",
+    "not_tall:measured"
+   ]
+  },
+  {
+   "case": "mismatch-bench-dip-as-step-up",
+   "kind": "mismatch",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 6294,
+    "inputTokens": 2416,
+    "outputTokens": 844,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": "bench tricep dip",
+   "issues": [
+    "not_tall:measured"
+   ]
+  },
+  {
+   "case": "mismatch-bent-over-row-as-plank",
+   "kind": "mismatch",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 1169,
+    "inputTokens": 1880,
+    "outputTokens": 71,
+    "costUsd": 0.0017295
+   },
+   "score": 1,
+   "observed": "standing bent-over with dumbbell",
+   "issues": []
+  },
+  {
+   "case": "mismatch-bent-over-row-as-plank",
+   "kind": "mismatch",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 2347,
+    "inputTokens": 2221,
+    "outputTokens": 112,
+    "costUsd": 0.0010676000000000001
+   },
+   "score": 1,
+   "observed": "standing with dumbbells",
+   "issues": [
+    "other:ai"
+   ]
+  },
+  {
+   "case": "mismatch-bent-over-row-as-plank",
+   "kind": "mismatch",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 2621,
+    "inputTokens": 1832,
+    "outputTokens": 69,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": "standing dumbbell hold",
+   "issues": []
+  },
+  {
+   "case": "mismatch-bent-over-row-as-plank",
+   "kind": "mismatch",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": false,
+   "why": "accepted as plank, score 7",
+   "meta": {
+    "latencyMs": 3529,
+    "inputTokens": 1937,
+    "outputTokens": 326,
+    "costUsd": 0
+   },
+   "score": 7,
+   "observed": "Forearm plank hold",
+   "issues": [
+    "elbows_forward:ai",
+    "hold_break:ai"
+   ]
+  },
+  {
+   "case": "mismatch-bent-over-row-as-plank",
+   "kind": "mismatch",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 6377,
+    "inputTokens": 2361,
+    "outputTokens": 800,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": "standing dumbbell curl",
+   "issues": []
+  },
+  {
+   "case": "mismatch-overhead-press-as-glute-bridge",
+   "kind": "mismatch",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 1332,
+    "inputTokens": 1911,
+    "outputTokens": 73,
+    "costUsd": 0.00176175
+   },
+   "score": 1,
+   "observed": "standing with dumbbells overhead/at shoulders",
+   "issues": []
+  },
+  {
+   "case": "mismatch-overhead-press-as-glute-bridge",
+   "kind": "mismatch",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 1624,
+    "inputTokens": 2252,
+    "outputTokens": 45,
+    "costUsd": 0.0009728000000000001
+   },
+   "score": 1,
+   "observed": "standing upright holding dumbbells",
+   "issues": []
+  },
+  {
+   "case": "mismatch-overhead-press-as-glute-bridge",
+   "kind": "mismatch",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 1819,
+    "inputTokens": 1863,
+    "outputTokens": 72,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": "standing dumbbell hold",
+   "issues": []
+  },
+  {
+   "case": "mismatch-overhead-press-as-glute-bridge",
+   "kind": "mismatch",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 2672,
+    "inputTokens": 1963,
+    "outputTokens": 206,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": "Standing with arms at sides, body upright",
+   "issues": [
+    "other:ai"
+   ]
+  },
+  {
+   "case": "mismatch-overhead-press-as-glute-bridge",
+   "kind": "mismatch",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 6523,
+    "inputTokens": 2394,
+    "outputTokens": 934,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": "standing dumbbell shoulder press",
+   "issues": []
+  },
+  {
+   "case": "mismatch-plank-as-squat",
+   "kind": "mismatch",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 1032,
+    "inputTokens": 1924,
+    "outputTokens": 72,
+    "costUsd": 0.001767
+   },
+   "score": 1,
+   "observed": "forearm plank hold",
+   "issues": [
+    "shallow_depth:measured"
+   ]
+  },
+  {
+   "case": "mismatch-plank-as-squat",
+   "kind": "mismatch",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 1770,
+    "inputTokens": 1876,
+    "outputTokens": 74,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": "forearm plank",
+   "issues": [
+    "shallow_depth:measured"
+   ]
+  },
+  {
+   "case": "mismatch-plank-as-squat",
+   "kind": "mismatch",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 1883,
+    "inputTokens": 2265,
+    "outputTokens": 66,
+    "costUsd": 0.0010116
+   },
+   "score": 1,
+   "observed": "forearm plank",
+   "issues": [
+    "shallow_depth:measured"
+   ]
+  },
+  {
+   "case": "mismatch-plank-as-squat",
+   "kind": "mismatch",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 4180,
+    "inputTokens": 1987,
+    "outputTokens": 290,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": "Plank position (horizontal body)",
+   "issues": [
+    "shallow_depth:measured"
+   ]
+  },
+  {
+   "case": "mismatch-plank-as-squat",
+   "kind": "mismatch",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 6231,
+    "inputTokens": 2411,
+    "outputTokens": 941,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": "forearm plank",
+   "issues": [
+    "shallow_depth:measured"
+   ]
+  },
+  {
+   "case": "mismatch-bird-dog-as-overhead-press",
+   "kind": "mismatch",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 1191,
+    "inputTokens": 1961,
+    "outputTokens": 76,
+    "costUsd": 0.00181275
+   },
+   "score": 1,
+   "observed": "kneeling quadruped arm reach",
+   "issues": []
+  },
+  {
+   "case": "mismatch-bird-dog-as-overhead-press",
+   "kind": "mismatch",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 1893,
+    "inputTokens": 2302,
+    "outputTokens": 67,
+    "costUsd": 0.001028
+   },
+   "score": 1,
+   "observed": "bird dog exercise",
+   "issues": []
+  },
+  {
+   "case": "mismatch-bird-dog-as-overhead-press",
+   "kind": "mismatch",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 2036,
+    "inputTokens": 1913,
+    "outputTokens": 78,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": "kneeling bird dog / quadruped reach",
+   "issues": []
+  },
+  {
+   "case": "mismatch-bird-dog-as-overhead-press",
+   "kind": "mismatch",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 4226,
+    "inputTokens": 2034,
+    "outputTokens": 214,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": "Plank (floor or push-up position)",
+   "issues": [
+    "other:ai"
+   ]
+  },
+  {
+   "case": "mismatch-bird-dog-as-overhead-press",
+   "kind": "mismatch",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 6607,
+    "inputTokens": 2448,
+    "outputTokens": 888,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": "bird dog",
+   "issues": []
+  },
+  {
+   "case": "empty-gray",
+   "kind": "empty",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "Spotter couldn't find a full body in the clip. Step back so you're visible from head to feet, in a bright spot.",
+   "meta": {
+    "latencyMs": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": null,
+   "issues": []
+  },
+  {
+   "case": "empty-gray",
+   "kind": "empty",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "Spotter couldn't find a full body in the clip. Step back so you're visible from head to feet, in a bright spot.",
+   "meta": {
+    "latencyMs": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": null,
+   "issues": []
+  },
+  {
+   "case": "empty-gray",
+   "kind": "empty",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "Spotter couldn't find a full body in the clip. Step back so you're visible from head to feet, in a bright spot.",
+   "meta": {
+    "latencyMs": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": null,
+   "issues": []
+  },
+  {
+   "case": "empty-gray",
+   "kind": "empty",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "Spotter couldn't find a full body in the clip. Step back so you're visible from head to feet, in a bright spot.",
+   "meta": {
+    "latencyMs": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": null,
+   "issues": []
+  },
+  {
+   "case": "empty-gray",
+   "kind": "empty",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "Spotter couldn't find a full body in the clip. Step back so you're visible from head to feet, in a bright spot.",
+   "meta": {
+    "latencyMs": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": null,
+   "issues": []
+  },
+  {
+   "case": "empty-dark",
+   "kind": "empty",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "Spotter couldn't find a full body in the clip. Step back so you're visible from head to feet, in a bright spot.",
+   "meta": {
+    "latencyMs": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": null,
+   "issues": []
+  },
+  {
+   "case": "empty-dark",
+   "kind": "empty",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "Spotter couldn't find a full body in the clip. Step back so you're visible from head to feet, in a bright spot.",
+   "meta": {
+    "latencyMs": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": null,
+   "issues": []
+  },
+  {
+   "case": "empty-dark",
+   "kind": "empty",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "Spotter couldn't find a full body in the clip. Step back so you're visible from head to feet, in a bright spot.",
+   "meta": {
+    "latencyMs": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": null,
+   "issues": []
+  },
+  {
+   "case": "empty-dark",
+   "kind": "empty",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "Spotter couldn't find a full body in the clip. Step back so you're visible from head to feet, in a bright spot.",
+   "meta": {
+    "latencyMs": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": null,
+   "issues": []
+  },
+  {
+   "case": "empty-dark",
+   "kind": "empty",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "Spotter couldn't find a full body in the clip. Step back so you're visible from head to feet, in a bright spot.",
+   "meta": {
+    "latencyMs": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": null,
+   "issues": []
+  },
+  {
+   "case": "feet-cut-squat",
+   "kind": "framing",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "Spotter couldn't find a full body in the clip. Step back so you're visible from head to feet, in a bright spot.",
+   "meta": {
+    "latencyMs": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": null,
+   "issues": []
+  },
+  {
+   "case": "feet-cut-squat",
+   "kind": "framing",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "Spotter couldn't find a full body in the clip. Step back so you're visible from head to feet, in a bright spot.",
+   "meta": {
+    "latencyMs": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": null,
+   "issues": []
+  },
+  {
+   "case": "feet-cut-squat",
+   "kind": "framing",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "Spotter couldn't find a full body in the clip. Step back so you're visible from head to feet, in a bright spot.",
+   "meta": {
+    "latencyMs": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": null,
+   "issues": []
+  },
+  {
+   "case": "feet-cut-squat",
+   "kind": "framing",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "Spotter couldn't find a full body in the clip. Step back so you're visible from head to feet, in a bright spot.",
+   "meta": {
+    "latencyMs": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": null,
+   "issues": []
+  },
+  {
+   "case": "feet-cut-squat",
+   "kind": "framing",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "Spotter couldn't find a full body in the clip. Step back so you're visible from head to feet, in a bright spot.",
+   "meta": {
+    "latencyMs": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": null,
+   "issues": []
+  },
+  {
+   "case": "feet-cut-lunge",
+   "kind": "framing",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "Spotter couldn't find a full body in the clip. Step back so you're visible from head to feet, in a bright spot.",
+   "meta": {
+    "latencyMs": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": null,
+   "issues": []
+  },
+  {
+   "case": "feet-cut-lunge",
+   "kind": "framing",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "Spotter couldn't find a full body in the clip. Step back so you're visible from head to feet, in a bright spot.",
+   "meta": {
+    "latencyMs": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": null,
+   "issues": []
+  },
+  {
+   "case": "feet-cut-lunge",
+   "kind": "framing",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "Spotter couldn't find a full body in the clip. Step back so you're visible from head to feet, in a bright spot.",
+   "meta": {
+    "latencyMs": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": null,
+   "issues": []
+  },
+  {
+   "case": "feet-cut-lunge",
+   "kind": "framing",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "Spotter couldn't find a full body in the clip. Step back so you're visible from head to feet, in a bright spot.",
+   "meta": {
+    "latencyMs": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": null,
+   "issues": []
+  },
+  {
+   "case": "feet-cut-lunge",
+   "kind": "framing",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "Spotter couldn't find a full body in the clip. Step back so you're visible from head to feet, in a bright spot.",
+   "meta": {
+    "latencyMs": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": null,
+   "issues": []
+  },
+  {
+   "case": "feet-cut-goblet-squat",
+   "kind": "framing",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "Spotter couldn't find a full body in the clip. Step back so you're visible from head to feet, in a bright spot.",
+   "meta": {
+    "latencyMs": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": null,
+   "issues": []
+  },
+  {
+   "case": "feet-cut-goblet-squat",
+   "kind": "framing",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "Spotter couldn't find a full body in the clip. Step back so you're visible from head to feet, in a bright spot.",
+   "meta": {
+    "latencyMs": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": null,
+   "issues": []
+  },
+  {
+   "case": "feet-cut-goblet-squat",
+   "kind": "framing",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "Spotter couldn't find a full body in the clip. Step back so you're visible from head to feet, in a bright spot.",
+   "meta": {
+    "latencyMs": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": null,
+   "issues": []
+  },
+  {
+   "case": "feet-cut-goblet-squat",
+   "kind": "framing",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "Spotter couldn't find a full body in the clip. Step back so you're visible from head to feet, in a bright spot.",
+   "meta": {
+    "latencyMs": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": null,
+   "issues": []
+  },
+  {
+   "case": "feet-cut-goblet-squat",
+   "kind": "framing",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "Spotter couldn't find a full body in the clip. Step back so you're visible from head to feet, in a bright spot.",
+   "meta": {
+    "latencyMs": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": null,
+   "issues": []
+  },
+  {
+   "case": "feet-cut-rdl",
+   "kind": "framing",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "Spotter couldn't find a full body in the clip. Step back so you're visible from head to feet, in a bright spot.",
+   "meta": {
+    "latencyMs": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": null,
+   "issues": []
+  },
+  {
+   "case": "feet-cut-rdl",
+   "kind": "framing",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "Spotter couldn't find a full body in the clip. Step back so you're visible from head to feet, in a bright spot.",
+   "meta": {
+    "latencyMs": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": null,
+   "issues": []
+  },
+  {
+   "case": "feet-cut-rdl",
+   "kind": "framing",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "Spotter couldn't find a full body in the clip. Step back so you're visible from head to feet, in a bright spot.",
+   "meta": {
+    "latencyMs": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": null,
+   "issues": []
+  },
+  {
+   "case": "feet-cut-rdl",
+   "kind": "framing",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "Spotter couldn't find a full body in the clip. Step back so you're visible from head to feet, in a bright spot.",
+   "meta": {
+    "latencyMs": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": null,
+   "issues": []
+  },
+  {
+   "case": "feet-cut-rdl",
+   "kind": "framing",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "Spotter couldn't find a full body in the clip. Step back so you're visible from head to feet, in a bright spot.",
+   "meta": {
+    "latencyMs": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": null,
+   "issues": []
+  },
+  {
+   "case": "feet-cut-overhead-press",
+   "kind": "framing",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "Spotter couldn't find a full body in the clip. Step back so you're visible from head to feet, in a bright spot.",
+   "meta": {
+    "latencyMs": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": null,
+   "issues": []
+  },
+  {
+   "case": "feet-cut-overhead-press",
+   "kind": "framing",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "Spotter couldn't find a full body in the clip. Step back so you're visible from head to feet, in a bright spot.",
+   "meta": {
+    "latencyMs": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": null,
+   "issues": []
+  },
+  {
+   "case": "feet-cut-overhead-press",
+   "kind": "framing",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "Spotter couldn't find a full body in the clip. Step back so you're visible from head to feet, in a bright spot.",
+   "meta": {
+    "latencyMs": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": null,
+   "issues": []
+  },
+  {
+   "case": "feet-cut-overhead-press",
+   "kind": "framing",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "Spotter couldn't find a full body in the clip. Step back so you're visible from head to feet, in a bright spot.",
+   "meta": {
+    "latencyMs": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": null,
+   "issues": []
+  },
+  {
+   "case": "feet-cut-overhead-press",
+   "kind": "framing",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "Spotter couldn't find a full body in the clip. Step back so you're visible from head to feet, in a bright spot.",
+   "meta": {
+    "latencyMs": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "costUsd": 0
+   },
+   "score": 1,
+   "observed": null,
+   "issues": []
+  }
+ ]
+}

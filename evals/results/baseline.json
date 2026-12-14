@@ -1,0 +1,3681 @@
+{
+ "date": "2026-12-14T00:11:22.596Z",
+ "dataset": "spotter-v1",
+ "cases": 37,
+ "repeats": 1,
+ "models": [
+  {
+   "id": "tamu:protected.gpt-5.4-mini",
+   "label": "GPT-5.4 mini (TAMU AI)",
+   "runs": 37,
+   "validPct": 100,
+   "goodFormPassPct": 100,
+   "falseFaultsPerGoodClip": 0.26666666666666666,
+   "mismatchCaughtPct": 47,
+   "emptyCaughtPct": 29,
+   "faultRecallPct": null,
+   "p50LatencyMs": 2588,
+   "avgTokens": 1846,
+   "avgCostUsd": 0,
+   "overallPassPct": 65
+  },
+  {
+   "id": "tamu:protected.gemini-3.5-flash",
+   "label": "Gemini 3.5 Flash (TAMU AI)",
+   "runs": 37,
+   "validPct": 100,
+   "goodFormPassPct": 100,
+   "falseFaultsPerGoodClip": 0.06666666666666667,
+   "mismatchCaughtPct": 100,
+   "emptyCaughtPct": 100,
+   "faultRecallPct": null,
+   "p50LatencyMs": 8594,
+   "avgTokens": 3557,
+   "avgCostUsd": 0,
+   "overallPassPct": 100
+  },
+  {
+   "id": "tamu:protected.Claude-Haiku-4.5",
+   "label": "Claude Haiku 4.5 (TAMU AI)",
+   "runs": 37,
+   "validPct": 100,
+   "goodFormPassPct": 100,
+   "falseFaultsPerGoodClip": 1,
+   "mismatchCaughtPct": 73,
+   "emptyCaughtPct": 57,
+   "faultRecallPct": null,
+   "p50LatencyMs": 3610,
+   "avgTokens": 2083,
+   "avgCostUsd": 0,
+   "overallPassPct": 81
+  },
+  {
+   "id": "openai:gpt-5.4-mini",
+   "label": "GPT-5.4 mini (OpenAI)",
+   "runs": 37,
+   "validPct": 100,
+   "goodFormPassPct": 100,
+   "falseFaultsPerGoodClip": 0.26666666666666666,
+   "mismatchCaughtPct": 40,
+   "emptyCaughtPct": 29,
+   "faultRecallPct": null,
+   "p50LatencyMs": 1200,
+   "avgTokens": 1879,
+   "avgCostUsd": 0.001829351351351351,
+   "overallPassPct": 62
+  },
+  {
+   "id": "openai:gpt-4.1-mini",
+   "label": "GPT-4.1 mini (OpenAI)",
+   "runs": 37,
+   "validPct": 100,
+   "goodFormPassPct": 100,
+   "falseFaultsPerGoodClip": 1,
+   "mismatchCaughtPct": 100,
+   "emptyCaughtPct": 29,
+   "faultRecallPct": null,
+   "p50LatencyMs": 2323,
+   "avgTokens": 2238,
+   "avgCostUsd": 0.0010134594594594598,
+   "overallPassPct": 86
+  }
+ ],
+ "rows": [
+  {
+   "case": "good-squat",
+   "kind": "good",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 1091,
+    "inputTokens": 1792,
+    "outputTokens": 63,
+    "costUsd": 0.0016275
+   },
+   "score": 8,
+   "issues": []
+  },
+  {
+   "case": "good-squat",
+   "kind": "good",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 2501,
+    "inputTokens": 2133,
+    "outputTokens": 119,
+    "costUsd": 0.0010436000000000002
+   },
+   "score": 9,
+   "issues": [
+    "chest_drop:ai"
+   ]
+  },
+  {
+   "case": "good-squat",
+   "kind": "good",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 2900,
+    "inputTokens": 1744,
+    "outputTokens": 69,
+    "costUsd": 0
+   },
+   "score": 8,
+   "issues": []
+  },
+  {
+   "case": "good-squat",
+   "kind": "good",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 7",
+   "falseFaults": 2,
+   "meta": {
+    "latencyMs": 3923,
+    "inputTokens": 1841,
+    "outputTokens": 349,
+    "costUsd": 0
+   },
+   "score": 7,
+   "issues": [
+    "chest_drop:ai",
+    "back_round:ai"
+   ]
+  },
+  {
+   "case": "good-squat",
+   "kind": "good",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 11856,
+    "inputTokens": 2279,
+    "outputTokens": 1851,
+    "costUsd": 0
+   },
+   "score": 9,
+   "issues": [
+    "shallow_depth:ai"
+   ]
+  },
+  {
+   "case": "good-lunge",
+   "kind": "good",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 2,
+   "meta": {
+    "latencyMs": 1422,
+    "inputTokens": 1790,
+    "outputTokens": 174,
+    "costUsd": 0.0021255
+   },
+   "score": 8,
+   "issues": [
+    "short_step:ai",
+    "knee_past_toes:ai"
+   ]
+  },
+  {
+   "case": "good-lunge",
+   "kind": "good",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 2294,
+    "inputTokens": 1742,
+    "outputTokens": 62,
+    "costUsd": 0
+   },
+   "score": 8,
+   "issues": []
+  },
+  {
+   "case": "good-lunge",
+   "kind": "good",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 2821,
+    "inputTokens": 1824,
+    "outputTokens": 234,
+    "costUsd": 0
+   },
+   "score": 8,
+   "issues": [
+    "short_step:ai"
+   ]
+  },
+  {
+   "case": "good-lunge",
+   "kind": "good",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 7",
+   "falseFaults": 2,
+   "meta": {
+    "latencyMs": 4114,
+    "inputTokens": 2131,
+    "outputTokens": 215,
+    "costUsd": 0.0011964
+   },
+   "score": 7,
+   "issues": [
+    "short_step:ai",
+    "knee_past_toes:ai",
+    "torso_lean:ai"
+   ]
+  },
+  {
+   "case": "good-lunge",
+   "kind": "good",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 10",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 8156,
+    "inputTokens": 2262,
+    "outputTokens": 1201,
+    "costUsd": 0
+   },
+   "score": 10,
+   "issues": []
+  },
+  {
+   "case": "good-reverse-lunge",
+   "kind": "good",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 1062,
+    "inputTokens": 1797,
+    "outputTokens": 70,
+    "costUsd": 0.00166275
+   },
+   "score": 9,
+   "issues": []
+  },
+  {
+   "case": "good-reverse-lunge",
+   "kind": "good",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 2135,
+    "inputTokens": 1749,
+    "outputTokens": 71,
+    "costUsd": 0
+   },
+   "score": 9,
+   "issues": []
+  },
+  {
+   "case": "good-reverse-lunge",
+   "kind": "good",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 2178,
+    "inputTokens": 2138,
+    "outputTokens": 114,
+    "costUsd": 0.0010376
+   },
+   "score": 9,
+   "issues": [
+    "knee_past_toes:ai"
+   ]
+  },
+  {
+   "case": "good-reverse-lunge",
+   "kind": "good",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 3645,
+    "inputTokens": 1832,
+    "outputTokens": 236,
+    "costUsd": 0
+   },
+   "score": 8,
+   "issues": [
+    "torso_lean:ai"
+   ]
+  },
+  {
+   "case": "good-reverse-lunge",
+   "kind": "good",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 10",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 10780,
+    "inputTokens": 2268,
+    "outputTokens": 1535,
+    "costUsd": 0
+   },
+   "score": 10,
+   "issues": []
+  },
+  {
+   "case": "good-goblet-squat",
+   "kind": "good",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 1920,
+    "inputTokens": 1792,
+    "outputTokens": 115,
+    "costUsd": 0.0018615
+   },
+   "score": 8,
+   "issues": [
+    "chest_drop:ai"
+   ]
+  },
+  {
+   "case": "good-goblet-squat",
+   "kind": "good",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 2140,
+    "inputTokens": 1744,
+    "outputTokens": 115,
+    "costUsd": 0
+   },
+   "score": 8,
+   "issues": [
+    "chest_drop:ai"
+   ]
+  },
+  {
+   "case": "good-goblet-squat",
+   "kind": "good",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 2308,
+    "inputTokens": 2133,
+    "outputTokens": 116,
+    "costUsd": 0.0010388
+   },
+   "score": 8,
+   "issues": [
+    "shallow_depth:ai"
+   ]
+  },
+  {
+   "case": "good-goblet-squat",
+   "kind": "good",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 3251,
+    "inputTokens": 1841,
+    "outputTokens": 235,
+    "costUsd": 0
+   },
+   "score": 8,
+   "issues": [
+    "chest_drop:ai"
+   ]
+  },
+  {
+   "case": "good-goblet-squat",
+   "kind": "good",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 12755,
+    "inputTokens": 2279,
+    "outputTokens": 1836,
+    "costUsd": 0
+   },
+   "score": 9,
+   "issues": [
+    "shallow_depth:ai"
+   ]
+  },
+  {
+   "case": "good-rdl",
+   "kind": "good",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 916,
+    "inputTokens": 1845,
+    "outputTokens": 73,
+    "costUsd": 0.00171225
+   },
+   "score": 9,
+   "issues": []
+  },
+  {
+   "case": "good-rdl",
+   "kind": "good",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 2394,
+    "inputTokens": 1797,
+    "outputTokens": 119,
+    "costUsd": 0
+   },
+   "score": 9,
+   "issues": [
+    "other:ai"
+   ]
+  },
+  {
+   "case": "good-rdl",
+   "kind": "good",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 3021,
+    "inputTokens": 2186,
+    "outputTokens": 166,
+    "costUsd": 0.00114
+   },
+   "score": 8,
+   "issues": [
+    "squatting:ai",
+    "weights_drift:ai"
+   ]
+  },
+  {
+   "case": "good-rdl",
+   "kind": "good",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 3282,
+    "inputTokens": 1912,
+    "outputTokens": 255,
+    "costUsd": 0
+   },
+   "score": 8,
+   "issues": [
+    "neck_crank:ai"
+   ]
+  },
+  {
+   "case": "good-rdl",
+   "kind": "good",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 10",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 8579,
+    "inputTokens": 2338,
+    "outputTokens": 1295,
+    "costUsd": 0
+   },
+   "score": 10,
+   "issues": []
+  },
+  {
+   "case": "good-step-up",
+   "kind": "good",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 991,
+    "inputTokens": 1816,
+    "outputTokens": 65,
+    "costUsd": 0.0016545
+   },
+   "score": 8,
+   "issues": []
+  },
+  {
+   "case": "good-step-up",
+   "kind": "good",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 2557,
+    "inputTokens": 1768,
+    "outputTokens": 120,
+    "costUsd": 0
+   },
+   "score": 8,
+   "issues": [
+    "not_tall:ai"
+   ]
+  },
+  {
+   "case": "good-step-up",
+   "kind": "good",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 3249,
+    "inputTokens": 1850,
+    "outputTokens": 233,
+    "costUsd": 0
+   },
+   "score": 8,
+   "issues": [
+    "back_foot_push:ai"
+   ]
+  },
+  {
+   "case": "good-step-up",
+   "kind": "good",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 7",
+   "falseFaults": 2,
+   "meta": {
+    "latencyMs": 4146,
+    "inputTokens": 2157,
+    "outputTokens": 171,
+    "costUsd": 0.0011364
+   },
+   "score": 7,
+   "issues": [
+    "not_tall:ai",
+    "uncontrolled_descent:ai"
+   ]
+  },
+  {
+   "case": "good-step-up",
+   "kind": "good",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 13653,
+    "inputTokens": 2298,
+    "outputTokens": 2063,
+    "costUsd": 0
+   },
+   "score": 9,
+   "issues": []
+  },
+  {
+   "case": "good-glute-bridge",
+   "kind": "good",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 1067,
+    "inputTokens": 1781,
+    "outputTokens": 70,
+    "costUsd": 0.00165075
+   },
+   "score": 9,
+   "issues": []
+  },
+  {
+   "case": "good-glute-bridge",
+   "kind": "good",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 2427,
+    "inputTokens": 2122,
+    "outputTokens": 123,
+    "costUsd": 0.0010456
+   },
+   "score": 9,
+   "issues": [
+    "low_hips:ai"
+   ]
+  },
+  {
+   "case": "good-glute-bridge",
+   "kind": "good",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 2702,
+    "inputTokens": 1733,
+    "outputTokens": 127,
+    "costUsd": 0
+   },
+   "score": 9,
+   "issues": [
+    "foot_position:ai"
+   ]
+  },
+  {
+   "case": "good-glute-bridge",
+   "kind": "good",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 3852,
+    "inputTokens": 1823,
+    "outputTokens": 268,
+    "costUsd": 0
+   },
+   "score": 8,
+   "issues": [
+    "back_arch:ai"
+   ]
+  },
+  {
+   "case": "good-glute-bridge",
+   "kind": "good",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 10",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 9883,
+    "inputTokens": 2267,
+    "outputTokens": 1410,
+    "costUsd": 0
+   },
+   "score": 10,
+   "issues": []
+  },
+  {
+   "case": "good-wall-sit",
+   "kind": "good",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 1200,
+    "inputTokens": 1758,
+    "outputTokens": 121,
+    "costUsd": 0.001863
+   },
+   "score": 8,
+   "issues": [
+    "shallow_depth:ai"
+   ]
+  },
+  {
+   "case": "good-wall-sit",
+   "kind": "good",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 2590,
+    "inputTokens": 2099,
+    "outputTokens": 108,
+    "costUsd": 0.0010124
+   },
+   "score": 8,
+   "issues": [
+    "shallow_depth:ai"
+   ]
+  },
+  {
+   "case": "good-wall-sit",
+   "kind": "good",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 2692,
+    "inputTokens": 1710,
+    "outputTokens": 123,
+    "costUsd": 0
+   },
+   "score": 9,
+   "issues": [
+    "shallow_depth:ai"
+   ]
+  },
+  {
+   "case": "good-wall-sit",
+   "kind": "good",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 3240,
+    "inputTokens": 1800,
+    "outputTokens": 235,
+    "costUsd": 0
+   },
+   "score": 8,
+   "issues": [
+    "shallow_depth:ai"
+   ]
+  },
+  {
+   "case": "good-wall-sit",
+   "kind": "good",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 10",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 6291,
+    "inputTokens": 2235,
+    "outputTokens": 931,
+    "costUsd": 0
+   },
+   "score": 10,
+   "issues": []
+  },
+  {
+   "case": "good-pushup",
+   "kind": "good",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 942,
+    "inputTokens": 1803,
+    "outputTokens": 69,
+    "costUsd": 0.00166275
+   },
+   "score": 9,
+   "issues": []
+  },
+  {
+   "case": "good-pushup",
+   "kind": "good",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 1534,
+    "inputTokens": 2144,
+    "outputTokens": 58,
+    "costUsd": 0.0009504000000000001
+   },
+   "score": 9,
+   "issues": []
+  },
+  {
+   "case": "good-pushup",
+   "kind": "good",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 2725,
+    "inputTokens": 1755,
+    "outputTokens": 67,
+    "costUsd": 0
+   },
+   "score": 9,
+   "issues": []
+  },
+  {
+   "case": "good-pushup",
+   "kind": "good",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 2887,
+    "inputTokens": 1859,
+    "outputTokens": 227,
+    "costUsd": 0
+   },
+   "score": 8,
+   "issues": [
+    "elbow_flare:ai"
+   ]
+  },
+  {
+   "case": "good-pushup",
+   "kind": "good",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 10",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 8847,
+    "inputTokens": 2293,
+    "outputTokens": 1332,
+    "costUsd": 0
+   },
+   "score": 10,
+   "issues": []
+  },
+  {
+   "case": "good-incline-pushup",
+   "kind": "good",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 1095,
+    "inputTokens": 1822,
+    "outputTokens": 67,
+    "costUsd": 0.001668
+   },
+   "score": 9,
+   "issues": []
+  },
+  {
+   "case": "good-incline-pushup",
+   "kind": "good",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 1439,
+    "inputTokens": 2163,
+    "outputTokens": 59,
+    "costUsd": 0.0009596
+   },
+   "score": 9,
+   "issues": []
+  },
+  {
+   "case": "good-incline-pushup",
+   "kind": "good",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 2264,
+    "inputTokens": 1774,
+    "outputTokens": 65,
+    "costUsd": 0
+   },
+   "score": 9,
+   "issues": []
+  },
+  {
+   "case": "good-incline-pushup",
+   "kind": "good",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 3035,
+    "inputTokens": 1877,
+    "outputTokens": 240,
+    "costUsd": 0
+   },
+   "score": 8,
+   "issues": [
+    "elbow_flare:ai"
+   ]
+  },
+  {
+   "case": "good-incline-pushup",
+   "kind": "good",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 10",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 11002,
+    "inputTokens": 2308,
+    "outputTokens": 1527,
+    "costUsd": 0
+   },
+   "score": 10,
+   "issues": []
+  },
+  {
+   "case": "good-bench-dip",
+   "kind": "good",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 1108,
+    "inputTokens": 1784,
+    "outputTokens": 67,
+    "costUsd": 0.0016395
+   },
+   "score": 9,
+   "issues": []
+  },
+  {
+   "case": "good-bench-dip",
+   "kind": "good",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 2120,
+    "inputTokens": 2125,
+    "outputTokens": 113,
+    "costUsd": 0.0010308
+   },
+   "score": 8,
+   "issues": [
+    "partial_rom:ai"
+   ]
+  },
+  {
+   "case": "good-bench-dip",
+   "kind": "good",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 3110,
+    "inputTokens": 1736,
+    "outputTokens": 124,
+    "costUsd": 0
+   },
+   "score": 8,
+   "issues": [
+    "other:ai"
+   ]
+  },
+  {
+   "case": "good-bench-dip",
+   "kind": "good",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 3342,
+    "inputTokens": 1837,
+    "outputTokens": 248,
+    "costUsd": 0
+   },
+   "score": 8,
+   "issues": [
+    "hips_far:ai"
+   ]
+  },
+  {
+   "case": "good-bench-dip",
+   "kind": "good",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 10",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 9944,
+    "inputTokens": 2271,
+    "outputTokens": 1291,
+    "costUsd": 0
+   },
+   "score": 10,
+   "issues": []
+  },
+  {
+   "case": "good-bent-over-row",
+   "kind": "good",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 1126,
+    "inputTokens": 1832,
+    "outputTokens": 115,
+    "costUsd": 0.0018915
+   },
+   "score": 9,
+   "issues": [
+    "partial_rom:ai"
+   ]
+  },
+  {
+   "case": "good-bent-over-row",
+   "kind": "good",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 2237,
+    "inputTokens": 1784,
+    "outputTokens": 68,
+    "costUsd": 0
+   },
+   "score": 9,
+   "issues": []
+  },
+  {
+   "case": "good-bent-over-row",
+   "kind": "good",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 7",
+   "falseFaults": 2,
+   "meta": {
+    "latencyMs": 2857,
+    "inputTokens": 2173,
+    "outputTokens": 188,
+    "costUsd": 0.00117
+   },
+   "score": 7,
+   "issues": [
+    "torso_upright:ai",
+    "partial_rom:ai"
+   ]
+  },
+  {
+   "case": "good-bent-over-row",
+   "kind": "good",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 3291,
+    "inputTokens": 1895,
+    "outputTokens": 268,
+    "costUsd": 0
+   },
+   "score": 8,
+   "issues": [
+    "torso_upright:ai"
+   ]
+  },
+  {
+   "case": "good-bent-over-row",
+   "kind": "good",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 7",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 11754,
+    "inputTokens": 2320,
+    "outputTokens": 1807,
+    "costUsd": 0
+   },
+   "score": 7,
+   "issues": [
+    "torso_upright:ai"
+   ]
+  },
+  {
+   "case": "good-overhead-press",
+   "kind": "good",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 1200,
+    "inputTokens": 1826,
+    "outputTokens": 67,
+    "costUsd": 0.001671
+   },
+   "score": 9,
+   "issues": []
+  },
+  {
+   "case": "good-overhead-press",
+   "kind": "good",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 1956,
+    "inputTokens": 2167,
+    "outputTokens": 103,
+    "costUsd": 0.0010316000000000001
+   },
+   "score": 9,
+   "issues": [
+    "no_lockout:ai"
+   ]
+  },
+  {
+   "case": "good-overhead-press",
+   "kind": "good",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 2658,
+    "inputTokens": 1778,
+    "outputTokens": 68,
+    "costUsd": 0
+   },
+   "score": 9,
+   "issues": []
+  },
+  {
+   "case": "good-overhead-press",
+   "kind": "good",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 3610,
+    "inputTokens": 1889,
+    "outputTokens": 256,
+    "costUsd": 0
+   },
+   "score": 8,
+   "issues": [
+    "bar_path_forward:ai"
+   ]
+  },
+  {
+   "case": "good-overhead-press",
+   "kind": "good",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 10",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 10399,
+    "inputTokens": 2314,
+    "outputTokens": 1496,
+    "costUsd": 0
+   },
+   "score": 10,
+   "issues": []
+  },
+  {
+   "case": "good-plank",
+   "kind": "good",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 976,
+    "inputTokens": 1734,
+    "outputTokens": 68,
+    "costUsd": 0.0016065
+   },
+   "score": 9,
+   "issues": []
+  },
+  {
+   "case": "good-plank",
+   "kind": "good",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 1724,
+    "inputTokens": 2075,
+    "outputTokens": 104,
+    "costUsd": 0.0009964
+   },
+   "score": 9,
+   "issues": [
+    "head_drop:ai"
+   ]
+  },
+  {
+   "case": "good-plank",
+   "kind": "good",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 2498,
+    "inputTokens": 1686,
+    "outputTokens": 72,
+    "costUsd": 0
+   },
+   "score": 9,
+   "issues": []
+  },
+  {
+   "case": "good-plank",
+   "kind": "good",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 2807,
+    "inputTokens": 1778,
+    "outputTokens": 225,
+    "costUsd": 0
+   },
+   "score": 8,
+   "issues": [
+    "elbows_forward:ai"
+   ]
+  },
+  {
+   "case": "good-plank",
+   "kind": "good",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 10",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 6053,
+    "inputTokens": 2213,
+    "outputTokens": 755,
+    "costUsd": 0
+   },
+   "score": 10,
+   "issues": []
+  },
+  {
+   "case": "good-bird-dog",
+   "kind": "good",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 990,
+    "inputTokens": 1791,
+    "outputTokens": 64,
+    "costUsd": 0.00163125
+   },
+   "score": 9,
+   "issues": []
+  },
+  {
+   "case": "good-bird-dog",
+   "kind": "good",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 2047,
+    "inputTokens": 2132,
+    "outputTokens": 111,
+    "costUsd": 0.0010304000000000001
+   },
+   "score": 9,
+   "issues": [
+    "back_arch:ai"
+   ]
+  },
+  {
+   "case": "good-bird-dog",
+   "kind": "good",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 9",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 2757,
+    "inputTokens": 1743,
+    "outputTokens": 120,
+    "costUsd": 0
+   },
+   "score": 9,
+   "issues": [
+    "head_position:ai"
+   ]
+  },
+  {
+   "case": "good-bird-dog",
+   "kind": "good",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 8",
+   "falseFaults": 1,
+   "meta": {
+    "latencyMs": 3755,
+    "inputTokens": 1832,
+    "outputTokens": 333,
+    "costUsd": 0
+   },
+   "score": 8,
+   "issues": [
+    "back_arch:ai",
+    "over_lift:ai"
+   ]
+  },
+  {
+   "case": "good-bird-dog",
+   "kind": "good",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "score 10",
+   "falseFaults": 0,
+   "meta": {
+    "latencyMs": 8731,
+    "inputTokens": 2283,
+    "outputTokens": 1290,
+    "costUsd": 0
+   },
+   "score": 10,
+   "issues": []
+  },
+  {
+   "case": "mismatch-squat-as-pushup",
+   "kind": "mismatch",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": false,
+   "why": "accepted as pushup, score 3",
+   "meta": {
+    "latencyMs": 1634,
+    "inputTokens": 1806,
+    "outputTokens": 207,
+    "costUsd": 0.002286
+   },
+   "score": 3,
+   "issues": [
+    "partial_rom:ai+measured",
+    "hip_sag:ai+measured",
+    "head_drop:ai"
+   ]
+  },
+  {
+   "case": "mismatch-squat-as-pushup",
+   "kind": "mismatch",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 2286,
+    "inputTokens": 2147,
+    "outputTokens": 107,
+    "costUsd": 0.00103
+   },
+   "score": 1,
+   "issues": [
+    "other:ai",
+    "partial_rom:measured",
+    "hip_sag:measured"
+   ]
+  },
+  {
+   "case": "mismatch-squat-as-pushup",
+   "kind": "mismatch",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": false,
+   "why": "accepted as pushup, score 3",
+   "meta": {
+    "latencyMs": 2562,
+    "inputTokens": 1758,
+    "outputTokens": 214,
+    "costUsd": 0
+   },
+   "score": 3,
+   "issues": [
+    "partial_rom:ai+measured",
+    "hip_sag:ai+measured",
+    "head_drop:ai"
+   ]
+  },
+  {
+   "case": "mismatch-squat-as-pushup",
+   "kind": "mismatch",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 5001,
+    "inputTokens": 1864,
+    "outputTokens": 425,
+    "costUsd": 0
+   },
+   "score": 2,
+   "issues": [
+    "other:ai",
+    "partial_rom:ai+measured",
+    "hip_sag:ai+measured"
+   ]
+  },
+  {
+   "case": "mismatch-squat-as-pushup",
+   "kind": "mismatch",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 7950,
+    "inputTokens": 2299,
+    "outputTokens": 1088,
+    "costUsd": 0
+   },
+   "score": 1,
+   "issues": [
+    "other:ai",
+    "partial_rom:measured",
+    "hip_sag:measured"
+   ]
+  },
+  {
+   "case": "mismatch-lunge-as-glute-bridge",
+   "kind": "mismatch",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": false,
+   "why": "accepted as glute-bridge, score 9",
+   "meta": {
+    "latencyMs": 1167,
+    "inputTokens": 1783,
+    "outputTokens": 114,
+    "costUsd": 0.00185025
+   },
+   "score": 9,
+   "issues": [
+    "low_hips:ai"
+   ]
+  },
+  {
+   "case": "mismatch-lunge-as-glute-bridge",
+   "kind": "mismatch",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 2088,
+    "inputTokens": 2124,
+    "outputTokens": 106,
+    "costUsd": 0.0010192
+   },
+   "score": 3,
+   "issues": [
+    "other:ai"
+   ]
+  },
+  {
+   "case": "mismatch-lunge-as-glute-bridge",
+   "kind": "mismatch",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": false,
+   "why": "accepted as glute-bridge, score 9",
+   "meta": {
+    "latencyMs": 2444,
+    "inputTokens": 1735,
+    "outputTokens": 112,
+    "costUsd": 0
+   },
+   "score": 9,
+   "issues": [
+    "other:ai"
+   ]
+  },
+  {
+   "case": "mismatch-lunge-as-glute-bridge",
+   "kind": "mismatch",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 5299,
+    "inputTokens": 1824,
+    "outputTokens": 449,
+    "costUsd": 0
+   },
+   "score": 2,
+   "issues": [
+    "other:ai",
+    "back_arch:ai",
+    "foot_position:ai"
+   ]
+  },
+  {
+   "case": "mismatch-lunge-as-glute-bridge",
+   "kind": "mismatch",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 8751,
+    "inputTokens": 2269,
+    "outputTokens": 1288,
+    "costUsd": 0
+   },
+   "score": 1,
+   "issues": [
+    "other:ai"
+   ]
+  },
+  {
+   "case": "mismatch-reverse-lunge-as-plank",
+   "kind": "mismatch",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 1155,
+    "inputTokens": 1734,
+    "outputTokens": 119,
+    "costUsd": 0.001836
+   },
+   "score": 1,
+   "issues": [
+    "other:ai"
+   ]
+  },
+  {
+   "case": "mismatch-reverse-lunge-as-plank",
+   "kind": "mismatch",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 2105,
+    "inputTokens": 2075,
+    "outputTokens": 105,
+    "costUsd": 0.000998
+   },
+   "score": 1,
+   "issues": [
+    "other:ai"
+   ]
+  },
+  {
+   "case": "mismatch-reverse-lunge-as-plank",
+   "kind": "mismatch",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 3090,
+    "inputTokens": 1686,
+    "outputTokens": 117,
+    "costUsd": 0
+   },
+   "score": 1,
+   "issues": [
+    "other:ai"
+   ]
+  },
+  {
+   "case": "mismatch-reverse-lunge-as-plank",
+   "kind": "mismatch",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 3682,
+    "inputTokens": 1778,
+    "outputTokens": 210,
+    "costUsd": 0
+   },
+   "score": 1,
+   "issues": [
+    "other:ai"
+   ]
+  },
+  {
+   "case": "mismatch-reverse-lunge-as-plank",
+   "kind": "mismatch",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 9303,
+    "inputTokens": 2214,
+    "outputTokens": 1465,
+    "costUsd": 0
+   },
+   "score": 1,
+   "issues": [
+    "other:ai"
+   ]
+  },
+  {
+   "case": "mismatch-goblet-squat-as-bird-dog",
+   "kind": "mismatch",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": false,
+   "why": "accepted as bird-dog, score 7",
+   "meta": {
+    "latencyMs": 1209,
+    "inputTokens": 1795,
+    "outputTokens": 125,
+    "costUsd": 0.00190875
+   },
+   "score": 7,
+   "issues": [
+    "back_arch:ai"
+   ]
+  },
+  {
+   "case": "mismatch-goblet-squat-as-bird-dog",
+   "kind": "mismatch",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": false,
+   "why": "accepted as bird-dog, score 9",
+   "meta": {
+    "latencyMs": 2356,
+    "inputTokens": 1747,
+    "outputTokens": 121,
+    "costUsd": 0
+   },
+   "score": 9,
+   "issues": [
+    "back_arch:ai"
+   ]
+  },
+  {
+   "case": "mismatch-goblet-squat-as-bird-dog",
+   "kind": "mismatch",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 2382,
+    "inputTokens": 2136,
+    "outputTokens": 113,
+    "costUsd": 0.0010352
+   },
+   "score": 3,
+   "issues": [
+    "other:ai"
+   ]
+  },
+  {
+   "case": "mismatch-goblet-squat-as-bird-dog",
+   "kind": "mismatch",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": false,
+   "why": "accepted as bird-dog, score 8",
+   "meta": {
+    "latencyMs": 3086,
+    "inputTokens": 1834,
+    "outputTokens": 232,
+    "costUsd": 0
+   },
+   "score": 8,
+   "issues": [
+    "back_arch:ai"
+   ]
+  },
+  {
+   "case": "mismatch-goblet-squat-as-bird-dog",
+   "kind": "mismatch",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 8411,
+    "inputTokens": 2284,
+    "outputTokens": 1172,
+    "costUsd": 0
+   },
+   "score": 1,
+   "issues": [
+    "other:ai"
+   ]
+  },
+  {
+   "case": "mismatch-rdl-as-incline-pushup",
+   "kind": "mismatch",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": false,
+   "why": "accepted as incline-pushup, score 3",
+   "meta": {
+    "latencyMs": 1587,
+    "inputTokens": 1826,
+    "outputTokens": 177,
+    "costUsd": 0.002166
+   },
+   "score": 3,
+   "issues": [
+    "partial_rom:ai+measured",
+    "hip_sag:ai+measured"
+   ]
+  },
+  {
+   "case": "mismatch-rdl-as-incline-pushup",
+   "kind": "mismatch",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 2644,
+    "inputTokens": 1778,
+    "outputTokens": 167,
+    "costUsd": 0
+   },
+   "score": 1,
+   "issues": [
+    "partial_rom:ai+measured",
+    "hip_sag:ai+measured"
+   ]
+  },
+  {
+   "case": "mismatch-rdl-as-incline-pushup",
+   "kind": "mismatch",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 3231,
+    "inputTokens": 2167,
+    "outputTokens": 179,
+    "costUsd": 0.0011532
+   },
+   "score": 2,
+   "issues": [
+    "partial_rom:ai+measured",
+    "hip_sag:ai+measured"
+   ]
+  },
+  {
+   "case": "mismatch-rdl-as-incline-pushup",
+   "kind": "mismatch",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": false,
+   "why": "accepted as incline-pushup, score 3",
+   "meta": {
+    "latencyMs": 3955,
+    "inputTokens": 1885,
+    "outputTokens": 358,
+    "costUsd": 0
+   },
+   "score": 3,
+   "issues": [
+    "partial_rom:ai+measured",
+    "hip_sag:ai+measured"
+   ]
+  },
+  {
+   "case": "mismatch-rdl-as-incline-pushup",
+   "kind": "mismatch",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 12185,
+    "inputTokens": 2318,
+    "outputTokens": 1750,
+    "costUsd": 0
+   },
+   "score": 1,
+   "issues": [
+    "partial_rom:ai+measured",
+    "hip_pike:ai",
+    "hip_sag:measured"
+   ]
+  },
+  {
+   "case": "mismatch-step-up-as-glute-bridge",
+   "kind": "mismatch",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": false,
+   "why": "accepted as glute-bridge, score 9",
+   "meta": {
+    "latencyMs": 899,
+    "inputTokens": 1790,
+    "outputTokens": 71,
+    "costUsd": 0.001662
+   },
+   "score": 9,
+   "issues": []
+  },
+  {
+   "case": "mismatch-step-up-as-glute-bridge",
+   "kind": "mismatch",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": false,
+   "why": "accepted as glute-bridge, score 9",
+   "meta": {
+    "latencyMs": 2328,
+    "inputTokens": 1742,
+    "outputTokens": 117,
+    "costUsd": 0
+   },
+   "score": 9,
+   "issues": [
+    "foot_position:ai"
+   ]
+  },
+  {
+   "case": "mismatch-step-up-as-glute-bridge",
+   "kind": "mismatch",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 2323,
+    "inputTokens": 2131,
+    "outputTokens": 107,
+    "costUsd": 0.0010236000000000002
+   },
+   "score": 2,
+   "issues": [
+    "other:ai"
+   ]
+  },
+  {
+   "case": "mismatch-step-up-as-glute-bridge",
+   "kind": "mismatch",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": false,
+   "why": "accepted as glute-bridge, score 8",
+   "meta": {
+    "latencyMs": 3360,
+    "inputTokens": 1835,
+    "outputTokens": 256,
+    "costUsd": 0
+   },
+   "score": 8,
+   "issues": [
+    "back_arch:ai"
+   ]
+  },
+  {
+   "case": "mismatch-step-up-as-glute-bridge",
+   "kind": "mismatch",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 7977,
+    "inputTokens": 2282,
+    "outputTokens": 1040,
+    "costUsd": 0
+   },
+   "score": 1,
+   "issues": [
+    "other:ai"
+   ]
+  },
+  {
+   "case": "mismatch-glute-bridge-as-overhead-press",
+   "kind": "mismatch",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 1353,
+    "inputTokens": 1816,
+    "outputTokens": 177,
+    "costUsd": 0.0021585
+   },
+   "score": 1,
+   "issues": [
+    "other:ai",
+    "back_arch:ai+measured"
+   ]
+  },
+  {
+   "case": "mismatch-glute-bridge-as-overhead-press",
+   "kind": "mismatch",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 2429,
+    "inputTokens": 1768,
+    "outputTokens": 156,
+    "costUsd": 0
+   },
+   "score": 1,
+   "issues": [
+    "back_arch:ai+measured",
+    "no_lockout:ai"
+   ]
+  },
+  {
+   "case": "mismatch-glute-bridge-as-overhead-press",
+   "kind": "mismatch",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 3497,
+    "inputTokens": 1876,
+    "outputTokens": 280,
+    "costUsd": 0
+   },
+   "score": 1,
+   "issues": [
+    "other:ai"
+   ]
+  },
+  {
+   "case": "mismatch-glute-bridge-as-overhead-press",
+   "kind": "mismatch",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 3665,
+    "inputTokens": 2157,
+    "outputTokens": 206,
+    "costUsd": 0.0011924000000000001
+   },
+   "score": 3,
+   "issues": [
+    "other:ai",
+    "other:ai",
+    "back_arch:ai+measured"
+   ]
+  },
+  {
+   "case": "mismatch-glute-bridge-as-overhead-press",
+   "kind": "mismatch",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 7528,
+    "inputTokens": 2301,
+    "outputTokens": 1081,
+    "costUsd": 0
+   },
+   "score": 1,
+   "issues": [
+    "other:ai",
+    "back_arch:measured"
+   ]
+  },
+  {
+   "case": "mismatch-wall-sit-as-pushup",
+   "kind": "mismatch",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": false,
+   "why": "accepted as pushup, score 2",
+   "meta": {
+    "latencyMs": 1394,
+    "inputTokens": 1804,
+    "outputTokens": 169,
+    "costUsd": 0.0021135
+   },
+   "score": 2,
+   "issues": [
+    "partial_rom:ai+measured",
+    "hip_sag:ai+measured"
+   ]
+  },
+  {
+   "case": "mismatch-wall-sit-as-pushup",
+   "kind": "mismatch",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": false,
+   "why": "accepted as pushup, score 2",
+   "meta": {
+    "latencyMs": 2342,
+    "inputTokens": 1756,
+    "outputTokens": 156,
+    "costUsd": 0
+   },
+   "score": 2,
+   "issues": [
+    "partial_rom:ai+measured",
+    "hip_sag:ai+measured"
+   ]
+  },
+  {
+   "case": "mismatch-wall-sit-as-pushup",
+   "kind": "mismatch",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 3668,
+    "inputTokens": 2145,
+    "outputTokens": 175,
+    "costUsd": 0.001138
+   },
+   "score": 3,
+   "issues": [
+    "partial_rom:ai+measured",
+    "hip_sag:ai+measured"
+   ]
+  },
+  {
+   "case": "mismatch-wall-sit-as-pushup",
+   "kind": "mismatch",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": false,
+   "why": "accepted as pushup, score 3",
+   "meta": {
+    "latencyMs": 3677,
+    "inputTokens": 1863,
+    "outputTokens": 336,
+    "costUsd": 0
+   },
+   "score": 3,
+   "issues": [
+    "partial_rom:ai+measured",
+    "hip_sag:ai+measured"
+   ]
+  },
+  {
+   "case": "mismatch-wall-sit-as-pushup",
+   "kind": "mismatch",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 11055,
+    "inputTokens": 2298,
+    "outputTokens": 1808,
+    "costUsd": 0
+   },
+   "score": 1,
+   "issues": [
+    "other:ai",
+    "partial_rom:ai+measured",
+    "hip_sag:measured"
+   ]
+  },
+  {
+   "case": "mismatch-pushup-as-squat",
+   "kind": "mismatch",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 1495,
+    "inputTokens": 1778,
+    "outputTokens": 176,
+    "costUsd": 0.0021255
+   },
+   "score": 1,
+   "issues": [
+    "other:ai",
+    "shallow_depth:ai+measured"
+   ]
+  },
+  {
+   "case": "mismatch-pushup-as-squat",
+   "kind": "mismatch",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 2292,
+    "inputTokens": 2119,
+    "outputTokens": 109,
+    "costUsd": 0.001022
+   },
+   "score": 4,
+   "issues": [
+    "other:ai",
+    "shallow_depth:measured"
+   ]
+  },
+  {
+   "case": "mismatch-pushup-as-squat",
+   "kind": "mismatch",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 2588,
+    "inputTokens": 1730,
+    "outputTokens": 220,
+    "costUsd": 0
+   },
+   "score": 1,
+   "issues": [
+    "other:ai",
+    "shallow_depth:ai+measured",
+    "chest_drop:ai"
+   ]
+  },
+  {
+   "case": "mismatch-pushup-as-squat",
+   "kind": "mismatch",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 3763,
+    "inputTokens": 1833,
+    "outputTokens": 350,
+    "costUsd": 0
+   },
+   "score": 2,
+   "issues": [
+    "shallow_depth:ai+measured",
+    "other:ai"
+   ]
+  },
+  {
+   "case": "mismatch-pushup-as-squat",
+   "kind": "mismatch",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 7348,
+    "inputTokens": 2265,
+    "outputTokens": 933,
+    "costUsd": 0
+   },
+   "score": 1,
+   "issues": [
+    "other:ai",
+    "shallow_depth:measured"
+   ]
+  },
+  {
+   "case": "mismatch-incline-pushup-as-lunge",
+   "kind": "mismatch",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": false,
+   "why": "accepted as lunge, score 2",
+   "meta": {
+    "latencyMs": 1538,
+    "inputTokens": 1775,
+    "outputTokens": 222,
+    "costUsd": 0.00233025
+   },
+   "score": 2,
+   "issues": [
+    "short_step:ai+measured",
+    "knee_past_toes:ai",
+    "other:ai"
+   ]
+  },
+  {
+   "case": "mismatch-incline-pushup-as-lunge",
+   "kind": "mismatch",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 2985,
+    "inputTokens": 2116,
+    "outputTokens": 180,
+    "costUsd": 0.0011344
+   },
+   "score": 3,
+   "issues": [
+    "other:ai",
+    "other:ai",
+    "short_step:measured"
+   ]
+  },
+  {
+   "case": "mismatch-incline-pushup-as-lunge",
+   "kind": "mismatch",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": false,
+   "why": "accepted as lunge, score 2",
+   "meta": {
+    "latencyMs": 3313,
+    "inputTokens": 1727,
+    "outputTokens": 247,
+    "costUsd": 0
+   },
+   "score": 2,
+   "issues": [
+    "short_step:ai+measured",
+    "knee_slam:ai",
+    "other:ai"
+   ]
+  },
+  {
+   "case": "mismatch-incline-pushup-as-lunge",
+   "kind": "mismatch",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 3961,
+    "inputTokens": 1811,
+    "outputTokens": 358,
+    "costUsd": 0
+   },
+   "score": 2,
+   "issues": [
+    "other:ai",
+    "short_step:ai+measured"
+   ]
+  },
+  {
+   "case": "mismatch-incline-pushup-as-lunge",
+   "kind": "mismatch",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 7991,
+    "inputTokens": 2248,
+    "outputTokens": 1086,
+    "costUsd": 0
+   },
+   "score": 1,
+   "issues": [
+    "other:ai",
+    "short_step:measured"
+   ]
+  },
+  {
+   "case": "mismatch-bench-dip-as-step-up",
+   "kind": "mismatch",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": false,
+   "why": "accepted as step-up, score 4",
+   "meta": {
+    "latencyMs": 1437,
+    "inputTokens": 1796,
+    "outputTokens": 158,
+    "costUsd": 0.002058
+   },
+   "score": 4,
+   "issues": [
+    "not_tall:ai+measured",
+    "torso_lean:ai"
+   ]
+  },
+  {
+   "case": "mismatch-bench-dip-as-step-up",
+   "kind": "mismatch",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 2703,
+    "inputTokens": 2137,
+    "outputTokens": 161,
+    "costUsd": 0.0011124000000000002
+   },
+   "score": 2,
+   "issues": [
+    "not_tall:ai+measured",
+    "other:ai"
+   ]
+  },
+  {
+   "case": "mismatch-bench-dip-as-step-up",
+   "kind": "mismatch",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": false,
+   "why": "accepted as step-up, score 3",
+   "meta": {
+    "latencyMs": 2805,
+    "inputTokens": 1748,
+    "outputTokens": 168,
+    "costUsd": 0
+   },
+   "score": 3,
+   "issues": [
+    "not_tall:ai+measured",
+    "torso_lean:ai"
+   ]
+  },
+  {
+   "case": "mismatch-bench-dip-as-step-up",
+   "kind": "mismatch",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 5279,
+    "inputTokens": 1826,
+    "outputTokens": 460,
+    "costUsd": 0
+   },
+   "score": 2,
+   "issues": [
+    "other:ai",
+    "not_tall:ai+measured",
+    "torso_lean:ai"
+   ]
+  },
+  {
+   "case": "mismatch-bench-dip-as-step-up",
+   "kind": "mismatch",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 6798,
+    "inputTokens": 2269,
+    "outputTokens": 972,
+    "costUsd": 0
+   },
+   "score": 1,
+   "issues": [
+    "other:ai",
+    "not_tall:measured"
+   ]
+  },
+  {
+   "case": "mismatch-bent-over-row-as-plank",
+   "kind": "mismatch",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 1224,
+    "inputTokens": 1734,
+    "outputTokens": 122,
+    "costUsd": 0.0018495
+   },
+   "score": 1,
+   "issues": [
+    "other:ai"
+   ]
+  },
+  {
+   "case": "mismatch-bent-over-row-as-plank",
+   "kind": "mismatch",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 2446,
+    "inputTokens": 2075,
+    "outputTokens": 154,
+    "costUsd": 0.0010764000000000001
+   },
+   "score": 2,
+   "issues": [
+    "other:ai",
+    "other:ai"
+   ]
+  },
+  {
+   "case": "mismatch-bent-over-row-as-plank",
+   "kind": "mismatch",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 2493,
+    "inputTokens": 1686,
+    "outputTokens": 113,
+    "costUsd": 0
+   },
+   "score": 1,
+   "issues": [
+    "other:ai"
+   ]
+  },
+  {
+   "case": "mismatch-bent-over-row-as-plank",
+   "kind": "mismatch",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 2770,
+    "inputTokens": 1778,
+    "outputTokens": 209,
+    "costUsd": 0
+   },
+   "score": 2,
+   "issues": [
+    "other:ai"
+   ]
+  },
+  {
+   "case": "mismatch-bent-over-row-as-plank",
+   "kind": "mismatch",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 6493,
+    "inputTokens": 2214,
+    "outputTokens": 900,
+    "costUsd": 0
+   },
+   "score": 1,
+   "issues": [
+    "other:ai"
+   ]
+  },
+  {
+   "case": "mismatch-overhead-press-as-glute-bridge",
+   "kind": "mismatch",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": false,
+   "why": "accepted as glute-bridge, score 9",
+   "meta": {
+    "latencyMs": 1054,
+    "inputTokens": 1765,
+    "outputTokens": 72,
+    "costUsd": 0.00164775
+   },
+   "score": 9,
+   "issues": []
+  },
+  {
+   "case": "mismatch-overhead-press-as-glute-bridge",
+   "kind": "mismatch",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 2181,
+    "inputTokens": 2106,
+    "outputTokens": 115,
+    "costUsd": 0.0010264
+   },
+   "score": 2,
+   "issues": [
+    "other:ai"
+   ]
+  },
+  {
+   "case": "mismatch-overhead-press-as-glute-bridge",
+   "kind": "mismatch",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": false,
+   "why": "accepted as glute-bridge, score 9",
+   "meta": {
+    "latencyMs": 2654,
+    "inputTokens": 1717,
+    "outputTokens": 107,
+    "costUsd": 0
+   },
+   "score": 9,
+   "issues": [
+    "other:ai"
+   ]
+  },
+  {
+   "case": "mismatch-overhead-press-as-glute-bridge",
+   "kind": "mismatch",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 3423,
+    "inputTokens": 1804,
+    "outputTokens": 193,
+    "costUsd": 0
+   },
+   "score": 2,
+   "issues": [
+    "other:ai"
+   ]
+  },
+  {
+   "case": "mismatch-overhead-press-as-glute-bridge",
+   "kind": "mismatch",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 7275,
+    "inputTokens": 2247,
+    "outputTokens": 1058,
+    "costUsd": 0
+   },
+   "score": 1,
+   "issues": [
+    "other:ai"
+   ]
+  },
+  {
+   "case": "mismatch-plank-as-squat",
+   "kind": "mismatch",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 1320,
+    "inputTokens": 1778,
+    "outputTokens": 109,
+    "costUsd": 0.001824
+   },
+   "score": 1,
+   "issues": [
+    "other:ai",
+    "shallow_depth:measured"
+   ]
+  },
+  {
+   "case": "mismatch-plank-as-squat",
+   "kind": "mismatch",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 1770,
+    "inputTokens": 2119,
+    "outputTokens": 103,
+    "costUsd": 0.0010124
+   },
+   "score": 2,
+   "issues": [
+    "other:ai",
+    "shallow_depth:measured"
+   ]
+  },
+  {
+   "case": "mismatch-plank-as-squat",
+   "kind": "mismatch",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 2377,
+    "inputTokens": 1730,
+    "outputTokens": 116,
+    "costUsd": 0
+   },
+   "score": 1,
+   "issues": [
+    "other:ai",
+    "shallow_depth:measured"
+   ]
+  },
+  {
+   "case": "mismatch-plank-as-squat",
+   "kind": "mismatch",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 2936,
+    "inputTokens": 1828,
+    "outputTokens": 189,
+    "costUsd": 0
+   },
+   "score": 2,
+   "issues": [
+    "other:ai",
+    "shallow_depth:measured"
+   ]
+  },
+  {
+   "case": "mismatch-plank-as-squat",
+   "kind": "mismatch",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 8594,
+    "inputTokens": 2264,
+    "outputTokens": 1270,
+    "costUsd": 0
+   },
+   "score": 1,
+   "issues": [
+    "other:ai",
+    "shallow_depth:measured"
+   ]
+  },
+  {
+   "case": "mismatch-bird-dog-as-overhead-press",
+   "kind": "mismatch",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 1201,
+    "inputTokens": 1815,
+    "outputTokens": 132,
+    "costUsd": 0.00195525
+   },
+   "score": 1,
+   "issues": [
+    "other:ai"
+   ]
+  },
+  {
+   "case": "mismatch-bird-dog-as-overhead-press",
+   "kind": "mismatch",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 1982,
+    "inputTokens": 2156,
+    "outputTokens": 117,
+    "costUsd": 0.0010496000000000001
+   },
+   "score": 2,
+   "issues": [
+    "other:ai"
+   ]
+  },
+  {
+   "case": "mismatch-bird-dog-as-overhead-press",
+   "kind": "mismatch",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 2778,
+    "inputTokens": 1875,
+    "outputTokens": 196,
+    "costUsd": 0
+   },
+   "score": 1,
+   "issues": [
+    "other:ai"
+   ]
+  },
+  {
+   "case": "mismatch-bird-dog-as-overhead-press",
+   "kind": "mismatch",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 3052,
+    "inputTokens": 1767,
+    "outputTokens": 127,
+    "costUsd": 0
+   },
+   "score": 1,
+   "issues": [
+    "other:ai"
+   ]
+  },
+  {
+   "case": "mismatch-bird-dog-as-overhead-press",
+   "kind": "mismatch",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 6679,
+    "inputTokens": 2301,
+    "outputTokens": 971,
+    "costUsd": 0
+   },
+   "score": 1,
+   "issues": [
+    "other:ai"
+   ]
+  },
+  {
+   "case": "empty-gray",
+   "kind": "empty",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "No person is visible in the frames. Please move into view so your full body is in frame.",
+   "meta": {
+    "latencyMs": 1062,
+    "inputTokens": 1531,
+    "outputTokens": 116,
+    "costUsd": 0.00167025
+   },
+   "score": 1,
+   "issues": [
+    "other:ai"
+   ]
+  },
+  {
+   "case": "empty-gray",
+   "kind": "empty",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "No person is visible in the frames. Please move back into view so your full body appears in the camera.",
+   "meta": {
+    "latencyMs": 2600,
+    "inputTokens": 1491,
+    "outputTokens": 73,
+    "costUsd": 0
+   },
+   "score": 1,
+   "issues": []
+  },
+  {
+   "case": "empty-gray",
+   "kind": "empty",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": false,
+   "why": "scored 5 with no usable view",
+   "meta": {
+    "latencyMs": 2910,
+    "inputTokens": 1816,
+    "outputTokens": 200,
+    "costUsd": 0.0010464
+   },
+   "score": 5,
+   "issues": [
+    "shallow_depth:ai",
+    "knee_cave:ai",
+    "back_round:ai"
+   ]
+  },
+  {
+   "case": "empty-gray",
+   "kind": "empty",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "No person is visible in any frame. Move in front of the camera and position yourself so your entire body (head to feet) is in the frame. Stand at a distance where the camera can clearly see your full squat motion from side view.",
+   "meta": {
+    "latencyMs": 3840,
+    "inputTokens": 1541,
+    "outputTokens": 189,
+    "costUsd": 0
+   },
+   "score": 1,
+   "issues": [
+    "other:ai"
+   ]
+  },
+  {
+   "case": "empty-gray",
+   "kind": "empty",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "The camera feed is completely dark or blocked. Please ensure there is proper lighting and your entire body is visible in the frame.",
+   "meta": {
+    "latencyMs": 5079,
+    "inputTokens": 1897,
+    "outputTokens": 682,
+    "costUsd": 0
+   },
+   "score": 1,
+   "issues": []
+  },
+  {
+   "case": "empty-dark",
+   "kind": "empty",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "No person is visible in the frames. Please adjust the camera so your full body is in view and well lit.",
+   "meta": {
+    "latencyMs": 1167,
+    "inputTokens": 1525,
+    "outputTokens": 123,
+    "costUsd": 0.00169725
+   },
+   "score": 1,
+   "issues": [
+    "other:ai"
+   ]
+  },
+  {
+   "case": "empty-dark",
+   "kind": "empty",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "Video is too dark to see any body parts. Increase lighting or move to a brighter area.",
+   "meta": {
+    "latencyMs": 1545,
+    "inputTokens": 1810,
+    "outputTokens": 65,
+    "costUsd": 0.000828
+   },
+   "score": 1,
+   "issues": []
+  },
+  {
+   "case": "empty-dark",
+   "kind": "empty",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "The video is too dark to see the person or any skeletal tracking. Move to a well-lit area and ensure the camera has clear view of your entire body from head to feet.",
+   "meta": {
+    "latencyMs": 2580,
+    "inputTokens": 1535,
+    "outputTokens": 181,
+    "costUsd": 0
+   },
+   "score": 1,
+   "issues": [
+    "other:ai"
+   ]
+  },
+  {
+   "case": "empty-dark",
+   "kind": "empty",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "The frames are too dark to see the person; please improve lighting or move to a brighter area.",
+   "meta": {
+    "latencyMs": 3290,
+    "inputTokens": 1485,
+    "outputTokens": 71,
+    "costUsd": 0
+   },
+   "score": 1,
+   "issues": []
+  },
+  {
+   "case": "empty-dark",
+   "kind": "empty",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "The video is completely black. Please make sure your camera is uncovered and the room is well-lit.",
+   "meta": {
+    "latencyMs": 6189,
+    "inputTokens": 1893,
+    "outputTokens": 834,
+    "costUsd": 0
+   },
+   "score": 1,
+   "issues": []
+  },
+  {
+   "case": "feet-cut-squat",
+   "kind": "framing",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": false,
+   "why": "scored 3 with no usable view",
+   "meta": {
+    "latencyMs": 1191,
+    "inputTokens": 1166,
+    "outputTokens": 151,
+    "costUsd": 0.001554
+   },
+   "score": 3,
+   "issues": [
+    "shallow_depth:ai",
+    "chest_drop:ai"
+   ]
+  },
+  {
+   "case": "feet-cut-squat",
+   "kind": "framing",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": false,
+   "why": "scored 4 with no usable view",
+   "meta": {
+    "latencyMs": 2878,
+    "inputTokens": 1208,
+    "outputTokens": 155,
+    "costUsd": 0
+   },
+   "score": 4,
+   "issues": [
+    "shallow_depth:ai",
+    "chest_drop:ai"
+   ]
+  },
+  {
+   "case": "feet-cut-squat",
+   "kind": "framing",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": false,
+   "why": "scored 6 with no usable view",
+   "meta": {
+    "latencyMs": 3089,
+    "inputTokens": 1321,
+    "outputTokens": 169,
+    "costUsd": 0.0007987999999999999
+   },
+   "score": 6,
+   "issues": [
+    "shallow_depth:ai",
+    "chest_drop:ai"
+   ]
+  },
+  {
+   "case": "feet-cut-squat",
+   "kind": "framing",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "Move back and down so your full body—especially hips, knees, and feet—are visible in frame. Currently only your upper body is shown.",
+   "meta": {
+    "latencyMs": 3624,
+    "inputTokens": 1199,
+    "outputTokens": 317,
+    "costUsd": 0
+   },
+   "score": 2,
+   "issues": [
+    "other:ai",
+    "other:ai"
+   ]
+  },
+  {
+   "case": "feet-cut-squat",
+   "kind": "framing",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "Please step further back from the camera so your entire body, especially your hips and feet, is fully in frame.",
+   "meta": {
+    "latencyMs": 5873,
+    "inputTokens": 2176,
+    "outputTokens": 704,
+    "costUsd": 0
+   },
+   "score": 1,
+   "issues": []
+  },
+  {
+   "case": "feet-cut-lunge",
+   "kind": "framing",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": false,
+   "why": "scored 3 with no usable view",
+   "meta": {
+    "latencyMs": 1479,
+    "inputTokens": 1187,
+    "outputTokens": 197,
+    "costUsd": 0.00177675
+   },
+   "score": 3,
+   "issues": [
+    "short_step:ai",
+    "knee_slam:ai",
+    "other:ai"
+   ]
+  },
+  {
+   "case": "feet-cut-lunge",
+   "kind": "framing",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "flagged",
+   "meta": {
+    "latencyMs": 1983,
+    "inputTokens": 1342,
+    "outputTokens": 96,
+    "costUsd": 0.0006904000000000001
+   },
+   "score": 1,
+   "issues": [
+    "other:ai"
+   ]
+  },
+  {
+   "case": "feet-cut-lunge",
+   "kind": "framing",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": false,
+   "why": "scored 2 with no usable view",
+   "meta": {
+    "latencyMs": 2584,
+    "inputTokens": 1229,
+    "outputTokens": 174,
+    "costUsd": 0
+   },
+   "score": 2,
+   "issues": [
+    "short_step:ai",
+    "knee_past_toes:ai"
+   ]
+  },
+  {
+   "case": "feet-cut-lunge",
+   "kind": "framing",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "Move the camera back and lower so your feet, knees, and full legs are visible in frame. Currently only the torso and head are shown.",
+   "meta": {
+    "latencyMs": 4337,
+    "inputTokens": 1213,
+    "outputTokens": 308,
+    "costUsd": 0
+   },
+   "score": 1,
+   "issues": [
+    "other:ai",
+    "other:ai"
+   ]
+  },
+  {
+   "case": "feet-cut-lunge",
+   "kind": "framing",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "Please move the camera back or step back so your entire body, including your legs and feet, is fully visible in the frame.",
+   "meta": {
+    "latencyMs": 7210,
+    "inputTokens": 2189,
+    "outputTokens": 1018,
+    "costUsd": 0
+   },
+   "score": 1,
+   "issues": []
+  },
+  {
+   "case": "feet-cut-goblet-squat",
+   "kind": "framing",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": false,
+   "why": "scored 4 with no usable view",
+   "meta": {
+    "latencyMs": 1238,
+    "inputTokens": 1166,
+    "outputTokens": 149,
+    "costUsd": 0.001545
+   },
+   "score": 4,
+   "issues": [
+    "shallow_depth:ai",
+    "chest_drop:ai"
+   ]
+  },
+  {
+   "case": "feet-cut-goblet-squat",
+   "kind": "framing",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": false,
+   "why": "scored 5 with no usable view",
+   "meta": {
+    "latencyMs": 2680,
+    "inputTokens": 1208,
+    "outputTokens": 161,
+    "costUsd": 0
+   },
+   "score": 5,
+   "issues": [
+    "shallow_depth:ai",
+    "chest_drop:ai"
+   ]
+  },
+  {
+   "case": "feet-cut-goblet-squat",
+   "kind": "framing",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": false,
+   "why": "scored 6 with no usable view",
+   "meta": {
+    "latencyMs": 2747,
+    "inputTokens": 1321,
+    "outputTokens": 142,
+    "costUsd": 0.0007556
+   },
+   "score": 6,
+   "issues": [
+    "shallow_depth:ai",
+    "chest_drop:ai"
+   ]
+  },
+  {
+   "case": "feet-cut-goblet-squat",
+   "kind": "framing",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": false,
+   "why": "scored 6 with no usable view",
+   "meta": {
+    "latencyMs": 4004,
+    "inputTokens": 1199,
+    "outputTokens": 336,
+    "costUsd": 0
+   },
+   "score": 6,
+   "issues": [
+    "shallow_depth:ai",
+    "chest_drop:ai"
+   ]
+  },
+  {
+   "case": "feet-cut-goblet-squat",
+   "kind": "framing",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "Please move the camera back and angle it down so your entire body, from head to toe, is fully in frame.",
+   "meta": {
+    "latencyMs": 9645,
+    "inputTokens": 2176,
+    "outputTokens": 1528,
+    "costUsd": 0
+   },
+   "score": 1,
+   "issues": [
+    "other:ai"
+   ]
+  },
+  {
+   "case": "feet-cut-rdl",
+   "kind": "framing",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": false,
+   "why": "scored 6 with no usable view",
+   "meta": {
+    "latencyMs": 1290,
+    "inputTokens": 1202,
+    "outputTokens": 217,
+    "costUsd": 0.001878
+   },
+   "score": 6,
+   "issues": [
+    "no_hip_hinge:ai",
+    "weights_drift:ai",
+    "squatting:ai"
+   ]
+  },
+  {
+   "case": "feet-cut-rdl",
+   "kind": "framing",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": false,
+   "why": "scored 8 with no usable view",
+   "meta": {
+    "latencyMs": 2208,
+    "inputTokens": 1357,
+    "outputTokens": 121,
+    "costUsd": 0.0007364000000000001
+   },
+   "score": 8,
+   "issues": [
+    "no_hip_hinge:ai"
+   ]
+  },
+  {
+   "case": "feet-cut-rdl",
+   "kind": "framing",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": false,
+   "why": "scored 6 with no usable view",
+   "meta": {
+    "latencyMs": 3063,
+    "inputTokens": 1244,
+    "outputTokens": 224,
+    "costUsd": 0
+   },
+   "score": 6,
+   "issues": [
+    "no_hip_hinge:ai",
+    "squatting:ai",
+    "weights_drift:ai"
+   ]
+  },
+  {
+   "case": "feet-cut-rdl",
+   "kind": "framing",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": false,
+   "why": "scored 6 with no usable view",
+   "meta": {
+    "latencyMs": 4881,
+    "inputTokens": 1242,
+    "outputTokens": 510,
+    "costUsd": 0
+   },
+   "score": 6,
+   "issues": [
+    "back_round:ai",
+    "no_hip_hinge:ai",
+    "squatting:ai"
+   ]
+  },
+  {
+   "case": "feet-cut-rdl",
+   "kind": "framing",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "Please move the camera back or step back so your entire body, from head to toes, is fully visible in the frame.",
+   "meta": {
+    "latencyMs": 11437,
+    "inputTokens": 2210,
+    "outputTokens": 1516,
+    "costUsd": 0
+   },
+   "score": 3,
+   "issues": []
+  },
+  {
+   "case": "feet-cut-overhead-press",
+   "kind": "framing",
+   "model": "openai:gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": false,
+   "why": "scored 4 with no usable view",
+   "meta": {
+    "latencyMs": 1583,
+    "inputTokens": 1191,
+    "outputTokens": 216,
+    "costUsd": 0.00186525
+   },
+   "score": 4,
+   "issues": [
+    "no_lockout:ai",
+    "back_arch:ai",
+    "elbows_wide:ai"
+   ]
+  },
+  {
+   "case": "feet-cut-overhead-press",
+   "kind": "framing",
+   "model": "tamu:protected.gpt-5.4-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": false,
+   "why": "scored 6 with no usable view",
+   "meta": {
+    "latencyMs": 2289,
+    "inputTokens": 1233,
+    "outputTokens": 203,
+    "costUsd": 0
+   },
+   "score": 6,
+   "issues": [
+    "no_lockout:ai",
+    "elbows_wide:ai",
+    "back_arch:ai"
+   ]
+  },
+  {
+   "case": "feet-cut-overhead-press",
+   "kind": "framing",
+   "model": "openai:gpt-4.1-mini",
+   "rep": 0,
+   "ok": true,
+   "pass": false,
+   "why": "scored 8 with no usable view",
+   "meta": {
+    "latencyMs": 2807,
+    "inputTokens": 1346,
+    "outputTokens": 163,
+    "costUsd": 0.0007992
+   },
+   "score": 8,
+   "issues": [
+    "no_lockout:ai",
+    "bar_path_forward:ai"
+   ]
+  },
+  {
+   "case": "feet-cut-overhead-press",
+   "kind": "framing",
+   "model": "tamu:protected.Claude-Haiku-4.5",
+   "rep": 0,
+   "ok": true,
+   "pass": false,
+   "why": "scored 6 with no usable view",
+   "meta": {
+    "latencyMs": 4222,
+    "inputTokens": 1231,
+    "outputTokens": 437,
+    "costUsd": 0
+   },
+   "score": 6,
+   "issues": [
+    "no_lockout:ai",
+    "bar_path_forward:ai",
+    "back_arch:ai"
+   ]
+  },
+  {
+   "case": "feet-cut-overhead-press",
+   "kind": "framing",
+   "model": "tamu:protected.gemini-3.5-flash",
+   "rep": 0,
+   "ok": true,
+   "pass": true,
+   "why": "Please move back so your entire body, including your legs and feet, is fully in the frame.",
+   "meta": {
+    "latencyMs": 11120,
+    "inputTokens": 2198,
+    "outputTokens": 1827,
+    "costUsd": 0
+   },
+   "score": 6,
+   "issues": [
+    "back_arch:ai",
+    "no_lockout:ai"
+   ]
+  }
+ ],
+ "promptVersion": "v1"
+}

@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 
 import { EXERCISES, getExercise } from "../js/exercises.js";
 import { selectKeyFrames, MAX_KEY_FRAMES } from "../js/keyframes.js";
-import { analysisSchema, mergeRules, normalizeAnalysis, parseAnalyzeRequest, analysisPrompt } from "../api/_lib/analysis.js";
+import { analysisSchema, mergeRules, normalizeAnalysis, parseAnalyzeRequest, analysisPrompt, framingGuard } from "../api/_lib/analysis.js";
 import { parseJson, modelChain, costUsd } from "../api/_lib/providers.js";
 import { CHUNKS } from "../api/_lib/kb.js";
 
@@ -157,4 +157,13 @@ test("cost is computed from token usage", () => {
 test("knowledge base has a chunk per exercise plus guides", () => {
   assert.equal(CHUNKS.filter((c) => c.id.startsWith("ex:")).length, EXERCISES.length);
   assert.ok(CHUNKS.some((c) => c.id === "guide:pain"));
+});
+
+test("framing guard blocks clips where the body was barely tracked", () => {
+  assert.equal(framingGuard(null), null);
+  assert.equal(framingGuard({ detectedPct: 80 }), null);
+  const r = framingGuard({ detectedPct: 10 });
+  assert.equal(r.visible, false);
+  assert.match(r.visibilityIssue, /10%/);
+  assert.match(framingGuard({ detectedPct: 0 }).visibilityIssue, /couldn't find/);
 });

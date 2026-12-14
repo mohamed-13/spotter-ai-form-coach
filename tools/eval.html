@@ -138,6 +138,7 @@
         const tbody = document.querySelector("#cases tbody");
         tbody.innerHTML = "";
         const rows = [];
+        let promptVersion = null;
         for (const [n, c] of dataset.cases.entries()) {
           $("status").textContent = `Case ${n + 1}/${dataset.cases.length}: ${c.id} (MediaPipe)…`;
           let cap;
@@ -163,13 +164,14 @@
                 });
                 const data = await res.json();
                 r = res.ok ? { ok: true, result: data.result, meta: data.meta } : { ok: false, error: data.error };
+                if (data.meta?.promptVersion) promptVersion = data.meta.promptVersion;
               } catch (e) {
                 r = { ok: false, error: e.message };
               }
               const j = judge(c, r);
               const row = { case: c.id, kind: c.kind, model: m.id, rep: k, ok: r.ok, pass: j.pass, why: j.why, falseFaults: j.falseFaults, recall: j.recall,
                 meta: r.meta ? { latencyMs: r.meta.latencyMs, inputTokens: r.meta.inputTokens, outputTokens: r.meta.outputTokens, costUsd: r.meta.costUsd } : null,
-                score: r.result?.score ?? null, issues: r.result?.issues?.map((i) => `${i.tag}:${i.source}`) ?? null };
+                score: r.result?.score ?? null, observed: r.result?.observedExercise ?? null, issues: r.result?.issues?.map((i) => `${i.tag}:${i.source}`) ?? null };
               rows.push(row);
               cells.push(`<span class="${j.pass ? "pass" : "fail"}">${j.pass ? "✓" : "✗"}</span> <span class="small muted">${esc(j.why)}</span>`);
               log(`${c.id} · ${m.label} · ${j.pass ? "PASS" : "FAIL"} · ${j.why}`);
@@ -177,7 +179,7 @@
             tr.children[2 + mi].innerHTML = cells.join("<br>");
           }));
         }
-        const results = { date: new Date().toISOString(), dataset: dataset.name, cases: dataset.cases.length, repeats, models: summarize(models, rows), rows };
+        const results = { date: new Date().toISOString(), dataset: dataset.name, promptVersion: promptVersion || "v1", cases: dataset.cases.length, repeats, models: summarize(models, rows), rows };
         window.evalResults = results;
         renderSummary(results.models, results);
         $("status").textContent = `Done: ${rows.length} model calls.`;

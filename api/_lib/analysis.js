@@ -5,6 +5,8 @@
 import { getExercise } from "../../js/exercises.js";
 
 export const MAX_FRAMES = 8;
+export const PROMPT_VERSION = "v2"; // v1 = original prompt; v2 = observe-first + no-guessing rule + framing guard
+export const MIN_TRACKED_PCT = 25;
 const MAX_FRAME_CHARS = 400_000; // ~300 KB JPEG as base64
 
 /** JSON schema for structured outputs. `tag` is restricted to the exercise's fault list. */
@@ -15,8 +17,9 @@ export function analysisSchema(ex) {
     schema: {
       type: "object",
       additionalProperties: false,
-      required: ["visible", "exerciseMatches", "visibilityIssue", "score", "repsObserved", "good", "issues", "cues"],
+      required: ["observedExercise", "visible", "exerciseMatches", "visibilityIssue", "score", "repsObserved", "good", "issues", "cues"],
       properties: {
+        observedExercise: { type: "string" },
         visible: { type: "boolean" },
         exerciseMatches: { type: "boolean" },
         visibilityIssue: { type: ["string", "null"] },
@@ -71,11 +74,16 @@ ${describeMeasurements(measurements)}
 Faults to look for (use these tags; "other" only for a clear problem not on this list):
 ${faultList}
 
+Step 1 (do this before judging form): look at the body position across the frames and write in "observedExercise"
+what the person is actually doing, in a few words (e.g. "standing squat", "push-up on the floor", "lying glute bridge", "no person").
+Set "exerciseMatches": false if that is not ${ex.name} or a close variation of it. Body position matters: standing vs lying
+vs on hands, upright vs horizontal. If it doesn't match, don't score the form (score 1, no issues).
+
 Rules:
 - Only report what you can see in the frames or what the measurements show. Never invent problems.
 - If a reference is NOT MET, treat that fault as confirmed and include it.
 - Set "visible": false if the body is mostly out of frame, too dark, or no person is present, and say in "visibilityIssue" what to change (e.g. "Move back so your feet are in frame").
-- Set "exerciseMatches": false if the person is clearly doing a different exercise than ${ex.name}.
+- Never guess about body parts you can't see. If the joints a fault depends on (hips, knees, feet, elbows) are cut off, set "visible": false instead of reporting faults.
 - At most 3 issues, most important first. "severity": "safety" for injury risk, "form" for technique, "minor" for polish.
 - If form is good, return 0-1 minor issues and a high score (8-10). Score 1-10.
 - Use plain, encouraging language. Each "fix" is one short, actionable sentence.
@@ -83,7 +91,7 @@ Rules:
 - "repsObserved": ${ex.hold ? "null (this is a hold)" : "prefer the MediaPipe rep count if given"}.
 - "good": 1-2 short strings. "cues": 2-3 phrases of at most 4 words.
 
-Return ONLY a JSON object with keys: visible, exerciseMatches, visibilityIssue, score, repsObserved, good, issues (each: tag, problem, fix, timestamp, severity), cues.`;
+Return ONLY a JSON object with keys: observedExercise, visible, exerciseMatches, visibilityIssue, score, repsObserved, good, issues (each: tag, problem, fix, timestamp, severity), cues.`;
 }
 
 const str = (v) => (typeof v === "string" ? v.trim() : "");
@@ -98,6 +106,7 @@ export function normalizeAnalysis(raw, ex) {
   if (!Number.isFinite(score)) score = 5;
   const reps = raw.repsObserved == null || !Number.isFinite(Number(raw.repsObserved)) ? null : Math.round(Number(raw.repsObserved));
   return {
+    observedExercise: str(raw.observedExercise).slice(0, 80) || null,
     visible: raw.visible !== false,
     exerciseMatches: raw.exerciseMatches !== false,
     visibilityIssue: str(raw.visibilityIssue) || null,
@@ -139,6 +148,29 @@ export function mergeRules(result, ex, measurements) {
   }
   out.issues = out.issues.slice(0, 4);
   return out;
+}
+
+/**
+ * Deterministic guard: if MediaPipe saw the full body in under MIN_TRACKED_PCT of frames,
+ * don't ask the model at all (in the baseline eval, models invented faults for legs they
+ * couldn't see). Returns a ready "not visible" result, or null to continue.
+ */
+export function framingGuard(measurements) {
+  if (!measurements || typeof measurements.detectedPct !== "number" || measurements.detectedPct >= MIN_TRACKED_PCT) return null;
+  return {
+    observedExercise: null,
+    visible: false,
+    exerciseMatches: true,
+    visibilityIssue:
+      measurements.detectedPct === 0
+        ? "Spotter couldn't find a full body in the clip. Step back so you're visible from head to feet, in a bright spot."
+        : `Your full body was only in frame ${measurements.detectedPct}% of the time. Move back so your head and feet both stay in view.`,
+    score: 1,
+    repsObserved: null,
+    good: [],
+    issues: [],
+    cues: [],
+  };
 }
 
 /** Checks the request body. Returns { ex, frames, measurements, model } or throws a 400-style error. */

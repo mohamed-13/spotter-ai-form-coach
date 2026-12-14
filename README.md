@@ -11,6 +11,12 @@ about your own progress.
 > a secure backend, a provider-agnostic AI layer, a hybrid rules + LLM pipeline, live voice coaching, an eval harness,
 > observability, and a RAG coach.
 
+| Feedback with measured angles | Progress and coach notes |
+|---|---|
+| ![Feedback screen](docs/screenshots/feedback.jpg) | ![History with score charts](docs/screenshots/history.jpg) |
+| **Coach chat (RAG) grounded in your history** | **AI stats and model evals** |
+| ![Coach chat](docs/screenshots/coach.jpg) | ![AI stats page](docs/screenshots/stats.jpg) |
+
 ## How it works
 
 ```mermaid
@@ -70,6 +76,33 @@ The harness runs each case through the real pipeline (MediaPipe → key frames �
 then scores the answer. Dataset: [`evals/dataset.json`](evals/dataset.json). Details: [`evals/README.md`](evals/README.md).
 
 <!-- EVAL_TABLE -->
+**37 cases × 5 models**, prompt `v2`, run 2026-12-14:
+
+| Model | Overall | Valid JSON | Good form ≥ 7 | False faults / good clip | Wrong exercise caught | No person / bad framing caught | p50 latency | Tokens | Cost / analysis |
+|---|---|---|---|---|---|---|---|---|---|
+| Gemini 3.5 Flash (TAMU AI) | **100%** | 100% | 100% | 0.00 | 100% | 100% | 6.6 s | 3,328 | free |
+| GPT-5.4 mini (OpenAI) | **100%** | 100% | 100% | 0.47 | 100% | 100% | 1.0 s | 2,016 | $0.0015 |
+| GPT-4.1 mini (OpenAI) | **100%** | 100% | 100% | 0.93 | 100% | 100% | 1.8 s | 2,355 | $0.0009 |
+| GPT-5.4 mini (TAMU AI) | **97%** | 100% | 100% | 0.33 | 93% | 100% | 2.3 s | 1,971 | free |
+| Claude Haiku 4.5 (TAMU AI) | **92%** | 100% | 100% | 1.27 | 80% | 100% | 3.3 s | 2,263 | free |
+
+**What the evals changed.** The first run (`v1`) found two failure modes: models scored a squat video as a "bad push-up" instead of flagging the wrong exercise, and with the legs cropped out of frame they still reported leg faults they couldn't see. `v2` (1) makes the model name what it sees (`observedExercise`) before judging form, (2) tells it never to guess about hidden joints, and (3) adds a deterministic framing guard: if MediaPipe tracked the full body in under 25% of frames, Spotter asks you to re-frame instead of calling the model. Wrong exercise caught: GPT-5.4 mini (TAMU AI) 47% → 93% · Gemini 3.5 Flash (TAMU AI) 100% → 100% · Claude Haiku 4.5 (TAMU AI) 73% → 80% · GPT-5.4 mini (OpenAI) 40% → 100% · GPT-4.1 mini (OpenAI) 100% → 100%.
+
+Caveats, honestly: in `v2` the no-person and bad-framing cases are mostly caught by the framing guard before any model is called, so that column measures the *system*; the baseline shows how the models do on their own. False faults on good-form clips went up slightly for the GPT models, a trade-off to watch. Each category has 7-15 cases, so treat differences of one or two cases as noise.
+
+<details><summary>Baseline run (v1)</summary>
+
+| Model | Overall | Valid JSON | Good form ≥ 7 | False faults / good clip | Wrong exercise caught | No person / bad framing caught | p50 latency | Tokens | Cost / analysis |
+|---|---|---|---|---|---|---|---|---|---|
+| Gemini 3.5 Flash (TAMU AI) | **100%** | 100% | 100% | 0.07 | 100% | 100% | 8.6 s | 3,557 | free |
+| GPT-4.1 mini (OpenAI) | **86%** | 100% | 100% | 1.00 | 100% | 29% | 2.3 s | 2,238 | $0.0010 |
+| Claude Haiku 4.5 (TAMU AI) | **81%** | 100% | 100% | 1.00 | 73% | 57% | 3.6 s | 2,083 | free |
+| GPT-5.4 mini (TAMU AI) | **65%** | 100% | 100% | 0.27 | 47% | 29% | 2.6 s | 1,846 | free |
+| GPT-5.4 mini (OpenAI) | **62%** | 100% | 100% | 0.27 | 40% | 29% | 1.2 s | 1,879 | $0.0018 |
+</details>
+
+TAMU AI is free for Texas A&M students, so those models cost $0 here; OpenAI costs use list prices. Fault recall needs labeled fault clips, which the dataset doesn't have yet (see Limitations).
+<!-- /EVAL_TABLE -->
 
 ## Run it locally
 
