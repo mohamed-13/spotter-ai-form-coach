@@ -5,7 +5,7 @@ Pick an exercise, record a 15-second set (or upload one from your phone), and yo
 the top things to fix with the exact moment they happened, spoken cues *while* you train, and a coach you can chat with
 about your own progress.
 
-**Live demo: [spotter-ai-form-coach.vercel.app](https://spotter-ai-form-coach.vercel.app)** · Log in as **Alex** to see history, charts and coach notes. Use Chrome or Edge on a laptop; allow the camera, or upload a short side-view clip.
+**Live demo: [spotter-ai-form-coach.vercel.app](https://spotter-ai-form-coach.vercel.app)** · Create a free account, or click **Try the demo** to see Alex's history, charts and coach notes. Use Chrome or Edge on a laptop; allow the camera, or upload a short side-view clip.
 
 > Built originally by a Texas A&M team at a Google workshop (see [Credits](#credits)), then rebuilt as v2:
 > a secure backend, a provider-agnostic AI layer, a hybrid rules + LLM pipeline, live voice coaching, an eval harness,
@@ -63,7 +63,8 @@ flowchart LR
 | 📈 **Progress** | Score-over-time charts per exercise, recurring vs fixed mistakes, "focus next time" notes |
 | 🎛 **Model picker** | Choose the model per analysis; every answer shows model, latency, tokens and cost |
 | 🧪 **Eval harness** | [`tools/eval.html`](tools/eval.html) runs a labeled dataset through every model and scores them |
-| 🔒 **Privacy** | Video never leaves the device; only text feedback is saved (localStorage) |
+| 👤 **Accounts** | Email + password sign-up, email confirmation, password reset, account page. Data syncs across devices (Supabase) |
+| 🔒 **Privacy** | Video never leaves the device; only text feedback is saved. Row-level security keeps every account to its own rows |
 
 16 exercises across lower body, upper body and core, each with a Google Flow reference video of correct form.
 
@@ -112,12 +113,21 @@ npm test                  # unit tests (no keys needed)
 ```
 
 With no keys, Spotter runs in **demo mode** with sample feedback, so the whole flow still works.
+Without Supabase settings, sign-up is hidden and only the demo account is offered.
+
+### Accounts (optional, free)
+
+1. Create a project at [supabase.com](https://supabase.com) and run [`supabase/schema.sql`](supabase/schema.sql) in the SQL Editor.
+   It creates two tables with row-level security, so each user can only read and write their own rows.
+2. Authentication → URL Configuration: set the Site URL to your deployed URL and add `http://localhost:8000` as a redirect URL.
+3. Put `SUPABASE_URL` and the **publishable** key (`SUPABASE_ANON_KEY`) in `.env`. Never the secret key: `/api/health`
+   refuses to serve one.
 
 ## Deploy (Vercel, free tier)
 
 1. Import this repo in Vercel (no build step; static files + `/api` functions).
-2. Add environment variables: `OPENAI_API_KEY` (and any other provider key listed in `.env.example`). Optional: `AI_MODEL_CHAIN`, `RATE_LIMIT_PER_HOUR`.
-3. Deploy. `GET /api/health` shows which models are live (never the keys).
+2. Add environment variables: `OPENAI_API_KEY` (and any other provider key listed in `.env.example`), plus `SUPABASE_URL` and `SUPABASE_ANON_KEY` for accounts. Optional: `AI_MODEL_CHAIN`, `RATE_LIMIT_PER_HOUR`.
+3. Deploy. `GET /api/health` shows which models are live and the public Supabase config (never the AI keys).
 
 ## Project layout
 
@@ -129,11 +139,13 @@ js/keyframes.js             key-frame selection
 js/voice.js                 live voice coach (Web Speech API)
 js/ai.js                    client for /api, demo-mode fallbacks
 js/exercises.js             16 exercises: setup, fault tags, measured targets, fixes, cues
-js/store.js                 localStorage: users, sessions, summaries, AI call log
+js/auth.js                  sign-up, log-in, password reset (Supabase Auth, PKCE)
+js/store.js                 sessions + coach notes: Supabase for accounts, localStorage for the demo
 api/analyze.js              form analysis endpoint
 api/summary.js              per-exercise history summary
 api/coach.js                RAG coach chat
-api/health.js               which models are configured
+api/health.js               which models are configured, public Supabase config
+supabase/schema.sql         tables + row-level security policies
 api/_lib/providers.js       provider-agnostic LLM client, fallback chain, cost
 api/_lib/analysis.js        prompt, JSON schema, validation, rules + LLM merge
 api/_lib/kb.js              knowledge base + retrieval (embeddings, BM25 fallback)
@@ -149,7 +161,6 @@ scripts/dev-server.mjs      zero-dependency local server that mimics Vercel
 - Angles are 2D estimates from a side view (about ±10°); front-view faults like knee cave rely on the AI.
 - The eval set covers good form, wrong exercise, no person and bad framing. It doesn't have labeled *fault* clips yet, so fault recall
   isn't measured. Next: record deliberate-fault clips and add them with `"kind": "fault"`.
-- Demo accounts and localStorage instead of real auth.
 - The mountain climber reference video is still missing.
 
 ## Credits

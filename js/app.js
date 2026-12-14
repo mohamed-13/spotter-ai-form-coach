@@ -1,5 +1,5 @@
 // Spotter: screens, routing, and the session flow.
-// Routes: #login #home #pick #session #summary/{id} #history #history/{id} #coach
+// Routes: #login #signup #forgot #reset #account #home #pick #session #summary/{id} #history #history/{id} #coach
 
 import * as store from "./store.js";
 import { EXERCISES, CATEGORIES, getExercise } from "./exercises.js";
@@ -7,6 +7,7 @@ import { Recorder, countdown, beep } from "./recorder.js";
 import * as ai from "./ai.js";
 import * as pose from "./pose.js";
 import * as voice from "./voice.js";
+import * as auth from "./auth.js";
 
 const RECORD_SECONDS = 15;
 const COUNTDOWN_SECONDS = 5;
@@ -54,7 +55,7 @@ function header(user) {
       <a href="#home">Home</a>
       <a href="#history">History</a>
       <a href="#coach">Coach</a>
-      <span class="user-chip">${esc(user.name)}</span>
+      ${user.demo ? `<span class="user-chip" title="Demo account: data stays in this browser">${esc(user.name)} · demo</span>` : `<a class="user-chip" href="#account" title="${esc(user.email)}">${esc(user.name)}</a>`}
       <button class="link" data-action="logout">Log out</button>
     </nav>
   </header>`;
@@ -79,8 +80,9 @@ function releaseVideos(root) {
 function render(user, html) {
   releaseVideos(app);
   app.innerHTML = `${header(user)}<main>${html}</main>`;
-  on("[data-action=logout]", "click", () => {
+  on("[data-action=logout]", "click", async () => {
     store.setCurrentUser(null);
+    await auth.signOut();
     go("login");
   });
   wireReferenceVideos();
@@ -131,14 +133,20 @@ function demoBanner() {
 
 // ---- router -------------------------------------------------------------
 
+const PUBLIC_ROUTES = { login: () => viewAuth("login"), signup: () => viewAuth("signup"), forgot: () => viewAuth("forgot") };
+
 function route() {
   const [name = "", param] = location.hash.slice(1).split("/");
   const user = store.getCurrentUser();
   if (name !== "session") discardSession();
-  if (!user) return name === "login" ? viewLogin() : go("login");
+  if (auth.isRecovering()) return viewResetPassword();
+  if (!user) return PUBLIC_ROUTES[name] ? PUBLIC_ROUTES[name]() : go("login");
 
   switch (name) {
-    case "login": return viewLogin();
+    case "login":
+    case "signup":
+    case "forgot": return go("home");
+    case "account": return user.demo ? go("home") : viewAccount(user);
     case "pick": return viewPick(user);
     case "session": return session ? viewSession(user) : go("home");
     case "summary": return viewSummary(user, param);
@@ -148,23 +156,177 @@ function route() {
   }
 }
 
-// ---- login (A1, A3) -----------------------------------------------------
+// ---- sign up / log in / password reset ------------------------------------
 
-function viewLogin() {
+/** One card for log in, sign up and "forgot password", plus the one-click demo. */
+function viewAuth(mode) {
+  const enabled = auth.authEnabled();
+  const titles = { login: "Log in", signup: "Create your account", forgot: "Reset your password" };
+  const form = !enabled
+    ? `<p class="muted small">Accounts aren't set up on this server yet. You can still try the demo.</p>`
+    : `<form id="auth-form" class="auth-form" novalidate>
+        ${mode === "signup" ? `<label class="field">Name <input id="name" autocomplete="name" maxlength="40" required placeholder="What should Spotter call you?" /></label>` : ""}
+        <label class="field">Email <input id="email" type="email" autocomplete="email" required placeholder="you@example.com" /></label>
+        ${mode !== "forgot" ? `<label class="field">Password <input id="password" type="password" autocomplete="${mode === "signup" ? "new-password" : "current-password"}" minlength="8" required placeholder="${mode === "signup" ? "At least 8 characters" : ""}" /></label>` : ""}
+        <p class="form-msg" id="msg" role="status" hidden></p>
+        <button class="btn primary big" style="width:100%">${mode === "login" ? "Log in" : mode === "signup" ? "Create account" : "Send reset link"}</button>
+      </form>
+      <p class="small auth-links">${
+        mode === "login"
+          ? `New here? <a href="#signup">Create an account</a> · <a href="#forgot">Forgot password?</a>`
+          : mode === "signup"
+            ? `Already have an account? <a href="#login">Log in</a>`
+            : `<a href="#login">Back to log in</a>`
+      }</p>`;
   render(null, `
     <section class="card narrow center">
-      <h1>Your AI spotter at the Rec</h1>
-      <p class="muted">Record a 15-second set on your laptop and get instant, specific feedback on your form.</p>
-      <label class="field">Demo account
-        <select id="user">${store.USERS.map((u) => `<option value="${u.id}">${esc(u.name)}</option>`).join("")}</select>
-      </label>
-      <button class="btn primary big" id="login" style="width:100%">Log in</button>
-      <p class="hint">Alex has a few past sessions. Jordan is a brand-new user.</p>
+      <h1>${mode === "login" ? "Your AI spotter at the Rec" : esc(titles[mode])}</h1>
+      ${mode === "login" ? `<p class="muted">Record a 15-second set on your laptop and get instant, specific feedback on your form.</p>` : ""}
+      ${form}
+      <div class="divider"><span>or</span></div>
+      <button class="btn big" id="demo" style="width:100%">Try the demo (no account)</button>
+      <p class="hint">The demo logs you in as Alex, who has a few past sessions. Demo data stays in this browser.</p>
     </section>`);
-  on("#login", "click", () => {
-    store.setCurrentUser($("#user").value);
+
+  on("#demo", "click", () => {
+    store.setCurrentUser(store.DEMO_USER.id);
     go("home");
   });
+
+  const f = $("#auth-form");
+  if (!f) return;
+  const msg = (text, ok = false) => {
+    const el = $("#msg");
+    el.hidden = !text;
+    el.textContent = text || "";
+    el.className = `form-msg ${ok ? "ok" : "err"}`;
+  };
+  $(mode === "signup" ? "#name" : "#email")?.focus();
+  const notice = auth.takeLinkNotice();
+  if (notice) msg(notice, true);
+  f.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const name = $("#name")?.value.trim() || "";
+    const email = $("#email").value.trim();
+    const password = $("#password")?.value || "";
+    if (mode === "signup" && !name) return msg("Enter your name.");
+    if (!/^\S+@\S+\.\S+$/.test(email)) return msg("Enter a valid email address.");
+    if (mode !== "forgot" && password.length < 8) return msg("Passwords need at least 8 characters.");
+    const btn = f.querySelector("button");
+    btn.disabled = true;
+    msg("");
+    try {
+      if (mode === "login") {
+        await auth.signIn({ email, password });
+        return go("home");
+      }
+      if (mode === "signup") {
+        const { needsConfirmation } = await auth.signUp({ name, email, password });
+        if (!needsConfirmation) return go("home");
+        f.reset();
+        return msg(`Almost done: we sent a confirmation link to ${email}. Open it on this device to finish signing up.`, true);
+      }
+      await auth.sendPasswordReset(email);
+      msg(`If an account exists for ${email}, a reset link is on its way.`, true);
+    } catch (err) {
+      msg(err.message);
+    } finally {
+      btn.disabled = false;
+    }
+  });
+}
+
+/** Shown after the user opens a password-reset link from their email. */
+function viewResetPassword() {
+  render(null, `
+    <section class="card narrow center">
+      <h1>Choose a new password</h1>
+      <form id="reset-form" class="auth-form">
+        <label class="field">New password <input id="password" type="password" autocomplete="new-password" minlength="8" required placeholder="At least 8 characters" /></label>
+        <p class="form-msg" id="msg" role="status" hidden></p>
+        <button class="btn primary big" style="width:100%">Save password</button>
+      </form>
+    </section>`);
+  $("#password").focus();
+  on("#reset-form", "submit", async (e) => {
+    e.preventDefault();
+    const el = $("#msg");
+    const pw = $("#password").value;
+    if (pw.length < 8) return Object.assign(el, { hidden: false, textContent: "Passwords need at least 8 characters.", className: "form-msg err" });
+    try {
+      await auth.updatePassword(pw);
+      go("home");
+    } catch (err) {
+      Object.assign(el, { hidden: false, textContent: err.message, className: "form-msg err" });
+    }
+  });
+}
+
+// ---- account ---------------------------------------------------------------
+
+function viewAccount(user) {
+  const sessions = store.getSessions(user.id).length;
+  render(user, `
+    <section class="narrow-wide">
+      <span class="eyebrow">Account</span>
+      <h1>${esc(user.name)}</h1>
+      <p class="muted">${esc(user.email)} · ${sessions} saved session${sessions === 1 ? "" : "s"}</p>
+      <form class="panel auth-form" id="name-form">
+        <h3>Your name</h3>
+        <label class="field" style="margin-top:0"><input id="name" value="${esc(user.name)}" maxlength="40" required /></label>
+        <button class="btn">Save name</button> <span class="form-msg" id="name-msg" hidden></span>
+      </form>
+      <div class="panel">
+        <h3>Password</h3>
+        <p class="muted small">We'll email you a link to choose a new password.</p>
+        <button class="btn" id="reset-pw">Send password reset email</button> <span class="form-msg" id="pw-msg" hidden></span>
+      </div>
+      <div class="panel">
+        <h3>Your data</h3>
+        <p class="muted small">Spotter saves only text feedback (scores, fixes, coach notes) in your account. Videos never leave your device.</p>
+        <button class="btn danger" id="wipe">Delete all my sessions and coach notes</button> <span class="form-msg" id="wipe-msg" hidden></span>
+      </div>
+    </section>`);
+  const show = (id, text, ok) => Object.assign($(id), { hidden: false, textContent: text, className: `form-msg ${ok ? "ok" : "err"}` });
+  on("#name-form", "submit", async (e) => {
+    e.preventDefault();
+    const name = $("#name").value.trim();
+    if (!name) return show("#name-msg", "Enter a name.");
+    try {
+      await auth.updateName(name);
+      viewAccount(store.getCurrentUser());
+      show("#name-msg", "Saved.", true);
+    } catch (err) {
+      show("#name-msg", err.message);
+    }
+  });
+  on("#reset-pw", "click", async () => {
+    try {
+      await auth.sendPasswordReset(user.email);
+      show("#pw-msg", `Sent to ${user.email}.`, true);
+    } catch (err) {
+      show("#pw-msg", err.message);
+    }
+  });
+  on("#wipe", "click", async () => {
+    if (!confirm("Delete all your saved sessions and coach notes? This can't be undone.")) return;
+    try {
+      await store.deleteCloudData();
+      viewAccount(store.getCurrentUser());
+      show("#wipe-msg", "Deleted.", true);
+    } catch (err) {
+      show("#wipe-msg", err.message);
+    }
+  });
+}
+
+/** Small toast for background save errors (e.g. the network dropped while saving a session). */
+function toast(text) {
+  const el = document.createElement("div");
+  el.className = "toast";
+  el.textContent = text;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 6000);
 }
 
 // ---- home (B1, B2) ------------------------------------------------------
@@ -1078,7 +1240,14 @@ function viewCoach(user) {
 
 async function boot() {
   store.ensureSeed();
-  await ai.init();
+  store.setSyncErrorHandler(toast);
+  const health = await ai.init();
+  try {
+    await auth.init(health.supabase);
+  } catch (e) {
+    console.error("Sign-in is unavailable:", e);
+  }
+  auth.onAuthChange(route);
   window.addEventListener("hashchange", route);
   window.spotter = { resetDemoData: () => (store.resetDemoData(), route()) }; // console helper for demo prep
   route();

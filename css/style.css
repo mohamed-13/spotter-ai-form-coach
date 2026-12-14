@@ -340,3 +340,21 @@ table.data { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
 table.data th, table.data td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
 table.data th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
 table.data tr:last-child td { border-bottom: none; }
+
+/* ---- accounts ------------------------------------------------------------ */
+.auth-form { text-align: left; }
+.auth-form .field { margin: 14px 0; }
+.field input { font: inherit; font-weight: 400; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); }
+.field input:focus, .field select:focus { outline: 2px solid var(--maroon-2); outline-offset: 1px; border-color: transparent; }
+.form-msg { font-size: 0.88rem; margin: 8px 0; }
+.form-msg.err { color: var(--low); }
+.form-msg.ok { color: var(--good); }
+.auth-links { margin: 14px 0 0; }
+.divider { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 0.85rem; margin: 22px 0 14px; }
+.divider::before, .divider::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
+a.user-chip { color: inherit; text-decoration: none; }
+a.user-chip:hover { text-decoration: underline; }
+.narrow-wide { max-width: 640px; }
+.btn.danger { color: var(--low); border-color: #efc4c0; }
+.btn.danger:hover { background: var(--low-soft); }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #2a1515; color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 0.9rem; z-index: 1000; box-shadow: var(--shadow); max-width: 90vw; }

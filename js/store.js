@@ -1,10 +1,10 @@
-// Per-user data in localStorage. Keys: spotter:{userId}:sessions / :summaries / :disclaimer
-// Only text feedback is ever stored here. Videos are never saved (H2).
+// User data. Two backends behind one synchronous API, so the screens don't care which is used:
+//  - the demo account (Alex) lives in this browser's localStorage, seeded with sample history;
+//  - signed-in accounts live in Supabase (see js/auth.js). Their rows are loaded into memory
+//    at sign-in, reads come from that copy, and every write also goes to the database.
+// Only text feedback is ever stored. Videos are never saved.
 
-export const USERS = [
-  { id: "alex", name: "Alex" },
-  { id: "jordan", name: "Jordan" },
-];
+export const DEMO_USER = { id: "alex", name: "Alex", demo: true };
 
 const memory = {}; // fallback when localStorage is blocked (private mode, etc.)
 
@@ -28,20 +28,65 @@ function write(key, value) {
 
 const k = (userId, name) => `spotter:${userId}:${name}`;
 
-// ---- current user -------------------------------------------------------
+// ---- cloud account (Supabase) ----------------------------------------------
 
-export function getCurrentUser() {
-  const id = read("spotter:currentUser", null);
-  return USERS.find((u) => u.id === id) || null;
+/** { user, sessions, summaries, disclaimer, db } for the signed-in account, or null. */
+let cloud = null;
+let onSyncError = (msg) => console.error(msg);
+export const setSyncErrorHandler = (fn) => (onSyncError = fn);
+
+const isCloud = (userId) => cloud && cloud.user.id === userId;
+
+/** Called by auth.js after sign-in: loads the account's rows so reads stay synchronous. */
+export async function attachCloudUser(user, db) {
+  const [sessions, summaries] = await Promise.all([
+    db.from("workout_sessions").select("id, date, exercises").order("date", { ascending: true }),
+    db.from("exercise_summaries").select("exercise_id, summary, updated_at"),
+  ]);
+  if (sessions.error) throw new Error(`Couldn't load your sessions: ${sessions.error.message}`);
+  if (summaries.error) throw new Error(`Couldn't load your coach notes: ${summaries.error.message}`);
+  cloud = {
+    user,
+    db,
+    sessions: sessions.data.map((r) => ({ id: r.id, userId: user.id, date: r.date, exercises: r.exercises })),
+    summaries: Object.fromEntries(summaries.data.map((r) => [r.exercise_id, { ...r.summary, updatedAt: r.updated_at }])),
+    disclaimer: user.disclaimer === true,
+  };
 }
 
+export function detachCloudUser() {
+  cloud = null;
+}
+
+/** Refreshes the account's profile (name, settings) without reloading its data. */
+export function updateCloudUser(user) {
+  if (cloud && cloud.user.id === user.id) cloud.user = user;
+}
+
+/** Fire-and-forget write to Supabase; failures are reported, the in-memory copy is kept. */
+function persist(promise, what) {
+  Promise.resolve(promise)
+    .then((r) => r?.error && onSyncError(`Couldn't save ${what}: ${r.error.message}`))
+    .catch((e) => onSyncError(`Couldn't save ${what}: ${e.message}`));
+}
+
+// ---- current user -------------------------------------------------------
+
+/** The signed-in account, the demo user, or null. */
+export function getCurrentUser() {
+  if (cloud) return cloud.user;
+  return read("spotter:currentUser", null) === DEMO_USER.id ? DEMO_USER : null;
+}
+
+/** Only for the demo account; real accounts sign in through auth.js. */
 export function setCurrentUser(id) {
-  write("spotter:currentUser", id);
+  write("spotter:currentUser", id === DEMO_USER.id ? id : null);
 }
 
 // ---- sessions -----------------------------------------------------------
 
 export function getSessions(userId) {
+  if (isCloud(userId)) return cloud.sessions;
   return read(k(userId, "sessions"), []);
 }
 
@@ -50,6 +95,11 @@ export function getSession(userId, sessionId) {
 }
 
 export function saveSession(userId, session) {
+  if (isCloud(userId)) {
+    cloud.sessions = [...cloud.sessions, session];
+    persist(cloud.db.from("workout_sessions").insert({ id: session.id, date: session.date, exercises: session.exercises }), "this session");
+    return;
+  }
   write(k(userId, "sessions"), [...getSessions(userId), session]);
 }
 
@@ -68,12 +118,19 @@ export function getExerciseHistory(userId, exerciseId) {
 // ---- per-exercise AI summaries (G3) -------------------------------------
 
 export function getSummaries(userId) {
+  if (isCloud(userId)) return cloud.summaries;
   return read(k(userId, "summaries"), {});
 }
 
 export function setSummary(userId, exerciseId, summary) {
+  const updatedAt = new Date().toISOString();
+  if (isCloud(userId)) {
+    cloud.summaries = { ...cloud.summaries, [exerciseId]: { ...summary, updatedAt } };
+    persist(cloud.db.from("exercise_summaries").upsert({ user_id: userId, exercise_id: exerciseId, summary, updated_at: updatedAt }), "your coach notes");
+    return;
+  }
   const all = getSummaries(userId);
-  all[exerciseId] = { ...summary, updatedAt: new Date().toISOString() };
+  all[exerciseId] = { ...summary, updatedAt };
   write(k(userId, "summaries"), all);
 }
 
@@ -88,16 +145,34 @@ export function getLatestFocus(userId) {
 // ---- disclaimer (H1) ----------------------------------------------------
 
 export function hasAcceptedDisclaimer(userId) {
+  if (isCloud(userId)) return cloud.disclaimer;
   return read(k(userId, "disclaimer"), false) === true;
 }
 
+/** For accounts this is saved in the user's auth metadata, so it follows them across devices. */
 export function acceptDisclaimer(userId) {
+  if (isCloud(userId)) {
+    cloud.disclaimer = true;
+    persist(cloud.db.auth.updateUser({ data: { disclaimer: true } }), "your settings");
+    return;
+  }
   write(k(userId, "disclaimer"), true);
 }
 
+/** Deletes every saved session and coach note for the signed-in account (the account itself stays). */
+export async function deleteCloudData() {
+  if (!cloud) return;
+  const [a, b] = await Promise.all([
+    cloud.db.from("workout_sessions").delete().eq("user_id", cloud.user.id),
+    cloud.db.from("exercise_summaries").delete().eq("user_id", cloud.user.id),
+  ]);
+  if (a.error || b.error) throw new Error((a.error || b.error).message);
+  cloud.sessions = [];
+  cloud.summaries = {};
+}
+
 // ---- demo seed data (AT-54) ---------------------------------------------
-// Alex gets a few past sessions with improving squat scores so History looks real.
-// Jordan stays empty to show the new-user experience.
+// The demo account (Alex) gets a few past sessions with improving squat scores so History looks real.
 
 function daysAgo(n) {
   const d = new Date();
@@ -217,7 +292,7 @@ export function ensureSeed() {
 
 /** Wipes all Spotter data and re-seeds. Handy before recording the demo video. */
 export function resetDemoData() {
-  for (const u of USERS) {
+  for (const u of [DEMO_USER]) {
     for (const name of ["sessions", "summaries", "disclaimer", "seeded"]) {
       try { localStorage.removeItem(k(u.id, name)); } catch { /* ignore */ }
       delete memory[k(u.id, name)];
