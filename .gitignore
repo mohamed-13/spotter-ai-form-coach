@@ -1,8 +1,13 @@
-# Secrets: your Gemini API key lives here
+# Secrets: API keys live in .env locally and in Vercel's environment settings when deployed
+.env
+.env.*
+!.env.example
 js/config.js
 
 # Test footage of teammates (never commit)
 test-clips/
 
+node_modules/
+.vercel/
 .DS_Store
 Thumbs.db

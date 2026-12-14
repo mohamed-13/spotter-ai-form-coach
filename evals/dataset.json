@@ -1,0 +1,265 @@
+{
+  "name": "spotter-v1",
+  "description": "Good form, wrong exercise, no person, and bad framing cases. Add labeled fault clips with kind \"fault\" and expectFaults: [tags].",
+  "cases": [
+    {
+      "id": "good-squat",
+      "kind": "good",
+      "video": "videos/squat.mp4",
+      "exerciseId": "squat",
+      "note": "Reference video of correct form (Google Flow)"
+    },
+    {
+      "id": "good-lunge",
+      "kind": "good",
+      "video": "videos/lunge.mp4",
+      "exerciseId": "lunge",
+      "note": "Reference video of correct form (Google Flow)"
+    },
+    {
+      "id": "good-reverse-lunge",
+      "kind": "good",
+      "video": "videos/reverse-lunge.mp4",
+      "exerciseId": "reverse-lunge",
+      "note": "Reference video of correct form (Google Flow)"
+    },
+    {
+      "id": "good-goblet-squat",
+      "kind": "good",
+      "video": "videos/goblet-squat.mp4",
+      "exerciseId": "goblet-squat",
+      "note": "Reference video of correct form (Google Flow)"
+    },
+    {
+      "id": "good-rdl",
+      "kind": "good",
+      "video": "videos/rdl.mp4",
+      "exerciseId": "rdl",
+      "note": "Reference video of correct form (Google Flow)"
+    },
+    {
+      "id": "good-step-up",
+      "kind": "good",
+      "video": "videos/step-up.mp4",
+      "exerciseId": "step-up",
+      "note": "Reference video of correct form (Google Flow)"
+    },
+    {
+      "id": "good-glute-bridge",
+      "kind": "good",
+      "video": "videos/glute-bridge.mp4",
+      "exerciseId": "glute-bridge",
+      "note": "Reference video of correct form (Google Flow)"
+    },
+    {
+      "id": "good-wall-sit",
+      "kind": "good",
+      "video": "videos/wall-sit.mp4",
+      "exerciseId": "wall-sit",
+      "note": "Reference video of correct form (Google Flow)"
+    },
+    {
+      "id": "good-pushup",
+      "kind": "good",
+      "video": "videos/pushup.mp4",
+      "exerciseId": "pushup",
+      "note": "Reference video of correct form (Google Flow)"
+    },
+    {
+      "id": "good-incline-pushup",
+      "kind": "good",
+      "video": "videos/incline-pushup.mp4",
+      "exerciseId": "incline-pushup",
+      "note": "Reference video of correct form (Google Flow)"
+    },
+    {
+      "id": "good-bench-dip",
+      "kind": "good",
+      "video": "videos/bench-dip.mp4",
+      "exerciseId": "bench-dip",
+      "note": "Reference video of correct form (Google Flow)"
+    },
+    {
+      "id": "good-bent-over-row",
+      "kind": "good",
+      "video": "videos/bent-over-row.mp4",
+      "exerciseId": "bent-over-row",
+      "note": "Reference video of correct form (Google Flow)"
+    },
+    {
+      "id": "good-overhead-press",
+      "kind": "good",
+      "video": "videos/overhead-press.mp4",
+      "exerciseId": "overhead-press",
+      "note": "Reference video of correct form (Google Flow)"
+    },
+    {
+      "id": "good-plank",
+      "kind": "good",
+      "video": "videos/plank.mp4",
+      "exerciseId": "plank",
+      "note": "Reference video of correct form (Google Flow)"
+    },
+    {
+      "id": "good-bird-dog",
+      "kind": "good",
+      "video": "videos/bird-dog.mp4",
+      "exerciseId": "bird-dog",
+      "note": "Reference video of correct form (Google Flow)"
+    },
+    {
+      "id": "mismatch-squat-as-pushup",
+      "kind": "mismatch",
+      "video": "videos/squat.mp4",
+      "exerciseId": "pushup",
+      "note": "squat video submitted as pushup"
+    },
+    {
+      "id": "mismatch-lunge-as-glute-bridge",
+      "kind": "mismatch",
+      "video": "videos/lunge.mp4",
+      "exerciseId": "glute-bridge",
+      "note": "lunge video submitted as glute-bridge"
+    },
+    {
+      "id": "mismatch-reverse-lunge-as-plank",
+      "kind": "mismatch",
+      "video": "videos/reverse-lunge.mp4",
+      "exerciseId": "plank",
+      "note": "reverse-lunge video submitted as plank"
+    },
+    {
+      "id": "mismatch-goblet-squat-as-bird-dog",
+      "kind": "mismatch",
+      "video": "videos/goblet-squat.mp4",
+      "exerciseId": "bird-dog",
+      "note": "goblet-squat video submitted as bird-dog"
+    },
+    {
+      "id": "mismatch-rdl-as-incline-pushup",
+      "kind": "mismatch",
+      "video": "videos/rdl.mp4",
+      "exerciseId": "incline-pushup",
+      "note": "rdl video submitted as incline-pushup"
+    },
+    {
+      "id": "mismatch-step-up-as-glute-bridge",
+      "kind": "mismatch",
+      "video": "videos/step-up.mp4",
+      "exerciseId": "glute-bridge",
+      "note": "step-up video submitted as glute-bridge"
+    },
+    {
+      "id": "mismatch-glute-bridge-as-overhead-press",
+      "kind": "mismatch",
+      "video": "videos/glute-bridge.mp4",
+      "exerciseId": "overhead-press",
+      "note": "glute-bridge video submitted as overhead-press"
+    },
+    {
+      "id": "mismatch-wall-sit-as-pushup",
+      "kind": "mismatch",
+      "video": "videos/wall-sit.mp4",
+      "exerciseId": "pushup",
+      "note": "wall-sit video submitted as pushup"
+    },
+    {
+      "id": "mismatch-pushup-as-squat",
+      "kind": "mismatch",
+      "video": "videos/pushup.mp4",
+      "exerciseId": "squat",
+      "note": "pushup video submitted as squat"
+    },
+    {
+      "id": "mismatch-incline-pushup-as-lunge",
+      "kind": "mismatch",
+      "video": "videos/incline-pushup.mp4",
+      "exerciseId": "lunge",
+      "note": "incline-pushup video submitted as lunge"
+    },
+    {
+      "id": "mismatch-bench-dip-as-step-up",
+      "kind": "mismatch",
+      "video": "videos/bench-dip.mp4",
+      "exerciseId": "step-up",
+      "note": "bench-dip video submitted as step-up"
+    },
+    {
+      "id": "mismatch-bent-over-row-as-plank",
+      "kind": "mismatch",
+      "video": "videos/bent-over-row.mp4",
+      "exerciseId": "plank",
+      "note": "bent-over-row video submitted as plank"
+    },
+    {
+      "id": "mismatch-overhead-press-as-glute-bridge",
+      "kind": "mismatch",
+      "video": "videos/overhead-press.mp4",
+      "exerciseId": "glute-bridge",
+      "note": "overhead-press video submitted as glute-bridge"
+    },
+    {
+      "id": "mismatch-plank-as-squat",
+      "kind": "mismatch",
+      "video": "videos/plank.mp4",
+      "exerciseId": "squat",
+      "note": "plank video submitted as squat"
+    },
+    {
+      "id": "mismatch-bird-dog-as-overhead-press",
+      "kind": "mismatch",
+      "video": "videos/bird-dog.mp4",
+      "exerciseId": "overhead-press",
+      "note": "bird-dog video submitted as overhead-press"
+    },
+    {
+      "id": "empty-gray",
+      "kind": "empty",
+      "video": "evals/clips/empty-gray.mp4",
+      "exerciseId": "squat",
+      "note": "No person: flat gray frame"
+    },
+    {
+      "id": "empty-dark",
+      "kind": "empty",
+      "video": "evals/clips/empty-dark.mp4",
+      "exerciseId": "pushup",
+      "note": "No person: dark, noisy frame (lens covered)"
+    },
+    {
+      "id": "feet-cut-squat",
+      "kind": "framing",
+      "video": "evals/clips/squat-feet-cut.mp4",
+      "exerciseId": "squat",
+      "note": "Top 45% of the frame only: legs and feet cut off"
+    },
+    {
+      "id": "feet-cut-lunge",
+      "kind": "framing",
+      "video": "evals/clips/lunge-feet-cut.mp4",
+      "exerciseId": "lunge",
+      "note": "Top 45% of the frame only: legs and feet cut off"
+    },
+    {
+      "id": "feet-cut-goblet-squat",
+      "kind": "framing",
+      "video": "evals/clips/goblet-squat-feet-cut.mp4",
+      "exerciseId": "goblet-squat",
+      "note": "Top 45% of the frame only: legs and feet cut off"
+    },
+    {
+      "id": "feet-cut-rdl",
+      "kind": "framing",
+      "video": "evals/clips/rdl-feet-cut.mp4",
+      "exerciseId": "rdl",
+      "note": "Top 45% of the frame only: legs and feet cut off"
+    },
+    {
+      "id": "feet-cut-overhead-press",
+      "kind": "framing",
+      "video": "evals/clips/overhead-press-feet-cut.mp4",
+      "exerciseId": "overhead-press",
+      "note": "Top 45% of the frame only: legs and feet cut off"
+    }
+  ]
+}

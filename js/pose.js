@@ -3,7 +3,7 @@
 //   - a live skeleton overlay
 //   - a "full body in frame" check
 //   - joint angles + rep counting per exercise (see `pose` in exercises.js)
-//   - objective measurements that are passed to Gemini with the clip
+//   - objective measurements and key frames that are sent to the AI model
 
 const VERSION = "0.10.14";
 const CDN = `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${VERSION}`;
@@ -195,7 +195,7 @@ export class PoseTracker {
     return this.counter.reps;
   }
 
-  /** Plain, JSON-safe summary that is saved with the session and sent to Gemini. */
+  /** Plain, JSON-safe summary that is saved with the session and sent to the AI model. */
   summary() {
     if (!this.ex.pose || !this.frames) return null;
     // 5th/95th percentiles instead of raw min/max, so a single glitchy frame can't skew results.
@@ -226,7 +226,7 @@ export class PoseTracker {
   }
 }
 
-/** Plain-language description of a summary, added to the Gemini prompt. */
+/** Plain-language description of a summary, (the server builds its own copy for the prompt). */
 export function describeMeasurements(m) {
   if (!m) return "";
   const lines = [`- Full body tracked in ${m.detectedPct}% of frames.`];

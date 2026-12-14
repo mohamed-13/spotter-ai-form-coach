@@ -225,3 +225,22 @@ export function resetDemoData() {
   }
   ensureSeed();
 }
+
+// ---- AI call log (stats page) -------------------------------------------
+// Every AI call's metadata (model, latency, tokens, cost, fallbacks). No images or text.
+
+const CALLS = "spotter:calls";
+
+export function logCall(meta) {
+  const calls = read(CALLS, []);
+  calls.push({ at: new Date().toISOString(), ...meta });
+  write(CALLS, calls.slice(-300));
+}
+
+export function getCalls() {
+  return read(CALLS, []);
+}
+
+export function clearCalls() {
+  write(CALLS, []);
+}

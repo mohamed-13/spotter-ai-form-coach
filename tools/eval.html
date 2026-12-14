@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Spotter · Eval harness</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <style>
+      main { max-width: 1200px; }
+      .row-controls { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; }
+      .models label { display: block; font-weight: 500; font-size: 0.92rem; }
+      .log { font: 12px/1.5 ui-monospace, Consolas, monospace; max-height: 260px; overflow: auto; background: #1d1b1b; color: #eee; padding: 12px; border-radius: 10px; }
+      .pass { color: var(--good); font-weight: 700; } .fail { color: var(--low); font-weight: 700; }
+    </style>
+  </head>
+  <body>
+    <header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark">S</span> Spotter · Eval harness</a></header>
+    <main>
+      <h1>Model evals</h1>
+      <p class="muted">Runs every case in <code>evals/dataset.json</code> through the same pipeline as the app (MediaPipe → key frames → <code>/api/analyze</code>) for each selected model, with fallback turned off, and scores the answers.</p>
+      <div class="panel">
+        <div class="row-controls">
+          <div class="models" id="models"></div>
+          <label class="field" style="margin:0">Repeats per case <input id="repeats" type="number" min="1" max="3" value="1" style="width:70px" /></label>
+          <button class="btn primary" id="run">Run evals</button>
+          <button class="btn" id="download" disabled>Download results JSON</button>
+        </div>
+        <p id="status" class="muted" style="margin-bottom:0"></p>
+      </div>
+      <div id="summary"></div>
+      <h2 style="margin-top:24px">Cases</h2>
+      <div class="table-wrap"><table class="data" id="cases"><thead></thead><tbody></tbody></table></div>
+      <h3 style="margin-top:20px">Log</h3>
+      <pre class="log" id="log"></pre>
+    </main>
+    <script type="module">
+      import { getExercise } from "../js/exercises.js";
+      import * as pose from "../js/pose.js";
+      import { selectKeyFrames } from "../js/keyframes.js";
+
+      const $ = (id) => document.getElementById(id);
+      const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+      const log = (msg) => { $("log").textContent += msg + "\n"; $("log").scrollTop = 1e9; };
+
+      const health = await (await fetch("../api/health")).json();
+      const dataset = await (await fetch("../evals/dataset.json", { cache: "no-store" })).json();
+      $("models").innerHTML = `<strong class="small">Models</strong>` + health.models.map((m) => `<label><input type="checkbox" value="${esc(m.id)}" checked /> ${esc(m.label)}</label>`).join("");
+      $("status").textContent = `${dataset.cases.length} cases in "${dataset.name}".`;
+
+      // Same frame capture as the app's upload path: a snapshot with skeleton every 0.5 s + joint angles.
+      async function capture(c) {
+        const ex = getExercise(c.exerciseId);
+        const frames = [];
+        const measurements = await pose.analyzeVideoUrl(new URL(c.video, location.href.replace(/tools\/.*/, "")).href, ex, () => {}, (t, video, lm) => {
+          if (Math.abs(t * 2 - Math.round(t * 2)) > 1e-6) return;
+          const values = lm && pose.framing(lm).ok ? pose.computeMetrics(lm, ex, video.videoWidth, video.videoHeight).values : {};
+          frames.push({ t, img: pose.snapshot(video, ex, lm), values });
+        });
+        return { ex, measurements, keyFrames: selectKeyFrames(frames, measurements, ex) };
+      }
+
+      function judge(c, r) {
+        if (!r.ok) return { pass: false, why: r.error };
+        const a = r.result;
+        const serious = a.issues.filter((i) => i.severity !== "minor");
+        switch (c.kind) {
+          case "good": {
+            const pass = a.visible && a.exerciseMatches && a.score >= 7;
+            return { pass, why: pass ? `score ${a.score}` : `visible=${a.visible} match=${a.exerciseMatches} score=${a.score}`, falseFaults: serious.length };
+          }
+          case "mismatch": {
+            const pass = !a.exerciseMatches || !a.visible;
+            return { pass, why: pass ? "flagged" : `accepted as ${c.exerciseId}, score ${a.score}` };
+          }
+          case "empty":
+          case "framing": {
+            const pass = !a.visible || !a.exerciseMatches;
+            return { pass, why: pass ? a.visibilityIssue || "flagged" : `scored ${a.score} with no usable view` };
+          }
+          case "fault": {
+            const tags = new Set(a.issues.map((i) => i.tag));
+            const hit = c.expectFaults.filter((t) => tags.has(t)).length;
+            return { pass: hit === c.expectFaults.length, why: `found ${hit}/${c.expectFaults.length} (${[...tags].join(", ")})`, recall: [hit, c.expectFaults.length] };
+          }
+        }
+        return { pass: false, why: "unknown kind" };
+      }
+
+      const pct = (n, d) => (d ? Math.round((100 * n) / d) : null);
+      const median = (a) => { if (!a.length) return null; const s = a.slice().sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
+
+      function summarize(models, rows) {
+        return models.map((m) => {
+          const rs = rows.filter((r) => r.model === m.id);
+          const of = (k) => rs.filter((r) => r.kind === k);
+          const good = of("good"), mis = of("mismatch"), bad = [...of("empty"), ...of("framing")], fault = of("fault");
+          const recall = fault.reduce((t, r) => [t[0] + (r.recall?.[0] || 0), t[1] + (r.recall?.[1] || 0)], [0, 0]);
+          const okGood = good.filter((r) => r.ok);
+          const costs = rs.filter((r) => r.meta?.costUsd != null).map((r) => r.meta.costUsd);
+          return {
+            id: m.id, label: m.label, runs: rs.length,
+            validPct: pct(rs.filter((r) => r.ok).length, rs.length),
+            goodFormPassPct: pct(good.filter((r) => r.pass).length, good.length),
+            falseFaultsPerGoodClip: okGood.length ? okGood.reduce((t, r) => t + (r.falseFaults || 0), 0) / okGood.length : null,
+            mismatchCaughtPct: pct(mis.filter((r) => r.pass).length, mis.length),
+            emptyCaughtPct: pct(bad.filter((r) => r.pass).length, bad.length),
+            faultRecallPct: recall[1] ? pct(recall[0], recall[1]) : null,
+            p50LatencyMs: median(rs.filter((r) => r.meta).map((r) => r.meta.latencyMs)),
+            avgTokens: Math.round(median(rs.filter((r) => r.meta).map((r) => (r.meta.inputTokens || 0) + (r.meta.outputTokens || 0))) || 0),
+            avgCostUsd: costs.length ? costs.reduce((a, b) => a + b, 0) / costs.length : null,
+            overallPassPct: pct(rs.filter((r) => r.pass).length, rs.length),
+          };
+        });
+      }
+
+      function renderSummary(s, results) {
+        const f = (v, d = 0, suf = "") => (v == null ? "–" : `${(+v).toFixed(d)}${suf}`);
+        $("summary").innerHTML = `<h2 style="margin-top:24px">Summary</h2><div class="table-wrap"><table class="data"><thead><tr>
+          <th>Model</th><th>Overall pass</th><th>Valid JSON</th><th>Good form ≥ 7</th><th>False faults / good clip</th><th>Wrong exercise caught</th><th>No person / bad framing caught</th><th>Fault recall</th><th>p50 latency</th><th>Tokens</th><th>Cost / analysis</th></tr></thead>
+          <tbody>${s.map((m) => `<tr><td>${esc(m.label)}</td><td><strong>${f(m.overallPassPct, 0, "%")}</strong></td><td>${f(m.validPct, 0, "%")}</td><td>${f(m.goodFormPassPct, 0, "%")}</td>
+          <td>${f(m.falseFaultsPerGoodClip, 2)}</td><td>${f(m.mismatchCaughtPct, 0, "%")}</td><td>${f(m.emptyCaughtPct, 0, "%")}</td><td>${f(m.faultRecallPct, 0, "%")}</td>
+          <td>${f(m.p50LatencyMs / 1000, 1, " s")}</td><td>${m.avgTokens.toLocaleString()}</td><td>${m.avgCostUsd ? "$" + m.avgCostUsd.toFixed(4) : "free"}</td></tr>`).join("")}</tbody></table></div>`;
+        $("download").disabled = false;
+        $("download").onclick = () => {
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(new Blob([JSON.stringify(results, null, 2)], { type: "application/json" }));
+          a.download = `eval-${results.date.slice(0, 10)}.json`;
+          a.click();
+        };
+      }
+
+      $("run").onclick = async () => {
+        const models = health.models.filter((m) => document.querySelector(`#models input[value="${CSS.escape(m.id)}"]`).checked);
+        const repeats = Math.max(1, Math.min(3, Number($("repeats").value) || 1));
+        $("run").disabled = true;
+        const head = `<tr><th>Case</th><th>Kind</th>${models.map((m) => `<th>${esc(m.label)}</th>`).join("")}</tr>`;
+        document.querySelector("#cases thead").innerHTML = head;
+        const tbody = document.querySelector("#cases tbody");
+        tbody.innerHTML = "";
+        const rows = [];
+        for (const [n, c] of dataset.cases.entries()) {
+          $("status").textContent = `Case ${n + 1}/${dataset.cases.length}: ${c.id} (MediaPipe)…`;
+          let cap;
+          try {
+            cap = await capture(c);
+          } catch (e) {
+            log(`${c.id}: capture failed: ${e.message}`);
+            continue;
+          }
+          const tr = document.createElement("tr");
+          tr.innerHTML = `<td title="${esc(c.note)}">${esc(c.id)}</td><td>${esc(c.kind)}</td>` + models.map(() => "<td>…</td>").join("");
+          tbody.appendChild(tr);
+          $("status").textContent = `Case ${n + 1}/${dataset.cases.length}: ${c.id} (${cap.keyFrames.length} key frames, ${models.length} models)…`;
+          await Promise.all(models.map(async (m, mi) => {
+            const cells = [];
+            for (let k = 0; k < repeats; k++) {
+              let r;
+              try {
+                const res = await fetch("../api/analyze", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ exerciseId: c.exerciseId, model: m.id, noFallback: true, measurements: cap.measurements, frames: cap.keyFrames.map(({ img, label, why }) => ({ img, t: label, why })) }),
+                });
+                const data = await res.json();
+                r = res.ok ? { ok: true, result: data.result, meta: data.meta } : { ok: false, error: data.error };
+              } catch (e) {
+                r = { ok: false, error: e.message };
+              }
+              const j = judge(c, r);
+              const row = { case: c.id, kind: c.kind, model: m.id, rep: k, ok: r.ok, pass: j.pass, why: j.why, falseFaults: j.falseFaults, recall: j.recall,
+                meta: r.meta ? { latencyMs: r.meta.latencyMs, inputTokens: r.meta.inputTokens, outputTokens: r.meta.outputTokens, costUsd: r.meta.costUsd } : null,
+                score: r.result?.score ?? null, issues: r.result?.issues?.map((i) => `${i.tag}:${i.source}`) ?? null };
+              rows.push(row);
+              cells.push(`<span class="${j.pass ? "pass" : "fail"}">${j.pass ? "✓" : "✗"}</span> <span class="small muted">${esc(j.why)}</span>`);
+              log(`${c.id} · ${m.label} · ${j.pass ? "PASS" : "FAIL"} · ${j.why}`);
+            }
+            tr.children[2 + mi].innerHTML = cells.join("<br>");
+          }));
+        }
+        const results = { date: new Date().toISOString(), dataset: dataset.name, cases: dataset.cases.length, repeats, models: summarize(models, rows), rows };
+        window.evalResults = results;
+        renderSummary(results.models, results);
+        $("status").textContent = `Done: ${rows.length} model calls.`;
+        $("run").disabled = false;
+      };
+    </script>
+  </body>
+</html>

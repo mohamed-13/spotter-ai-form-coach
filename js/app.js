@@ -1,11 +1,12 @@
 // Spotter: screens, routing, and the session flow.
-// Routes: #login #home #pick #session #summary/{id} #history #history/{id}
+// Routes: #login #home #pick #session #summary/{id} #history #history/{id} #coach #stats
 
 import * as store from "./store.js";
 import { EXERCISES, CATEGORIES, getExercise } from "./exercises.js";
 import { Recorder, countdown, beep } from "./recorder.js";
-import * as ai from "./gemini.js";
+import * as ai from "./ai.js";
 import * as pose from "./pose.js";
+import * as voice from "./voice.js";
 
 const RECORD_SECONDS = 15;
 const COUNTDOWN_SECONDS = 5;
@@ -52,6 +53,8 @@ function header(user) {
     <nav>
       <a href="#home">Home</a>
       <a href="#history">History</a>
+      <a href="#coach">Coach</a>
+      <a href="#stats">AI stats</a>
       <span class="user-chip">${esc(user.name)}</span>
       <button class="link" data-action="logout">Log out</button>
     </nav>
@@ -124,7 +127,7 @@ function modal(inner) {
 function demoBanner() {
   return ai.keyReady()
     ? ""
-    : `<p class="banner small"><strong>Demo mode:</strong> no Gemini API key in <code>js/config.js</code>, so Spotter shows sample feedback.</p>`;
+    : `<p class="banner small"><strong>Demo mode:</strong> ${ai.models().length ? "you picked sample feedback" : "no AI model is configured on the server"}, so Spotter shows sample feedback.</p>`;
 }
 
 // ---- router -------------------------------------------------------------
@@ -141,6 +144,8 @@ function route() {
     case "session": return session ? viewSession(user) : go("home");
     case "summary": return viewSummary(user, param);
     case "history": return param ? viewSessionDetail(user, param) : viewHistory(user);
+    case "coach": return viewCoach(user);
+    case "stats": return viewStats(user);
     default: return viewHome(user);
   }
 }
@@ -202,7 +207,7 @@ function showDisclaimer(user) {
       <li>Warm up first and work at your own level.</li>
       <li>If you have an injury or health condition, check with a professional first.</li>
     </ul>
-    <p class="muted small">🔒 Your videos are only used for analysis and are discarded when the session ends. Only the text feedback is saved.</p>
+    <p class="muted small">🔒 Your video never leaves your device. Pose tracking runs in your browser, and only a few still frames are sent to the AI model for feedback. Only the text feedback is saved.</p>
     <div class="actions"><button class="btn" data-close>Cancel</button><button class="btn primary" id="agree">I understand</button></div>`);
   m.el.querySelector("#agree").addEventListener("click", () => {
     store.acceptDisclaimer(user.id);
@@ -334,6 +339,7 @@ function startSession(ids) {
 
 function discardSession() {
   if (!session) return;
+  voice.stopVoice();
   recorder.close();
   session.urls.forEach((u) => URL.revokeObjectURL(u)); // H2: clips never leave memory
   session = null;
@@ -401,6 +407,7 @@ function setupView(ex) {
         <h3>Set up your camera</h3>
         <ul>${ex.setupTips.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
         <p class="muted small">${ex.hold ? "Hold the plank for the full 15 seconds." : "Do slow, controlled reps for the full 15 seconds."} Recording starts after a ${COUNTDOWN_SECONDS}-second countdown and stops on its own.</p>
+        ${voice.voiceSupported() ? `<label class="toggle"><input type="checkbox" id="voice" ${voice.voiceEnabled() ? "checked" : ""} /> 🔊 Voice coach: rep counts and form cues while you train</label>` : ""}
         <div class="stack">
           <button class="btn primary big" id="record" disabled>● Start</button>
           <label class="btn file-btn">⬆ Upload a video instead<input type="file" id="upload" accept="video/*" /></label>
@@ -421,6 +428,7 @@ function reviewView() {
         <h3>Check your clip</h3>
         <p class="muted">Is your whole body visible from head to feet? If not, re-record before analyzing.</p>
         <p class="measure-status" id="measure-status">${measureStatusText()}</p>
+        ${modelPicker()}
         <div class="stack">
           <button class="btn primary big" id="analyze">Analyze my form</button>
           <button class="btn" id="rerecord">↺ Re-record</button>
@@ -429,6 +437,15 @@ function reviewView() {
         ${demoBanner()}
       </aside>
     </div>`;
+}
+
+/** Model picker (models come from /api/health; the server holds the keys). */
+function modelPicker() {
+  const opts = [...ai.models().map((m) => ({ id: m.id, label: m.label })), { id: ai.SAMPLE_MODEL, label: ai.modelLabel(ai.SAMPLE_MODEL) }];
+  const cur = ai.currentModel();
+  return `<label class="field small">AI model
+    <select id="model">${opts.map((o) => `<option value="${esc(o.id)}" ${o.id === cur ? "selected" : ""}>${esc(o.label)}</option>`).join("")}</select>
+  </label>`;
 }
 
 function measureStatusText() {
@@ -506,6 +523,7 @@ function feedbackBody(a, ex, frames = null) {
         <div>
           <h2>Form score</h2>
           <p class="muted" style="margin:0">${esc(reps)} ${a.mode === "sample" ? `<span class="tag">sample feedback</span>` : ""}</p>
+          ${metaLine(a.meta)}
         </div>
       </div>
     </div>
@@ -520,7 +538,7 @@ function feedbackBody(a, ex, frames = null) {
           <div class="issue">
             <span class="issue-n">${n + 1}</span>
             <div class="issue-text">
-              <p><strong>${esc(i.problem)}</strong>${i.timestamp ? ` <span class="ts">at ${esc(i.timestamp)}</span>` : ""}</p>
+              <p><strong>${esc(i.problem)}</strong>${i.timestamp ? ` <span class="ts">at ${esc(i.timestamp)}</span>` : ""}${sourceBadge(i)}</p>
               <p class="fix">Fix: ${esc(i.fix)}</p>
             </div>
             ${shot ? `<button class="issue-shot" data-caption="${esc(`${i.problem} (at ${i.timestamp})`)}" data-fix="${esc(i.fix)}" title="Click to enlarge">
@@ -530,7 +548,38 @@ function feedbackBody(a, ex, frames = null) {
           </div>`;
         }).join("")
         : `<p style="margin:0">No major issues spotted. Great set!</p>`}
-    </div>`;
+    </div>
+    ${a.liveCues?.length ? `<div class="panel"><h3>🔊 Live cues during your set</h3><div class="cues">${a.liveCues.map((c) => `<span class="cue">${esc(c.text)}</span>`).join("")}</div></div>` : ""}
+    ${keyFramesPanel(a.keyFrames)}`;
+}
+
+function metaLine(meta) {
+  if (!meta) return "";
+  const bits = [
+    `Analyzed by ${esc(meta.label || meta.model)}`,
+    meta.latencyMs != null ? `${(meta.latencyMs / 1000).toFixed(1)} s` : null,
+    meta.inputTokens != null ? `${(meta.inputTokens + (meta.outputTokens || 0)).toLocaleString()} tokens` : null,
+    meta.costUsd != null ? (meta.costUsd ? `$${meta.costUsd.toFixed(4)}` : "free") : null,
+    meta.frames ? `${meta.frames} key frames` : null,
+    meta.fallback ? "⚠ used fallback model" : null,
+  ].filter(Boolean);
+  return `<p class="meta-line">${bits.join(" · ")}</p>`;
+}
+
+function sourceBadge(i) {
+  if (i.source === "measured") return ` <span class="src measured" title="Found by MediaPipe angle check">📐 measured</span>`;
+  if (i.source === "ai+measured") return ` <span class="src both" title="Seen by the AI and confirmed by MediaPipe">✓ AI + measured</span>`;
+  return "";
+}
+
+/** The exact stills that were sent to the model, with why each was picked. */
+function keyFramesPanel(frames) {
+  if (!frames?.length) return "";
+  return `<details class="panel keyframes">
+    <summary><h3 style="display:inline">🖼 What the AI saw (${frames.length} key frames)</h3></summary>
+    <p class="muted small">Spotter doesn't upload your video. MediaPipe picks the most useful frames (the bottom of each rep, missed targets) and only these are sent.</p>
+    <div class="kf-grid">${frames.map((f) => `<figure><img src="${f.img}" alt="Frame at ${esc(f.label)}" /><figcaption><strong>${esc(f.label)}</strong> ${esc(f.why)}</figcaption></figure>`).join("")}</div>
+  </details>`;
 }
 
 function feedbackView(ex, a) {
@@ -559,6 +608,12 @@ function wireSession(user, ex) {
   on("#rerecord", "click", () =>
     setPhase(user, "setup", { clip: null, analysis: null, message: null, measurements: null, measureFailed: false, needsMeasure: false, frames: [] })
   );
+
+  on("#voice", "change", (e) => voice.setVoiceEnabled(e.target.checked));
+  on("#model", "change", (e) => {
+    ai.setModel(e.target.value);
+    viewSession(user);
+  });
 
   if (s.phase === "setup") {
     const live = $("#live");
@@ -593,6 +648,8 @@ function wireSession(user, ex) {
       beep(990, 350);
       try {
         s.poseTracker?.reset();
+        s.liveCoach = s.poseTracker ? new voice.LiveCoach(ex, s.poseTracker) : null;
+        voice.say("Go", { interrupt: true });
         s.frames = [];
         s.lastShot = -1;
         s.recordStart = performance.now();
@@ -602,6 +659,8 @@ function wireSession(user, ex) {
           if (t) t.textContent = Math.max(0, left);
         });
         s.poseRecording = false;
+        voice.say("Done", { interrupt: true });
+        s.liveCues = s.liveCoach?.given || [];
         s.measurements = pose.poseReady() && s.poseTracker ? s.poseTracker.summary() : null;
         s.needsMeasure = false;
         if (!stillHere("setup")) return;
@@ -618,7 +677,7 @@ function wireSession(user, ex) {
       const file = e.target.files?.[0];
       if (!file) return;
       if (!file.type.startsWith("video/")) return alert("Please choose a video file.");
-      if (file.size > ai.MAX_CLIP_BYTES) return alert("That video is too large (max about 14 MB). Trim it to 15 seconds and try again.");
+      if (file.size > 200 * 1024 * 1024) return alert("That video is too large (max 200 MB). Trim it to about 15 seconds and try again.");
       setClip(file);
       setPhase(user, "review", { measurements: null, measureFailed: false, needsMeasure: true, frames: [] });
     });
@@ -648,7 +707,7 @@ function wireSession(user, ex) {
           },
           (t, video, lm) => {
             // Keep a snapshot every half second for the "What to fix" section.
-            if (Math.abs(t * 2 - Math.round(t * 2)) < 1e-6) s.frames.push({ t, img: pose.snapshot(video, ex, lm) });
+            if (Math.abs(t * 2 - Math.round(t * 2)) < 1e-6) s.frames.push({ t, img: pose.snapshot(video, ex, lm), values: frameValues(lm, ex, video) });
           }
         )
         .then((m) => {
@@ -670,10 +729,11 @@ function wireSession(user, ex) {
     setPhase(user, "analyzing");
     try {
       if (s.measuring) await s.measuring; // include MediaPipe numbers if an upload is still being measured
-      const result = await ai.analyzeClip(s.clip.blob, ex, s.measurements);
+      const result = await ai.analyzeClip(ex, s.measurements, s.frames);
       if (session !== s) return;
-      if (!result.visible) setPhase(user, "invisible", { message: result.visibilityIssue });
-      else setPhase(user, "feedback", { analysis: { ...result, measurements: s.measurements } });
+      if (!result.visible) setPhase(user, "invisible", { message: result.visibilityIssue || "Spotter couldn't see your whole body. Move back and try again." });
+      else if (!result.exerciseMatches) setPhase(user, "invisible", { message: `That doesn't look like ${ex.name}. ${result.visibilityIssue || "Check you picked the right exercise and record again."}` });
+      else setPhase(user, "feedback", { analysis: { ...result, measurements: s.measurements, liveCues: s.liveCues || [] } });
     } catch (err) {
       if (session === s) setPhase(user, "error", { message: err.message });
     }
@@ -691,7 +751,7 @@ function wireSession(user, ex) {
     )
   );
 
-  on("#use-sample", "click", () => setPhase(user, "feedback", { analysis: { ...ai.sampleAnalysis(ex), measurements: s.measurements } }));
+  on("#use-sample", "click", () => setPhase(user, "feedback", { analysis: { ...ai.sampleAnalysis(ex), measurements: s.measurements, liveCues: s.liveCues || [] } }));
 
   on("#next", "click", () => {
     const a = s.analysis;
@@ -704,6 +764,7 @@ function wireSession(user, ex) {
       issues: a.issues,
       cues: a.cues.length ? a.cues : ex.cues,
       mode: a.mode,
+      model: a.meta?.label || null,
       measurements: a.measurements || null,
     });
   });
@@ -733,13 +794,14 @@ function startLivePose(s, ex, video, isActive) {
     }
     if (pose.poseReady()) {
       const lm = pose.detect(video);
-      const t = shootNow();
-      if (t !== false) s.frames.push({ t, img: pose.snapshot(video, ex, lm) });
       const w = video.videoWidth;
       const h = video.videoHeight;
       let info;
       if (s.poseRecording) {
         info = s.poseTracker.add(lm, w, h);
+        s.liveCoach?.update(info.values);
+        const t = shootNow();
+        if (t !== false) s.frames.push({ t, img: pose.snapshot(video, ex, lm), values: info.values });
       } else {
         const frame = pose.framing(lm);
         info = { ...(frame.ok ? pose.computeMetrics(lm, ex, w, h) : { values: {}, anchors: {} }), frame };
@@ -776,12 +838,18 @@ function startLivePose(s, ex, video, isActive) {
     });
 }
 
+/** Joint angles for one frame (only when the whole body is in frame). */
+function frameValues(lm, ex, video) {
+  if (!lm || !pose.framing(lm).ok) return {};
+  return pose.computeMetrics(lm, ex, video.videoWidth, video.videoHeight).values;
+}
+
 function advance(user, result) {
   session.results.push(result);
   session.index += 1;
   Object.assign(session, {
     clip: null, analysis: null, message: null, phase: "setup",
-    measurements: null, measureFailed: false, needsMeasure: false, poseRecording: false, frames: [],
+    measurements: null, measureFailed: false, needsMeasure: false, poseRecording: false, frames: [], liveCues: [],
   });
   if (session.index >= session.ids.length) finishSession(user);
   else viewSession(user);
@@ -840,7 +908,7 @@ function viewSummary(user, id) {
           </div>`;
         }).join("")}
       </div>
-      <p class="privacy">🔒 Your videos were discarded. Only the text feedback was saved.</p>
+      <p class="privacy">🔒 Your videos never left your device and were discarded. Only the text feedback was saved.</p>
       <div class="actions"><a class="btn" href="#home">Home</a><a class="btn primary" href="#history">View History</a></div>
     </section>`);
 }
@@ -864,6 +932,7 @@ function viewHistory(user) {
     <section>
       <span class="eyebrow">History</span>
       <h1>Your progress</h1>
+      ${progressCharts(user)}
       ${cards.length ? `<h2 style="margin-top:22px">Coach notes by exercise</h2><div class="cards">${cards.join("")}</div>` : ""}
       <h2>Past sessions</h2>
       ${sessions.length
@@ -892,6 +961,179 @@ function viewSessionDetail(user, id) {
           <div class="cues">${(r.cues || []).map((c) => `<span class="cue">${esc(c)}</span>`).join("")}</div>`;
       }).join("")}
     </section>`);
+}
+
+// ---- progress chart (history) ---------------------------------------------
+// One small chart per exercise (small multiples, one series each, so no legend is needed).
+// Scores are 1-10 on a fixed 0-10 axis so charts compare at a glance. Hover a point for details.
+
+function progressCharts(user) {
+  const series = EXERCISES.map((ex) => ({ ex, pts: store.getExerciseHistory(user.id, ex.id) })).filter((s) => s.pts.length);
+  if (!series.length) return "";
+  return `<h2 style="margin-top:22px">Form score over time</h2>
+    <div class="charts">${series.map(({ ex, pts }) => scoreChart(ex, pts)).join("")}</div>`;
+}
+
+function scoreChart(ex, pts) {
+  const W = 300, H = 150, L = 28, R = 12, T = 14, B = 26;
+  const x = (i) => (pts.length === 1 ? L + (W - L - R) / 2 : L + (i * (W - L - R)) / (pts.length - 1));
+  const y = (v) => T + ((10 - v) * (H - T - B)) / 10;
+  const grid = [0, 5, 10].map((v) => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" class="grid" /><text x="${L - 6}" y="${y(v) + 4}" class="axis" text-anchor="end">${v}</text>`).join("");
+  const line = pts.length > 1 ? `<polyline points="${pts.map((p, i) => `${x(i)},${y(p.score)}`).join(" ")}" class="line" />` : "";
+  const dots = pts
+    .map((p, i) => `<g class="pt" tabindex="0"><circle cx="${x(i)}" cy="${y(p.score)}" r="12" class="hit" /><circle cx="${x(i)}" cy="${y(p.score)}" r="4.5" class="dot" />
+      <title>${esc(fmtDate(p.date))}: ${p.score}/10${p.issues?.length ? ` · ${p.issues.map((i) => i.problem).join("; ")}` : " · no issues"}</title></g>`)
+    .join("");
+  const first = pts[0], last = pts[pts.length - 1];
+  const labels = `<text x="${x(0)}" y="${H - 8}" class="axis" text-anchor="${pts.length === 1 ? "middle" : "start"}">${esc(fmtDate(first.date))}</text>` +
+    (pts.length > 1 ? `<text x="${x(pts.length - 1)}" y="${H - 8}" class="axis" text-anchor="end">${esc(fmtDate(last.date))}</text>` : "") +
+    `<text x="${x(pts.length - 1) + (pts.length > 1 ? -2 : 8)}" y="${y(last.score) - 10}" class="val" text-anchor="${pts.length > 1 ? "end" : "start"}">${last.score}</text>`;
+  const delta = pts.length > 1 ? last.score - first.score : null;
+  return `<figure class="chart-card">
+    <figcaption><strong>${esc(ex.name)}</strong> <span class="muted small">${pts.length} session${pts.length === 1 ? "" : "s"}${delta != null ? ` · ${delta > 0 ? "+" : ""}${delta} since first` : ""}</span></figcaption>
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(ex.name)} scores: ${pts.map((p) => p.score).join(", ")}">${grid}${line}${dots}${labels}</svg>
+  </figure>`;
+}
+
+// ---- coach chat (RAG) -------------------------------------------------------
+
+let coachMessages = [];
+
+/** Minimal, safe markdown: escape first, then bold, headings and bullet lists. */
+function md(text) {
+  const lines = esc(text).split(/\n/);
+  let html = "", inList = false;
+  for (const raw of lines) {
+    const line = raw.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+    const li = line.match(/^\s*(?:[-*•]|\d+\.)\s+(.*)/);
+    if (li) {
+      if (!inList) (html += "<ul>"), (inList = true);
+      html += `<li>${li[1]}</li>`;
+      continue;
+    }
+    if (inList) (html += "</ul>"), (inList = false);
+    const h = line.match(/^#{1,4}\s+(.*)/);
+    if (h) html += `<h4>${h[1]}</h4>`;
+    else if (line.trim()) html += `<p>${line}</p>`;
+  }
+  return html + (inList ? "</ul>" : "");
+}
+
+function coachHistory(user) {
+  return store
+    .getSessions(user.id)
+    .slice()
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .flatMap((s) => s.exercises.filter((e) => e.status === "done").map((e) => ({
+      date: s.date,
+      exercise: getExercise(e.exerciseId)?.name || e.exerciseId,
+      score: e.score,
+      issues: (e.issues || []).map((i) => i.problem),
+    })));
+}
+
+function viewCoach(user) {
+  if (coachMessages.user !== user.id) (coachMessages = []), (coachMessages.user = user.id);
+  const suggestions = ["What should I focus on next session?", "Make me a beginner plan for next week", "Why do my knees cave in on squats?", "How do I know when to add weight?"];
+  render(user, `
+    <section class="coach">
+      <span class="eyebrow">Coach</span>
+      <h1>Ask your coach</h1>
+      <p class="muted">Answers come from Spotter's exercise guide and your own session history. ${ai.keyReady() ? `Model: ${esc(ai.modelLabel(ai.currentModel()))}.` : ""}</p>
+      ${demoBanner()}
+      <div class="chat" id="chat">
+        ${coachMessages.length ? "" : `<div class="chat-empty"><p class="muted">Try one of these:</p><div class="chips">${suggestions.map((q) => `<button class="chip" data-q="${esc(q)}">${esc(q)}</button>`).join("")}</div></div>`}
+        ${coachMessages.map((m) => `<div class="msg ${m.role}">${m.role === "user" ? esc(m.content) : md(m.content)}${m.sources?.length ? `<p class="sources">Sources: ${m.sources.map((s) => `<span class="tag">${esc(s.title)}</span>`).join(" ")}</p>` : ""}</div>`).join("")}
+        ${coachMessages.pending ? `<div class="msg assistant"><div class="typing"><span></span><span></span><span></span></div></div>` : ""}
+      </div>
+      <form class="chat-input" id="ask">
+        <input id="q" placeholder="Ask about your form, a plan, or an exercise…" autocomplete="off" maxlength="500" ${coachMessages.pending ? "disabled" : ""} />
+        <button class="btn primary" ${coachMessages.pending ? "disabled" : ""}>Send</button>
+      </form>
+      <p class="muted small">Not medical advice. Stop if anything hurts.</p>
+    </section>`);
+  const chat = $("#chat");
+  chat.scrollTop = chat.scrollHeight;
+  const ask = async (q) => {
+    if (!q.trim() || coachMessages.pending) return;
+    coachMessages.push({ role: "user", content: q.trim() });
+    coachMessages.pending = true;
+    viewCoach(user);
+    try {
+      const r = await ai.askCoach(coachMessages.map(({ role, content }) => ({ role, content })), coachHistory(user));
+      coachMessages.push({ role: "assistant", content: r.answer, sources: r.sources });
+    } catch (e) {
+      coachMessages.push({ role: "assistant", content: `Sorry, I couldn't answer that: ${e.message}` });
+    }
+    coachMessages.pending = false;
+    if (location.hash === "#coach") viewCoach(user);
+  };
+  $$("[data-q]").forEach((b) => b.addEventListener("click", () => ask(b.dataset.q)));
+  on("#ask", "submit", (e) => {
+    e.preventDefault();
+    ask($("#q").value);
+  });
+  $("#q")?.focus();
+}
+
+// ---- AI stats (observability) -------------------------------------------------
+
+const pctl = (arr, p) => {
+  if (!arr.length) return null;
+  const s = arr.slice().sort((a, b) => a - b);
+  return s[Math.min(s.length - 1, Math.floor((p / 100) * s.length))];
+};
+
+async function viewStats(user) {
+  const calls = store.getCalls();
+  const byModel = {};
+  for (const c of calls) (byModel[c.label || c.model] ||= []).push(c);
+  const rows = Object.entries(byModel).map(([label, cs]) => {
+    const lat = cs.map((c) => c.latencyMs).filter((v) => v != null);
+    const cost = cs.reduce((t, c) => t + (c.costUsd || 0), 0);
+    const tok = cs.map((c) => (c.inputTokens || 0) + (c.outputTokens || 0));
+    return `<tr><td>${esc(label)}</td><td>${cs.length}</td><td>${lat.length ? (lat.reduce((a, b) => a + b, 0) / lat.length / 1000).toFixed(1) : "–"} s</td>
+      <td>${lat.length ? (pctl(lat, 95) / 1000).toFixed(1) : "–"} s</td><td>${Math.round(tok.reduce((a, b) => a + b, 0) / tok.length).toLocaleString()}</td>
+      <td>${cost ? `$${cost.toFixed(4)}` : "free"}</td><td>${Math.round((cs.filter((c) => c.fallback).length / cs.length) * 100)}%</td></tr>`;
+  });
+  let evalHtml = `<p class="muted">No eval results yet. Run <a href="tools/eval.html">the eval harness</a>.</p>`;
+  try {
+    const res = await fetch("evals/results/latest.json", { cache: "no-store" });
+    if (res.ok) evalHtml = evalTable(await res.json());
+  } catch { /* no results file */ }
+  if (location.hash !== "#stats") return;
+  const opts = [...ai.models().map((m) => ({ id: m.id, label: m.label })), { id: ai.SAMPLE_MODEL, label: ai.modelLabel(ai.SAMPLE_MODEL) }];
+  render(user, `
+    <section>
+      <span class="eyebrow">Observability</span>
+      <h1>AI stats</h1>
+      <div class="panel">
+        <label class="field">Model used for feedback and coach
+          <select id="model">${opts.map((o) => `<option value="${esc(o.id)}" ${o.id === ai.currentModel() ? "selected" : ""}>${esc(o.label)}</option>`).join("")}</select>
+        </label>
+        <p class="muted small" style="margin:0">If a model fails or is overloaded, the server falls back to the next one automatically.</p>
+      </div>
+      <h2>Your AI calls (this browser)</h2>
+      ${rows.length ? `<div class="table-wrap"><table class="data"><thead><tr><th>Model</th><th>Calls</th><th>Avg latency</th><th>p95 latency</th><th>Avg tokens</th><th>Total cost</th><th>Fallback</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>
+        <p class="muted small">${calls.length} calls logged. Only metadata is stored (model, latency, tokens, cost); never images or text. <button class="link" id="clear-calls">Clear</button></p>`
+        : `<div class="empty panel"><p>No AI calls yet. Analyze a set or ask the coach.</p></div>`}
+      <h2>Model evals</h2>
+      ${evalHtml}
+    </section>`);
+  on("#model", "change", (e) => ai.setModel(e.target.value));
+  on("#clear-calls", "click", () => (store.clearCalls(), viewStats(user)));
+}
+
+/** Renders evals/results/latest.json (written by tools/eval.html). */
+function evalTable(r) {
+  const fmt = (v, d = 0, suf = "") => (v == null ? "–" : `${(+v).toFixed(d)}${suf}`);
+  return `<p class="muted small">Run ${esc(fmtDate(r.date))} on ${r.cases} cases (${esc(r.dataset)}). See <a href="evals/README.md">how the evals work</a>.</p>
+    <div class="table-wrap"><table class="data"><thead><tr>
+      <th>Model</th><th>Valid JSON</th><th>Good-form score ≥ 7</th><th>False faults / clip</th><th>Fault recall</th><th>Wrong exercise caught</th><th>No person caught</th><th>p50 latency</th><th>Cost / analysis</th>
+    </tr></thead><tbody>${r.models.map((m) => `<tr>
+      <td>${esc(m.label)}</td><td>${fmt(m.validPct, 0, "%")}</td><td>${fmt(m.goodFormPassPct, 0, "%")}</td><td>${fmt(m.falseFaultsPerGoodClip, 2)}</td>
+      <td>${fmt(m.faultRecallPct, 0, "%")}</td><td>${fmt(m.mismatchCaughtPct, 0, "%")}</td><td>${fmt(m.emptyCaughtPct, 0, "%")}</td>
+      <td>${fmt(m.p50LatencyMs / 1000, 1, " s")}</td><td>${m.avgCostUsd ? `$${m.avgCostUsd.toFixed(4)}` : "free"}</td></tr>`).join("")}</tbody></table></div>`;
 }
 
 // ---- boot ---------------------------------------------------------------

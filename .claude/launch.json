@@ -1,11 +1,6 @@
 {
   "version": "0.0.1",
   "configurations": [
-    {
-      "name": "spotter",
-      "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "8000"],
-      "port": 8000
-    }
+    { "name": "spotter", "runtimeExecutable": "node", "runtimeArgs": ["scripts/dev-server.mjs"], "port": 8000 }
   ]
 }

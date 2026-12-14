@@ -1,6 +1,6 @@
 // The preset exercises. Reference videos come from Google Flow and live in /videos/{id}.mp4.
 // Each exercise: category + equipment (for picker filters), orientation (camera outline),
-// hold (true = timed hold, no reps), checkpoints (fed into the Gemini prompt), cues,
+// hold (true = timed hold, no reps), checkpoints (describe the faults), cues,
 // and `sample` (used for demo-mode feedback when there's no API key).
 
 const STANDING_SETUP = [
@@ -329,7 +329,7 @@ export const EXERCISES = [
 // ---- MediaPipe pose metrics ---------------------------------------------
 // Each metric is an angle at the middle joint (2D, side view). `both: "min"/"max"` picks the
 // lower/higher of the two body sides (e.g. the front knee in a lunge). `target` is shown with
-// a ✓/✗ and passed to Gemini. `rep` counts a rep when the metric enters the work zone
+// a ✓/✗ and passed to the AI model. `rep` counts a rep when the metric enters the work zone
 // (work "<" workAt, or ">" workAt) and then returns past restAt.
 
 const KNEE = { key: "knee", label: "Knee angle", joints: ["hip", "knee", "ankle"] };
@@ -425,7 +425,160 @@ const POSE = {
   },
 };
 
-for (const ex of EXERCISES) ex.pose = POSE[ex.id] || null;
+// ---- Fault tags ----------------------------------------------------------
+// A closed list of form faults per exercise. The model must tag every issue with one of these,
+// which keeps feedback on-topic and makes the eval harness (tools/eval.html) score exact matches.
+
+const F = (tag, label) => ({ tag, label });
+const SQUAT_FAULTS = [
+  F("shallow_depth", "Not reaching parallel depth"),
+  F("knee_cave", "Knees caving inward"),
+  F("heels_lift", "Heels lifting off the floor"),
+  F("chest_drop", "Chest falling forward"),
+  F("back_round", "Rounding the lower back"),
+];
+const LUNGE_FAULTS = [
+  F("knee_cave", "Front knee caving inward"),
+  F("knee_past_toes", "Front knee drifting far past the toes"),
+  F("torso_lean", "Torso leaning forward"),
+  F("short_step", "Step too short"),
+  F("knee_slam", "Back knee slamming into the floor"),
+  F("balance_loss", "Losing balance"),
+];
+const PUSHUP_FAULTS = [
+  F("hip_sag", "Hips sagging"),
+  F("hip_pike", "Hips piked up"),
+  F("elbow_flare", "Elbows flaring out wide"),
+  F("partial_rom", "Partial range of motion"),
+  F("head_drop", "Head dropping"),
+];
+
+const FAULTS = {
+  squat: SQUAT_FAULTS,
+  "goblet-squat": SQUAT_FAULTS,
+  lunge: LUNGE_FAULTS,
+  "reverse-lunge": LUNGE_FAULTS,
+  rdl: [
+    F("back_round", "Rounding the back"),
+    F("squatting", "Bending the knees too much (turns into a squat)"),
+    F("weights_drift", "Dumbbells drifting away from the legs"),
+    F("no_hip_hinge", "Not pushing the hips back"),
+    F("back_arch", "Over-arching the lower back at the top"),
+    F("neck_crank", "Cranking the neck to look up"),
+  ],
+  "step-up": [
+    F("back_foot_push", "Pushing off the back foot"),
+    F("knee_cave", "Front knee caving inward"),
+    F("torso_lean", "Torso leaning far forward"),
+    F("not_tall", "Not standing fully tall at the top"),
+    F("uncontrolled_descent", "Dropping down without control"),
+  ],
+  "glute-bridge": [
+    F("low_hips", "Hips not rising high enough"),
+    F("back_arch", "Arching the lower back at the top"),
+    F("foot_position", "Feet too far from or too close to the hips"),
+    F("knee_cave", "Knees caving in or flaring out"),
+    F("heels_lift", "Heels lifting"),
+  ],
+  "wall-sit": [
+    F("shallow_depth", "Thighs not parallel to the floor"),
+    F("knee_past_toes", "Knees traveling past the toes"),
+    F("back_off_wall", "Back or head not flat against the wall"),
+    F("heels_lift", "Heels lifting"),
+    F("hold_break", "Sliding up or breaking the hold early"),
+  ],
+  pushup: PUSHUP_FAULTS,
+  "incline-pushup": [...PUSHUP_FAULTS, F("hands_forward", "Hands too far forward of the shoulders")],
+  "bench-dip": [
+    F("shoulder_shrug", "Shoulders shrugging up toward the ears"),
+    F("elbow_flare", "Elbows flaring out to the sides"),
+    F("hips_far", "Hips drifting far away from the bench"),
+    F("too_deep", "Going so deep the shoulders roll forward"),
+    F("partial_rom", "Partial range of motion"),
+  ],
+  "bent-over-row": [
+    F("back_round", "Rounding the back"),
+    F("torso_upright", "Torso too upright"),
+    F("momentum", "Jerking the weight with momentum"),
+    F("elbow_flare", "Elbow flaring out wide"),
+    F("shoulder_shrug", "Shrugging the shoulders"),
+    F("partial_rom", "Not fully lowering the weight"),
+  ],
+  "overhead-press": [
+    F("back_arch", "Arching the lower back and leaning back"),
+    F("no_lockout", "Not pressing to full lockout"),
+    F("bar_path_forward", "Dumbbells drifting forward of the head"),
+    F("rib_flare", "Ribs flaring up"),
+    F("leg_drive", "Using leg drive or bouncing"),
+    F("elbows_wide", "Elbows too wide"),
+  ],
+  plank: [
+    F("hip_sag", "Hips sagging"),
+    F("hip_pike", "Hips piked up"),
+    F("elbows_forward", "Elbows not under the shoulders"),
+    F("head_drop", "Head dropping"),
+    F("hold_break", "Shaking or breaking the hold"),
+  ],
+  "mountain-climber": [
+    F("hip_pike", "Hips piking up high"),
+    F("hip_sag", "Hips sagging"),
+    F("shoulders_behind", "Shoulders drifting behind the wrists"),
+    F("short_drive", "Knees not driving toward the chest"),
+    F("bouncy_rom", "Short, bouncy range of motion"),
+  ],
+  "bird-dog": [
+    F("back_arch", "Lower back arching or sagging"),
+    F("hip_rotation", "Hips rotating open when the leg lifts"),
+    F("over_lift", "Lifting the arm or leg above the body line"),
+    F("too_fast", "Moving too fast without control"),
+    F("head_position", "Head dropping or looking up"),
+  ],
+};
+
+// Rule-based link from a measured target to a fault tag, a fix, and a short spoken cue (voice coach).
+const RULES = {
+  squat: { knee: { tag: "shallow_depth", fix: "Sit lower until your thighs are parallel to the floor.", say: "Go deeper" } },
+  "goblet-squat": { knee: { tag: "shallow_depth", fix: "Sit lower until your thighs are parallel to the floor.", say: "Go deeper" } },
+  lunge: { knee: { tag: "short_step", fix: "Drop the back knee lower so the front knee bends to about 90 degrees.", say: "Lower" } },
+  "reverse-lunge": { knee: { tag: "short_step", fix: "Step back further and drop the back knee so the front knee bends to about 90 degrees.", say: "Lower" } },
+  rdl: {
+    hip: { tag: "no_hip_hinge", fix: "Push your hips further back until you feel a hamstring stretch.", say: "Hips back" },
+    knee: { tag: "squatting", fix: "Keep a soft knee and hinge at the hips instead of squatting down.", say: "Soft knees" },
+  },
+  "step-up": { kneeTall: { tag: "not_tall", fix: "Stand all the way up and squeeze your glute at the top.", say: "Stand tall" } },
+  "glute-bridge": { hip: { tag: "low_hips", fix: "Drive through your heels and lift until shoulders, hips and knees form a line.", say: "Hips up" } },
+  "wall-sit": { knee: { tag: "shallow_depth", fix: "Slide down until your thighs are parallel to the floor.", say: "Slide lower" } },
+  pushup: {
+    elbow: { tag: "partial_rom", fix: "Lower until your elbows bend to about 90 degrees.", say: "Go lower" },
+    body: { tag: "hip_sag", fix: "Squeeze your glutes and brace your core to keep one straight line.", say: "Hips level" },
+  },
+  "incline-pushup": {
+    elbow: { tag: "partial_rom", fix: "Lower until your chest nearly touches the bench edge.", say: "Go lower" },
+    body: { tag: "hip_sag", fix: "Squeeze your glutes and brace your core to keep one straight line.", say: "Hips level" },
+  },
+  "bench-dip": { elbow: { tag: "partial_rom", fix: "Lower until your elbows bend to about 90 degrees.", say: "Lower" } },
+  "bent-over-row": {
+    elbow: { tag: "partial_rom", fix: "Pull the dumbbell all the way to your hip.", say: "Pull higher" },
+    hip: { tag: "torso_upright", fix: "Hinge further forward so your torso is closer to the floor.", say: "Hinge more" },
+  },
+  "overhead-press": {
+    elbow: { tag: "no_lockout", fix: "Press all the way up until your arms are straight overhead.", say: "Lock out" },
+    body: { tag: "back_arch", fix: "Squeeze your glutes and keep your ribs down so you don't lean back.", say: "Ribs down" },
+  },
+  plank: { body: { tag: "hip_sag", fix: "Squeeze your glutes and pull your belly button in to keep your hips level.", say: "Hips level" } },
+  "mountain-climber": {
+    drive: { tag: "short_drive", fix: "Drive each knee all the way toward your chest.", say: "Knees in" },
+    body: { tag: "hip_pike", fix: "Keep your hips level with your shoulders like a plank.", say: "Hips level" },
+  },
+  "bird-dog": { reach: { tag: "over_lift", fix: "Reach your leg straight back until it's in line with your body.", say: "Reach long" } },
+};
+
+for (const ex of EXERCISES) {
+  ex.pose = POSE[ex.id] || null;
+  ex.faults = FAULTS[ex.id] || [];
+  const rules = RULES[ex.id] || {};
+  for (const m of ex.pose?.metrics || []) if (m.target && rules[m.key]) m.target = { ...m.target, ...rules[m.key] };
+}
 
 export function getExercise(id) {
   return EXERCISES.find((e) => e.id === id);
