@@ -5,7 +5,7 @@ Pick an exercise, record a 15-second set (or upload one from your phone), and yo
 the top things to fix with the exact moment they happened, spoken cues *while* you train, and a coach you can chat with
 about your own progress.
 
-**Live demo:** _coming soon (Vercel)_ · Try the **Alex** demo account to see history, charts and coach notes.
+**Live demo: [spotter-ai-form-coach.vercel.app](https://spotter-ai-form-coach.vercel.app)** · Log in as **Alex** to see history, charts and coach notes. Use Chrome or Edge on a laptop; allow the camera, or upload a short side-view clip.
 
 > Built originally by a Texas A&M team at a Google workshop (see [Credits](#credits)), then rebuilt as v2:
 > a secure backend, a provider-agnostic AI layer, a hybrid rules + LLM pipeline, live voice coaching, an eval harness,
